@@ -1,0 +1,2410 @@
+{
+  "description": "100 Halal Recipes — JSON seed data for Recipe Collection app",
+  "note": "All recipes are halal — no pork, no alcohol. Categories: breakfast, lunch, dinner, snack, dessert, soup, salad, bread, beverage.",
+  "recipes": [
+    {
+      "id": 1, "title": "Chicken Biryani", "cuisine": "South Asian", "category": "lunch",
+      "prep_time": 30, "cook_time": 60, "servings": 6, "difficulty": "medium",
+      "tags": ["spicy", "rice", "chicken"],
+      "ingredients": [
+        {"name": "basmati rice", "quantity": 3, "unit": "cups"},
+        {"name": "chicken", "quantity": 1, "unit": "kg"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "onions", "quantity": 3, "unit": "large"},
+        {"name": "biryani masala", "quantity": 3, "unit": "tbsp"},
+        {"name": "ginger-garlic paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "mint leaves", "quantity": 0.25, "unit": "cup"},
+        {"name": "green chilies", "quantity": 4, "unit": "pieces"},
+        {"name": "ghee", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Marinate chicken in yogurt, ginger-garlic paste, biryani masala, and salt for 1 hour.",
+        "Fry sliced onions in ghee until golden brown. Remove half for garnish.",
+        "Cook marinated chicken with remaining onions until tender.",
+        "Parboil rice with whole spices, drain when 70% cooked.",
+        "Layer chicken at bottom of pot, top with rice, saffron milk, mint, and fried onions.",
+        "Cover tightly and cook on low heat (dum) for 20 minutes.",
+        "Mix gently before serving."
+      ]
+    },
+    {
+      "id": 2, "title": "Beef Kofta Curry", "cuisine": "South Asian", "category": "dinner",
+      "prep_time": 25, "cook_time": 45, "servings": 4, "difficulty": "medium",
+      "tags": ["beef", "curry", "spicy"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 2, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1.5, "unit": "tbsp"},
+        {"name": "coriander powder", "quantity": 1, "unit": "tsp"},
+        {"name": "cumin powder", "quantity": 1, "unit": "tsp"},
+        {"name": "garam masala", "quantity": 1, "unit": "tsp"},
+        {"name": "green chilies", "quantity": 3, "unit": "pieces"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix ground beef with ginger-garlic paste, salt, and chopped green chilies. Shape into balls.",
+        "Brown kofta in oil on all sides. Set aside.",
+        "In same pan, sauté chopped onions until golden.",
+        "Add tomatoes, coriander, cumin, and cook until oil separates.",
+        "Add kofta back, cover, and simmer 25 minutes.",
+        "Sprinkle garam masala and cilantro before serving."
+      ]
+    },
+    {
+      "id": 3, "title": "Chicken Karahi", "cuisine": "Pakistani", "category": "dinner",
+      "prep_time": 15, "cook_time": 35, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "spicy", "quick"],
+      "ingredients": [
+        {"name": "chicken", "quantity": 1, "unit": "kg"},
+        {"name": "tomatoes", "quantity": 5, "unit": "medium"},
+        {"name": "ginger", "quantity": 1, "unit": "piece"},
+        {"name": "garlic", "quantity": 6, "unit": "cloves"},
+        {"name": "green chilies", "quantity": 4, "unit": "pieces"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 1, "unit": "tsp"},
+        {"name": "oil", "quantity": 0.5, "unit": "cup"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"},
+        {"name": "ginger juliennes", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Heat oil in a wok (karahi), add cumin seeds.",
+        "Add chicken and fry until color changes.",
+        "Add crushed ginger and garlic, fry 2 minutes.",
+        "Add chopped tomatoes, cook on high heat until softened.",
+        "Add salt, black pepper, and green chilies.",
+        "Cover and cook on medium heat until chicken is tender.",
+        "Garnish with ginger juliennes and cilantro."
+      ]
+    },
+    {
+      "id": 4, "title": "Chapli Kebab", "cuisine": "Pashtun", "category": "lunch",
+      "prep_time": 30, "cook_time": 20, "servings": 4, "difficulty": "medium",
+      "tags": ["beef", "kebab", "spicy"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "tomato", "quantity": 2, "unit": "medium"},
+        {"name": "coriander seeds", "quantity": 2, "unit": "tbsp"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tbsp"},
+        {"name": "dried pomegranate seeds", "quantity": 1, "unit": "tbsp"},
+        {"name": "green chilies", "quantity": 3, "unit": "pieces"},
+        {"name": "egg", "quantity": 1, "unit": "piece"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "oil", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Crush coriander and cumin seeds coarsely.",
+        "Mix beef with crushed spices, pomegranate seeds, chopped onion, chilies, egg, and ginger-garlic paste.",
+        "Let rest 30 minutes.",
+        "Shape into large flat patties, pressing a tomato slice into each.",
+        "Shallow fry on medium heat 4-5 minutes per side."
+      ]
+    },
+    {
+      "id": 5, "title": "Nihari", "cuisine": "South Asian", "category": "breakfast",
+      "prep_time": 20, "cook_time": 120, "servings": 6, "difficulty": "hard",
+      "tags": ["beef", "soup", "spicy", "slow-cook"],
+      "ingredients": [
+        {"name": "beef shank", "quantity": 1, "unit": "kg"},
+        {"name": "wheat flour", "quantity": 3, "unit": "tbsp"},
+        {"name": "nihari masala", "quantity": 3, "unit": "tbsp"},
+        {"name": "onions", "quantity": 2, "unit": "medium"},
+        {"name": "ginger", "quantity": 1, "unit": "piece"},
+        {"name": "garlic", "quantity": 8, "unit": "cloves"},
+        {"name": "oil", "quantity": 0.5, "unit": "cup"},
+        {"name": "lemon", "quantity": 2, "unit": "pieces"},
+        {"name": "fresh ginger juliennes", "quantity": 2, "unit": "tbsp"},
+        {"name": "green chilies", "quantity": 4, "unit": "pieces"}
+      ],
+      "steps": [
+        "Fry onions in oil until dark golden.",
+        "Add ginger-garlic paste and nihari masala, fry 1 minute.",
+        "Add beef shank and brown on all sides.",
+        "Add water to cover, bring to boil, then simmer covered 1.5 hours.",
+        "Roast wheat flour and add to thicken gravy.",
+        "Cook another 15 minutes until gravy thickens.",
+        "Serve with ginger, green chilies, and lemon."
+      ]
+    },
+    {
+      "id": 6, "title": "Haleem", "cuisine": "South Asian", "category": "dinner",
+      "prep_time": 60, "cook_time": 180, "servings": 8, "difficulty": "hard",
+      "tags": ["beef", "lentils", "slow-cook", "spicy"],
+      "ingredients": [
+        {"name": "beef", "quantity": 500, "unit": "g"},
+        {"name": "wheat", "quantity": 0.5, "unit": "cup"},
+        {"name": "chana dal", "quantity": 0.5, "unit": "cup"},
+        {"name": "moong dal", "quantity": 0.25, "unit": "cup"},
+        {"name": "masoor dal", "quantity": 0.25, "unit": "cup"},
+        {"name": "onions", "quantity": 4, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 3, "unit": "tbsp"},
+        {"name": "haleem masala", "quantity": 3, "unit": "tbsp"},
+        {"name": "oil", "quantity": 0.5, "unit": "cup"},
+        {"name": "fresh mint", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Soak wheat and all dals separately for 4 hours.",
+        "Boil wheat and dals with water until very soft, about 2 hours.",
+        "Separately cook beef with ginger-garlic paste and haleem masala until tender.",
+        "Shred the cooked beef.",
+        "Blend the wheat-dal mixture into a coarse paste.",
+        "Combine beef and lentil paste, simmer 30 minutes, stirring frequently.",
+        "Fry sliced onions until crispy for garnish.",
+        "Serve topped with fried onions, mint, and lemon."
+      ]
+    },
+    {
+      "id": 7, "title": "Chicken Tikka", "cuisine": "South Asian", "category": "dinner",
+      "prep_time": 20, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "grilled", "spicy"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 500, "unit": "g"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "tikka masala", "quantity": 2, "unit": "tbsp"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "red chili powder", "quantity": 1, "unit": "tsp"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Cut chicken into 2-inch cubes.",
+        "Mix yogurt, tikka masala, ginger-garlic paste, lemon juice, chili powder, and salt.",
+        "Marinate chicken for at least 2 hours.",
+        "Thread onto skewers.",
+        "Grill or bake at 200C for 20-25 minutes, turning and basting with oil.",
+        "Serve with mint chutney and naan."
+      ]
+    },
+    {
+      "id": 8, "title": "Seekh Kebab", "cuisine": "South Asian", "category": "snack",
+      "prep_time": 20, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["beef", "grilled", "spicy"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "green chilies", "quantity": 3, "unit": "pieces"},
+        {"name": "fresh cilantro", "quantity": 3, "unit": "tbsp"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "garam masala", "quantity": 1, "unit": "tsp"},
+        {"name": "cumin powder", "quantity": 1, "unit": "tsp"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Finely chop onion, chilies, and cilantro.",
+        "Mix all ingredients into ground beef thoroughly.",
+        "Shape around skewers into long kebabs.",
+        "Grill or bake at 200C for 12-15 minutes, turning once.",
+        "Serve hot with chutney."
+      ]
+    },
+    {
+      "id": 9, "title": "Paratha", "cuisine": "South Asian", "category": "bread",
+      "prep_time": 15, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "tags": ["bread", "breakfast"],
+      "ingredients": [
+        {"name": "whole wheat flour", "quantity": 2, "unit": "cups"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "water", "quantity": 0.75, "unit": "cup"},
+        {"name": "ghee", "quantity": 3, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix flour and salt, add water gradually to make a soft dough.",
+        "Rest dough for 15 minutes.",
+        "Divide into 8 balls.",
+        "Roll each into a circle, apply ghee, fold, and roll again.",
+        "Cook on a hot griddle with ghee until golden on both sides."
+      ]
+    },
+    {
+      "id": 10, "title": "Halwa Puri", "cuisine": "South Asian", "category": "breakfast",
+      "prep_time": 30, "cook_time": 40, "servings": 6, "difficulty": "medium",
+      "tags": ["breakfast", "sweet", "bread"],
+      "ingredients": [
+        {"name": "semolina (sooji)", "quantity": 1, "unit": "cup"},
+        {"name": "sugar", "quantity": 1, "unit": "cup"},
+        {"name": "ghee", "quantity": 0.5, "unit": "cup"},
+        {"name": "cardamom", "quantity": 3, "unit": "pods"},
+        {"name": "almonds", "quantity": 0.25, "unit": "cup"},
+        {"name": "all-purpose flour", "quantity": 2, "unit": "cups"},
+        {"name": "oil", "quantity": 1, "unit": "cup"},
+        {"name": "water", "quantity": 2, "unit": "cups"}
+      ],
+      "steps": [
+        "For halwa: melt ghee, roast semolina until golden.",
+        "Add sugar syrup (sugar dissolved in water), cardamom, and cook until thick.",
+        "Stir in sliced almonds.",
+        "For puri: knead flour into stiff dough, rest 20 minutes.",
+        "Roll into small circles and deep fry until puffed and golden.",
+        "Serve halwa with hot puris."
+      ]
+    },
+    {
+      "id": 11, "title": "Chicken Corn Soup", "cuisine": "Chinese", "category": "soup",
+      "prep_time": 15, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "soup", "quick"],
+      "ingredients": [
+        {"name": "shredded chicken", "quantity": 200, "unit": "g"},
+        {"name": "corn kernels", "quantity": 1, "unit": "cup"},
+        {"name": "corn flour", "quantity": 2, "unit": "tbsp"},
+        {"name": "egg", "quantity": 2, "unit": "pieces"},
+        {"name": "chicken broth", "quantity": 4, "unit": "cups"},
+        {"name": "white pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "vinegar", "quantity": 1, "unit": "tbsp"},
+        {"name": "soy sauce", "quantity": 1, "unit": "tbsp"},
+        {"name": "green onion", "quantity": 2, "unit": "stalks"}
+      ],
+      "steps": [
+        "Bring broth to a boil, add chicken and corn.",
+        "Simmer 10 minutes.",
+        "Add soy sauce, vinegar, white pepper, and salt.",
+        "Dissolve corn flour in water and add to thicken.",
+        "Slowly pour beaten eggs in a thin stream while stirring.",
+        "Garnish with chopped green onions."
+      ]
+    },
+    {
+      "id": 12, "title": "Hot and Sour Soup", "cuisine": "Chinese", "category": "soup",
+      "prep_time": 15, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "tags": ["soup", "spicy", "vegetarian-option"],
+      "ingredients": [
+        {"name": "chicken broth", "quantity": 4, "unit": "cups"},
+        {"name": "shredded chicken", "quantity": 150, "unit": "g"},
+        {"name": "bamboo shoots", "quantity": 0.5, "unit": "cup"},
+        {"name": "button mushrooms", "quantity": 0.5, "unit": "cup"},
+        {"name": "tofu", "quantity": 100, "unit": "g"},
+        {"name": "vinegar", "quantity": 3, "unit": "tbsp"},
+        {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "white pepper", "quantity": 1, "unit": "tsp"},
+        {"name": "chili sauce", "quantity": 1, "unit": "tbsp"},
+        {"name": "corn flour", "quantity": 2, "unit": "tbsp"},
+        {"name": "egg", "quantity": 2, "unit": "pieces"}
+      ],
+      "steps": [
+        "Bring broth to boil, add chicken, bamboo shoots, mushrooms, and tofu.",
+        "Add vinegar, soy sauce, chili sauce, white pepper, and salt.",
+        "Thicken with corn flour slurry.",
+        "Pour in beaten eggs while stirring to create ribbons.",
+        "Serve hot."
+      ]
+    },
+    {
+      "id": 13, "title": "Vegetable Fried Rice", "cuisine": "Chinese", "category": "lunch",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["rice", "vegetarian", "quick"],
+      "ingredients": [
+        {"name": "cooked rice (cold)", "quantity": 4, "unit": "cups"},
+        {"name": "mixed vegetables", "quantity": 2, "unit": "cups"},
+        {"name": "eggs", "quantity": 3, "unit": "pieces"},
+        {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
+        {"name": "vinegar", "quantity": 1, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "green onions", "quantity": 3, "unit": "stalks"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "white pepper", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Scramble eggs in a wok with oil, set aside.",
+        "Stir-fry garlic, add vegetables and cook 3 minutes.",
+        "Add cold rice, break apart, and stir-fry on high heat.",
+        "Add soy sauce, vinegar, white pepper.",
+        "Mix in scrambled eggs and chopped green onions.",
+        "Serve hot."
+      ]
+    },
+    {
+      "id": 14, "title": "Chicken Manchurian", "cuisine": "Chinese", "category": "dinner",
+      "prep_time": 20, "cook_time": 25, "servings": 4, "difficulty": "medium",
+      "tags": ["chicken", "spicy"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 500, "unit": "g"},
+        {"name": "all-purpose flour", "quantity": 0.5, "unit": "cup"},
+        {"name": "corn flour", "quantity": 3, "unit": "tbsp"},
+        {"name": "egg", "quantity": 1, "unit": "piece"},
+        {"name": "garlic", "quantity": 6, "unit": "cloves"},
+        {"name": "ginger", "quantity": 1, "unit": "inch piece"},
+        {"name": "green chilies", "quantity": 4, "unit": "pieces"},
+        {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "chili sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "tomato ketchup", "quantity": 3, "unit": "tbsp"},
+        {"name": "bell peppers", "quantity": 2, "unit": "medium"},
+        {"name": "oil", "quantity": 1, "unit": "cup"}
+      ],
+      "steps": [
+        "Marinate chicken pieces in egg, flour, corn flour, and salt.",
+        "Deep fry until golden and crispy.",
+        "In a wok, sauté garlic, ginger, and green chilies.",
+        "Add chopped bell peppers, stir-fry 2 minutes.",
+        "Add soy sauce, chili sauce, ketchup, and a cup of water.",
+        "Thicken with corn flour slurry.",
+        "Toss in fried chicken, cook 2 minutes.",
+        "Garnish with spring onions."
+      ]
+    },
+    {
+      "id": 15, "title": "Beef Chili Dry", "cuisine": "Chinese", "category": "dinner",
+      "prep_time": 20, "cook_time": 20, "servings": 4, "difficulty": "medium",
+      "tags": ["beef", "spicy"],
+      "ingredients": [
+        {"name": "beef strips", "quantity": 500, "unit": "g"},
+        {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
+        {"name": "corn flour", "quantity": 3, "unit": "tbsp"},
+        {"name": "egg", "quantity": 1, "unit": "piece"},
+        {"name": "dried red chilies", "quantity": 15, "unit": "pieces"},
+        {"name": "garlic", "quantity": 5, "unit": "cloves"},
+        {"name": "ginger", "quantity": 1, "unit": "inch piece"},
+        {"name": "green onions", "quantity": 3, "unit": "stalks"},
+        {"name": "sesame oil", "quantity": 1, "unit": "tbsp"},
+        {"name": "oil", "quantity": 1, "unit": "cup"}
+      ],
+      "steps": [
+        "Marinate beef in soy sauce, egg, and corn flour for 30 minutes.",
+        "Deep fry beef strips until crispy.",
+        "In a wok, heat oil and sauté dried chilies until fragrant.",
+        "Add minced garlic and ginger.",
+        "Toss in fried beef with a splash of soy sauce and sesame oil.",
+        "Garnish with green onions and serve."
+      ]
+    },
+    {
+      "id": 16, "title": "Shepherd's Pie (Halal)", "cuisine": "British", "category": "dinner",
+      "prep_time": 30, "cook_time": 40, "servings": 6, "difficulty": "medium",
+      "tags": ["beef", "comfort-food"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 700, "unit": "g"},
+        {"name": "potatoes", "quantity": 5, "unit": "medium"},
+        {"name": "carrots", "quantity": 2, "unit": "medium"},
+        {"name": "peas", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "beef broth", "quantity": 1.5, "unit": "cups"},
+        {"name": "tomato paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "milk", "quantity": 0.25, "unit": "cup"},
+        {"name": "thyme", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Boil and mash potatoes with butter and milk. Set aside.",
+        "Sauté onion and carrots until soft.",
+        "Add ground beef, brown thoroughly.",
+        "Stir in tomato paste, broth, thyme, and peas. Simmer 15 minutes.",
+        "Transfer beef mixture to a baking dish.",
+        "Top with mashed potatoes, spread evenly.",
+        "Bake at 200C for 25 minutes until golden on top."
+      ]
+    },
+    {
+      "id": 17, "title": "Chicken Pot Pie", "cuisine": "American", "category": "dinner",
+      "prep_time": 30, "cook_time": 45, "servings": 6, "difficulty": "medium",
+      "tags": ["chicken", "comfort-food", "pie"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 500, "unit": "g"},
+        {"name": "pie crust", "quantity": 2, "unit": "sheets"},
+        {"name": "potatoes", "quantity": 2, "unit": "medium"},
+        {"name": "carrots", "quantity": 2, "unit": "medium"},
+        {"name": "peas", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "butter", "quantity": 4, "unit": "tbsp"},
+        {"name": "all-purpose flour", "quantity": 4, "unit": "tbsp"},
+        {"name": "chicken broth", "quantity": 2, "unit": "cups"},
+        {"name": "milk", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Cook chicken, shred, and set aside.",
+        "Sauté onion and carrots in butter.",
+        "Add flour, cook 2 minutes. Whisk in broth and milk until thick.",
+        "Add chicken, potatoes, peas, and seasoning.",
+        "Pour filling into a pie dish, cover with crust.",
+        "Cut slits in crust for steam.",
+        "Bake at 200C for 35-40 minutes until golden."
+      ]
+    },
+    {
+      "id": 18, "title": "Mac and Cheese", "cuisine": "American", "category": "dinner",
+      "prep_time": 10, "cook_time": 30, "servings": 6, "difficulty": "easy",
+      "tags": ["pasta", "cheese", "comfort-food", "vegetarian"],
+      "ingredients": [
+        {"name": "macaroni", "quantity": 400, "unit": "g"},
+        {"name": "cheddar cheese", "quantity": 300, "unit": "g"},
+        {"name": "mozzarella cheese", "quantity": 100, "unit": "g"},
+        {"name": "butter", "quantity": 4, "unit": "tbsp"},
+        {"name": "all-purpose flour", "quantity": 4, "unit": "tbsp"},
+        {"name": "milk", "quantity": 3, "unit": "cups"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "bread crumbs", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Boil macaroni until al dente, drain.",
+        "Melt butter, stir in flour, cook 1 minute.",
+        "Gradually whisk in milk until smooth and thick.",
+        "Add grated cheeses, stir until melted.",
+        "Combine sauce with macaroni.",
+        "Transfer to baking dish, top with bread crumbs.",
+        "Bake at 180C for 20 minutes until bubbly."
+      ]
+    },
+    {
+      "id": 19, "title": "Chicken Alfredo Pasta", "cuisine": "Italian", "category": "dinner",
+      "prep_time": 10, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["pasta", "chicken", "cream"],
+      "ingredients": [
+        {"name": "fettuccine", "quantity": 300, "unit": "g"},
+        {"name": "chicken breast", "quantity": 400, "unit": "g"},
+        {"name": "heavy cream", "quantity": 1.5, "unit": "cups"},
+        {"name": "parmesan cheese", "quantity": 1, "unit": "cup"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 4, "unit": "cloves"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Cook fettuccine according to package, drain.",
+        "Season chicken, pan-fry in olive oil until golden. Slice and set aside.",
+        "In same pan, melt butter and sauté garlic.",
+        "Add cream, simmer 5 minutes.",
+        "Stir in parmesan until melted and smooth.",
+        "Toss pasta in sauce, top with chicken.",
+        "Garnish with parsley and black pepper."
+      ]
+    },
+    {
+      "id": 20, "title": "Margherita Pizza", "cuisine": "Italian", "category": "dinner",
+      "prep_time": 60, "cook_time": 15, "servings": 4, "difficulty": "medium",
+      "tags": ["pizza", "vegetarian"],
+      "ingredients": [
+        {"name": "pizza dough", "quantity": 1, "unit": "ball"},
+        {"name": "mozzarella cheese", "quantity": 200, "unit": "g"},
+        {"name": "fresh basil", "quantity": 10, "unit": "leaves"},
+        {"name": "tomatoes", "quantity": 4, "unit": "medium"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "oregano", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Make tomato sauce: blend tomatoes, garlic, salt, and oregano.",
+        "Roll out dough into a 12-inch circle.",
+        "Spread sauce, add torn mozzarella.",
+        "Drizzle olive oil.",
+        "Bake at 250C for 10-12 minutes until crust is golden.",
+        "Top with fresh basil leaves and serve."
+      ]
+    },
+    {
+      "id": 21, "title": "Spaghetti Bolognese (Halal Beef)", "cuisine": "Italian", "category": "dinner",
+      "prep_time": 15, "cook_time": 60, "servings": 6, "difficulty": "easy",
+      "tags": ["pasta", "beef"],
+      "ingredients": [
+        {"name": "spaghetti", "quantity": 400, "unit": "g"},
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "tomato passata", "quantity": 800, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "carrot", "quantity": 1, "unit": "medium"},
+        {"name": "celery", "quantity": 1, "unit": "stalk"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "oregano", "quantity": 1, "unit": "tsp"},
+        {"name": "parmesan cheese", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Finely chop onion, carrot, and celery.",
+        "Sauté in olive oil until soft. Add garlic.",
+        "Add ground beef, brown thoroughly.",
+        "Pour in passata and oregano. Simmer 45 minutes.",
+        "Cook spaghetti according to package.",
+        "Serve sauce over pasta, top with parmesan."
+      ]
+    },
+    {
+      "id": 22, "title": "Lasagna", "cuisine": "Italian", "category": "dinner",
+      "prep_time": 30, "cook_time": 45, "servings": 8, "difficulty": "medium",
+      "tags": ["pasta", "beef", "cheese"],
+      "ingredients": [
+        {"name": "lasagna sheets", "quantity": 12, "unit": "sheets"},
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "tomato sauce", "quantity": 3, "unit": "cups"},
+        {"name": "ricotta cheese", "quantity": 400, "unit": "g"},
+        {"name": "mozzarella cheese", "quantity": 300, "unit": "g"},
+        {"name": "parmesan cheese", "quantity": 1, "unit": "cup"},
+        {"name": "egg", "quantity": 1, "unit": "piece"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "basil", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Brown beef with onion and garlic. Add tomato sauce and basil, simmer 20 min.",
+        "Mix ricotta with egg and half the parmesan.",
+        "Layer: sauce, pasta sheets, beef, ricotta mix, mozzarella. Repeat 3 times.",
+        "Top with remaining mozzarella and parmesan.",
+        "Bake at 180C for 35-40 minutes. Rest 10 minutes before slicing."
+      ]
+    },
+    {
+      "id": 23, "title": "Chicken Shawarma", "cuisine": "Middle Eastern", "category": "lunch",
+      "prep_time": 30, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "wrap", "quick"],
+      "ingredients": [
+        {"name": "chicken thighs", "quantity": 600, "unit": "g"},
+        {"name": "shawarma spice mix", "quantity": 2, "unit": "tbsp"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "garlic", "quantity": 4, "unit": "cloves"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "pita bread", "quantity": 4, "unit": "pieces"},
+        {"name": "lettuce", "quantity": 1, "unit": "cup"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "pickles", "quantity": 4, "unit": "pieces"},
+        {"name": "tahini sauce", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Marinate chicken in yogurt, shawarma spice, garlic, and lemon juice for 2 hours.",
+        "Cook chicken in a hot pan until charred and cooked through.",
+        "Slice into strips.",
+        "Spread tahini on pita, add chicken, lettuce, tomato, and pickles.",
+        "Roll tightly and serve."
+      ]
+    },
+    {
+      "id": 24, "title": "Hummus", "cuisine": "Middle Eastern", "category": "snack",
+      "prep_time": 10, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "dip", "quick", "no-cook"],
+      "ingredients": [
+        {"name": "chickpeas", "quantity": 2, "unit": "cups"},
+        {"name": "tahini", "quantity": 0.33, "unit": "cup"},
+        {"name": "lemon juice", "quantity": 3, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "cumin", "quantity": 0.5, "unit": "tsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Blend chickpeas, tahini, lemon juice, garlic, cumin, and salt until smooth.",
+        "Add ice water as needed for creamy consistency.",
+        "Drizzle with olive oil and serve with pita or vegetables."
+      ]
+    },
+    {
+      "id": 25, "title": "Falafel", "cuisine": "Middle Eastern", "category": "snack",
+      "prep_time": 30, "cook_time": 15, "servings": 4, "difficulty": "medium",
+      "tags": ["vegetarian", "fried", "quick"],
+      "ingredients": [
+        {"name": "dried chickpeas", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 0.5, "unit": "medium"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "fresh parsley", "quantity": 0.5, "unit": "cup"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"},
+        {"name": "cumin", "quantity": 1.5, "unit": "tsp"},
+        {"name": "coriander powder", "quantity": 1, "unit": "tsp"},
+        {"name": "baking soda", "quantity": 0.5, "unit": "tsp"},
+        {"name": "oil", "quantity": 1, "unit": "cup"}
+      ],
+      "steps": [
+        "Soak chickpeas overnight (do not cook).",
+        "Blend chickpeas with onion, garlic, herbs, and spices into a coarse paste.",
+        "Stir in baking soda, rest 30 minutes.",
+        "Shape into small balls.",
+        "Deep fry at 180C until golden, 5-6 minutes.",
+        "Serve with tahini sauce."
+      ]
+    },
+    {
+      "id": 26, "title": "Mansaf", "cuisine": "Jordanian", "category": "dinner",
+      "prep_time": 30, "cook_time": 120, "servings": 8, "difficulty": "hard",
+      "tags": ["lamb", "rice", "slow-cook"],
+      "ingredients": [
+        {"name": "lamb", "quantity": 1.5, "unit": "kg"},
+        {"name": "jameed (dried yogurt)", "quantity": 200, "unit": "g"},
+        {"name": "basmati rice", "quantity": 3, "unit": "cups"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "cardamom", "quantity": 3, "unit": "pods"},
+        {"name": "cinnamon stick", "quantity": 1, "unit": "piece"},
+        {"name": "bay leaves", "quantity": 2, "unit": "pieces"},
+        {"name": "pine nuts", "quantity": 0.25, "unit": "cup"},
+        {"name": "ghee", "quantity": 3, "unit": "tbsp"},
+        {"name": "flatbread (shrak)", "quantity": 4, "unit": "pieces"}
+      ],
+      "steps": [
+        "Dissolve jameed in warm water to make yogurt sauce.",
+        "Boil lamb with onion, cardamom, cinnamon, and bay leaves until tender, 1.5 hours.",
+        "Remove lamb, add yogurt sauce to the broth, simmer 20 minutes.",
+        "Cook rice separately.",
+        "On a large platter, layer flatbread, then rice, then lamb.",
+        "Pour yogurt sauce over top.",
+        "Garnish with fried pine nuts."
+      ]
+    },
+    {
+      "id": 27, "title": "Kabsa (Chicken)", "cuisine": "Saudi", "category": "lunch",
+      "prep_time": 20, "cook_time": 50, "servings": 6, "difficulty": "medium",
+      "tags": ["chicken", "rice", "spicy"],
+      "ingredients": [
+        {"name": "chicken", "quantity": 1, "unit": "kg"},
+        {"name": "basmati rice", "quantity": 3, "unit": "cups"},
+        {"name": "onions", "quantity": 2, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "kabsa spice mix", "quantity": 2, "unit": "tbsp"},
+        {"name": "cinnamon", "quantity": 1, "unit": "stick"},
+        {"name": "cardamom", "quantity": 4, "unit": "pods"},
+        {"name": "cloves", "quantity": 4, "unit": "pieces"},
+        {"name": "raisins", "quantity": 0.25, "unit": "cup"},
+        {"name": "almonds", "quantity": 0.25, "unit": "cup"},
+        {"name": "oil", "quantity": 0.33, "unit": "cup"}
+      ],
+      "steps": [
+        "Brown chicken in oil with whole spices. Set aside.",
+        "Sauté chopped onions and tomatoes.",
+        "Add kabsa spices, cook 2 minutes.",
+        "Add rice and water (6 cups), bring to boil.",
+        "Place chicken on top, cover and cook on low 30 minutes.",
+        "Garnish with fried raisins and almonds."
+      ]
+    },
+    {
+      "id": 28, "title": "Mandi (Lamb)", "cuisine": "Yemeni", "category": "dinner",
+      "prep_time": 30, "cook_time": 150, "servings": 8, "difficulty": "hard",
+      "tags": ["lamb", "rice", "slow-cook", "spicy"],
+      "ingredients": [
+        {"name": "lamb", "quantity": 1.5, "unit": "kg"},
+        {"name": "basmati rice", "quantity": 4, "unit": "cups"},
+        {"name": "onions", "quantity": 2, "unit": "large"},
+        {"name": "tomatoes", "quantity": 4, "unit": "medium"},
+        {"name": "mandi spice mix", "quantity": 3, "unit": "tbsp"},
+        {"name": "cinnamon", "quantity": 1, "unit": "stick"},
+        {"name": "cardamom", "quantity": 5, "unit": "pods"},
+        {"name": "cloves", "quantity": 4, "unit": "pieces"},
+        {"name": "garlic", "quantity": 6, "unit": "cloves"},
+        {"name": "oil", "quantity": 0.33, "unit": "cup"}
+      ],
+      "steps": [
+        "Marinate lamb with mandi spices and garlic for 2 hours.",
+        "Sear lamb in oil, then add water and whole spices.",
+        "Simmer covered until lamb is very tender, about 2 hours.",
+        "Remove lamb. Cook rice in the lamb broth.",
+        "Place lamb on top of rice, cover tightly.",
+        "Bake at 150C for 20 minutes (dum cooking).",
+        "Serve with hot sauce (sahawiq)."
+      ]
+    },
+    {
+      "id": 29, "title": "Chicken Kofta", "cuisine": "Middle Eastern", "category": "dinner",
+      "prep_time": 20, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "grilled"],
+      "ingredients": [
+        {"name": "ground chicken", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "parsley", "quantity": 0.5, "unit": "cup"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "coriander powder", "quantity": 1, "unit": "tsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "cinnamon", "quantity": 0.25, "unit": "tsp"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix ground chicken with finely chopped onion, parsley, garlic, and spices.",
+        "Shape into oval patties on skewers.",
+        "Grill or bake at 200C for 20 minutes, turning once.",
+        "Drizzle with olive oil and lemon juice.",
+        "Serve with rice or pita."
+      ]
+    },
+    {
+      "id": 30, "title": "Mujadara", "cuisine": "Middle Eastern", "category": "lunch",
+      "prep_time": 15, "cook_time": 40, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "lentils", "rice"],
+      "ingredients": [
+        {"name": "brown lentils", "quantity": 1, "unit": "cup"},
+        {"name": "basmati rice", "quantity": 1, "unit": "cup"},
+        {"name": "onions", "quantity": 3, "unit": "large"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "olive oil", "quantity": 0.33, "unit": "cup"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"},
+        {"name": "yogurt", "quantity": 1, "unit": "cup"}
+      ],
+      "steps": [
+        "Cook lentils in water until tender, 25 minutes.",
+        "Cook rice separately.",
+        "Slice onions thinly and fry in olive oil until dark golden and crispy.",
+        "Mix lentils and rice, season with cumin and salt.",
+        "Top with crispy fried onions.",
+        "Serve with yogurt on the side."
+      ]
+    },
+    {
+      "id": 31, "title": "Stuffed Grape Leaves (Warak Enab)", "cuisine": "Lebanese", "category": "dinner",
+      "prep_time": 60, "cook_time": 45, "servings": 6, "difficulty": "hard",
+      "tags": ["vegetarian", "rice"],
+      "ingredients": [
+        {"name": "grape leaves", "quantity": 1, "unit": "jar"},
+        {"name": "rice", "quantity": 1.5, "unit": "cups"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "parsley", "quantity": 1, "unit": "cup"},
+        {"name": "mint", "quantity": 2, "unit": "tbsp"},
+        {"name": "lemon juice", "quantity": 4, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 0.33, "unit": "cup"},
+        {"name": "pomegranate molasses", "quantity": 1, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix rice with diced tomatoes, onion, parsley, mint, olive oil, and seasonings.",
+        "Place a spoonful on each grape leaf, fold and roll tightly.",
+        "Layer rolls in a pot, seam side down.",
+        "Add water to cover, lemon juice, and pomegranate molasses.",
+        "Place a plate on top to keep rolls submerged.",
+        "Simmer covered 40-45 minutes."
+      ]
+    },
+    {
+      "id": 32, "title": "Chicken Tagine", "cuisine": "Moroccan", "category": "dinner",
+      "prep_time": 20, "cook_time": 60, "servings": 4, "difficulty": "medium",
+      "tags": ["chicken", "slow-cook"],
+      "ingredients": [
+        {"name": "chicken thighs", "quantity": 8, "unit": "pieces"},
+        {"name": "onion", "quantity": 2, "unit": "medium"},
+        {"name": "preserved lemon", "quantity": 1, "unit": "piece"},
+        {"name": "green olives", "quantity": 0.5, "unit": "cup"},
+        {"name": "ginger", "quantity": 1, "unit": "tsp"},
+        {"name": "turmeric", "quantity": 1, "unit": "tsp"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Mix spices with garlic and olive oil to form a paste.",
+        "Rub chicken with the spice paste. Marinate 30 minutes.",
+        "Sear chicken in a tagine or heavy pot.",
+        "Add sliced onions, preserved lemon, and olives.",
+        "Add a cup of water, cover, and simmer 45 minutes.",
+        "Garnish with cilantro."
+      ]
+    },
+    {
+      "id": 33, "title": "Couscous with Vegetables", "cuisine": "Moroccan", "category": "lunch",
+      "prep_time": 15, "cook_time": 35, "servings": 6, "difficulty": "easy",
+      "tags": ["vegetarian", "quick"],
+      "ingredients": [
+        {"name": "couscous", "quantity": 2, "unit": "cups"},
+        {"name": "carrots", "quantity": 2, "unit": "medium"},
+        {"name": "zucchini", "quantity": 2, "unit": "medium"},
+        {"name": "chickpeas", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "ras el hanout", "quantity": 1, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "vegetable broth", "quantity": 3, "unit": "cups"}
+      ],
+      "steps": [
+        "Sauté onion and tomatoes in olive oil.",
+        "Add spices, carrots, zucchini, and chickpeas.",
+        "Pour in broth, simmer 25 minutes.",
+        "Prepare couscous: pour hot broth over couscous, cover 5 minutes, fluff.",
+        "Serve vegetables over couscous."
+      ]
+    },
+    {
+      "id": 34, "title": "Harira Soup", "cuisine": "Moroccan", "category": "soup",
+      "prep_time": 20, "cook_time": 60, "servings": 6, "difficulty": "medium",
+      "tags": ["lamb", "lentils", "soup"],
+      "ingredients": [
+        {"name": "lamb", "quantity": 300, "unit": "g"},
+        {"name": "chickpeas", "quantity": 1, "unit": "cup"},
+        {"name": "lentils", "quantity": 0.5, "unit": "cup"},
+        {"name": "tomatoes", "quantity": 4, "unit": "medium"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "flour", "quantity": 2, "unit": "tbsp"},
+        {"name": "ginger", "quantity": 1, "unit": "tsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "cinnamon", "quantity": 0.5, "unit": "tsp"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Brown lamb with onion and spices.",
+        "Add tomatoes, chickpeas, lentils, and water.",
+        "Simmer 45 minutes until lentils are soft.",
+        "Whisk flour with water, add to thicken.",
+        "Add cilantro and lemon juice.",
+        "Serve hot with dates."
+      ]
+    },
+    {
+      "id": 35, "title": "Moroccan Mint Tea", "cuisine": "Moroccan", "category": "beverage",
+      "prep_time": 5, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "tags": ["tea", "quick", "no-cook-prep"],
+      "ingredients": [
+        {"name": "green tea", "quantity": 2, "unit": "tbsp"},
+        {"name": "fresh mint", "quantity": 1, "unit": "bunch"},
+        {"name": "sugar", "quantity": 3, "unit": "tbsp"},
+        {"name": "water", "quantity": 4, "unit": "cups"}
+      ],
+      "steps": [
+        "Rinse green tea with a little boiling water, discard.",
+        "Add fresh mint and sugar to teapot.",
+        "Pour boiling water over, steep 5 minutes.",
+        "Pour into glasses from a height for froth.",
+        "Serve hot."
+      ]
+    },
+    {
+      "id": 36, "title": "Turkish Lentil Soup (Mercimek Corbasi)", "cuisine": "Turkish", "category": "soup",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "soup", "quick"],
+      "ingredients": [
+        {"name": "red lentils", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "carrot", "quantity": 1, "unit": "medium"},
+        {"name": "tomato paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"},
+        {"name": "flour", "quantity": 1, "unit": "tbsp"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tbsp"},
+        {"name": "water", "quantity": 5, "unit": "cups"}
+      ],
+      "steps": [
+        "Sauté onion and carrot in butter.",
+        "Add flour and tomato paste, cook 2 minutes.",
+        "Add lentils, water, and cumin. Simmer 25 minutes.",
+        "Blend until smooth.",
+        "Add paprika infused in hot butter on top.",
+        "Serve with lemon juice."
+      ]
+    },
+    {
+      "id": 37, "title": "Pide (Turkish Pizza)", "cuisine": "Turkish", "category": "dinner",
+      "prep_time": 60, "cook_time": 15, "servings": 4, "difficulty": "medium",
+      "tags": ["beef", "bread"],
+      "ingredients": [
+        {"name": "pizza dough", "quantity": 1, "unit": "batch"},
+        {"name": "ground beef", "quantity": 300, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "green peppers", "quantity": 2, "unit": "pieces"},
+        {"name": "egg", "quantity": 2, "unit": "pieces"},
+        {"name": "feta cheese", "quantity": 100, "unit": "g"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Brown ground beef with onion, cumin, and black pepper.",
+        "Roll dough into oval shapes.",
+        "Spread beef mixture, top with sliced tomatoes, peppers, and feta.",
+        "Fold edges inward to form a boat shape.",
+        "Bake at 230C for 10 minutes.",
+        "Crack an egg on each, bake 3 more minutes.",
+        "Garnish with parsley."
+      ]
+    },
+    {
+      "id": 38, "title": "Manti (Turkish Dumplings)", "cuisine": "Turkish", "category": "dinner",
+      "prep_time": 90, "cook_time": 20, "servings": 4, "difficulty": "hard",
+      "tags": ["beef", "dumpling"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 300, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "all-purpose flour", "quantity": 3, "unit": "cups"},
+        {"name": "egg", "quantity": 2, "unit": "pieces"},
+        {"name": "yogurt", "quantity": 2, "unit": "cups"},
+        {"name": "garlic", "quantity": 4, "unit": "cloves"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "dried mint", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Make dough with flour, eggs, and water. Rest 30 minutes.",
+        "Mix beef with finely chopped onion, salt, and pepper.",
+        "Roll dough thin, cut into 1-inch squares.",
+        "Place a pinch of filling in each, fold into tiny parcels.",
+        "Boil dumplings 10-12 minutes.",
+        "Mix yogurt with crushed garlic.",
+        "Melt butter with paprika and mint.",
+        "Serve dumplings topped with yogurt sauce and butter."
+      ]
+    },
+    {
+      "id": 39, "title": "Baklava", "cuisine": "Turkish", "category": "dessert",
+      "prep_time": 45, "cook_time": 45, "servings": 12, "difficulty": "hard",
+      "tags": ["dessert", "sweet", "nuts"],
+      "ingredients": [
+        {"name": "phyllo dough", "quantity": 1, "unit": "package"},
+        {"name": "pistachios", "quantity": 2, "unit": "cups"},
+        {"name": "walnuts", "quantity": 1, "unit": "cup"},
+        {"name": "butter", "quantity": 1, "unit": "cup"},
+        {"name": "sugar", "quantity": 1.5, "unit": "cups"},
+        {"name": "water", "quantity": 1.5, "unit": "cups"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "honey", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Make syrup: boil sugar, water, lemon juice, and honey for 15 minutes. Cool.",
+        "Crush nuts finely.",
+        "Layer phyllo sheets in a buttered pan, brushing each with melted butter.",
+        "After 10 sheets, spread nut filling.",
+        "Continue layering remaining sheets on top.",
+        "Cut into diamond shapes.",
+        "Bake at 180C for 35-40 minutes until golden.",
+        "Pour cooled syrup over hot baklava. Let absorb."
+      ]
+    },
+    {
+      "id": 40, "title": "Turkish Delight (Lokum)", "cuisine": "Turkish", "category": "dessert",
+      "prep_time": 20, "cook_time": 60, "servings": 20, "difficulty": "hard",
+      "tags": ["dessert", "sweet"],
+      "ingredients": [
+        {"name": "sugar", "quantity": 3, "unit": "cups"},
+        {"name": "cornstarch", "quantity": 1, "unit": "cup"},
+        {"name": "water", "quantity": 4, "unit": "cups"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "rose water", "quantity": 2, "unit": "tbsp"},
+        {"name": "pistachios", "quantity": 0.5, "unit": "cup"},
+        {"name": "powdered sugar", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Dissolve cornstarch in 2 cups cold water.",
+        "Boil sugar with 2 cups water and lemon juice to soft-ball stage.",
+        "Gradually add cornstarch mixture, stirring constantly.",
+        "Cook on low heat 45 minutes until thick and translucent.",
+        "Stir in rose water and pistachios.",
+        "Pour into a greased tray, cool overnight.",
+        "Cut into cubes, dust with powdered sugar."
+      ]
+    },
+    {
+      "id": 41, "title": "Chicken Schnitzel", "cuisine": "German", "category": "dinner",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "fried", "quick"],
+      "ingredients": [
+        {"name": "chicken breasts", "quantity": 4, "unit": "pieces"},
+        {"name": "all-purpose flour", "quantity": 1, "unit": "cup"},
+        {"name": "eggs", "quantity": 2, "unit": "pieces"},
+        {"name": "bread crumbs", "quantity": 1.5, "unit": "cups"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "paprika", "quantity": 0.5, "unit": "tsp"},
+        {"name": "oil", "quantity": 1, "unit": "cup"},
+        {"name": "lemon", "quantity": 1, "unit": "piece"}
+      ],
+      "steps": [
+        "Pound chicken breasts to 0.25 inch thickness.",
+        "Season with salt, pepper, and paprika.",
+        "Dredge in flour, dip in beaten egg, coat with bread crumbs.",
+        "Fry in hot oil 3-4 minutes per side until golden.",
+        "Drain on paper towels.",
+        "Serve with lemon wedges."
+      ]
+    },
+    {
+      "id": 42, "title": "Beef Stroganoff", "cuisine": "Russian", "category": "dinner",
+      "prep_time": 15, "cook_time": 30, "servings": 4, "difficulty": "medium",
+      "tags": ["beef", "cream", "comfort-food"],
+      "ingredients": [
+        {"name": "beef sirloin", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "mushrooms", "quantity": 300, "unit": "g"},
+        {"name": "sour cream", "quantity": 1, "unit": "cup"},
+        {"name": "beef broth", "quantity": 1, "unit": "cup"},
+        {"name": "flour", "quantity": 2, "unit": "tbsp"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "mustard", "quantity": 1, "unit": "tbsp"},
+        {"name": "egg noodles", "quantity": 300, "unit": "g"}
+      ],
+      "steps": [
+        "Slice beef into thin strips.",
+        "Sear beef in butter, set aside.",
+        "Sauté onion and mushrooms in same pan.",
+        "Add garlic, flour, and broth. Simmer 10 minutes.",
+        "Stir in sour cream and mustard.",
+        "Return beef, heat through.",
+        "Serve over egg noodles."
+      ]
+    },
+    {
+      "id": 43, "title": "Goulash", "cuisine": "Hungarian", "category": "dinner",
+      "prep_time": 15, "cook_time": 90, "servings": 6, "difficulty": "medium",
+      "tags": ["beef", "soup", "slow-cook"],
+      "ingredients": [
+        {"name": "beef chunks", "quantity": 700, "unit": "g"},
+        {"name": "onions", "quantity": 2, "unit": "large"},
+        {"name": "paprika", "quantity": 3, "unit": "tbsp"},
+        {"name": "tomato paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "carrots", "quantity": 2, "unit": "medium"},
+        {"name": "potatoes", "quantity": 3, "unit": "medium"},
+        {"name": "bell peppers", "quantity": 2, "unit": "medium"},
+        {"name": "caraway seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "beef broth", "quantity": 4, "unit": "cups"}
+      ],
+      "steps": [
+        "Brown beef in oil. Set aside.",
+        "Sauté onions until golden, add paprika and caraway.",
+        "Return beef, add broth, tomato paste. Simmer 1 hour.",
+        "Add carrots, potatoes, and peppers. Cook 20 more minutes.",
+        "Season and serve hot."
+      ]
+    },
+    {
+      "id": 44, "title": "Spanish Omelette (Tortilla)", "cuisine": "Spanish", "category": "breakfast",
+      "prep_time": 15, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["breakfast", "vegetarian", "quick"],
+      "ingredients": [
+        {"name": "eggs", "quantity": 6, "unit": "pieces"},
+        {"name": "potatoes", "quantity": 3, "unit": "medium"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "olive oil", "quantity": 0.5, "unit": "cup"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.25, "unit": "tsp"}
+      ],
+      "steps": [
+        "Thinly slice potatoes and onion.",
+        "Fry in olive oil on medium heat until soft (not crispy), 15 minutes.",
+        "Beat eggs with salt and pepper.",
+        "Add potato mixture to eggs, mix gently.",
+        "Heat 2 tbsp oil in a pan, pour mixture in.",
+        "Cook 5 minutes, then flip using a plate.",
+        "Cook other side 4 minutes. Serve warm or cold."
+      ]
+    },
+    {
+      "id": 45, "title": "Paella (Chicken & Seafood)", "cuisine": "Spanish", "category": "dinner",
+      "prep_time": 25, "cook_time": 40, "servings": 6, "difficulty": "medium",
+      "tags": ["rice", "chicken", "seafood"],
+      "ingredients": [
+        {"name": "bomba rice", "quantity": 2, "unit": "cups"},
+        {"name": "chicken thighs", "quantity": 4, "unit": "pieces"},
+        {"name": "shrimp", "quantity": 300, "unit": "g"},
+        {"name": "mussels", "quantity": 200, "unit": "g"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "garlic", "quantity": 4, "unit": "cloves"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "chicken broth", "quantity": 4, "unit": "cups"},
+        {"name": "peas", "quantity": 0.5, "unit": "cup"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Bloom saffron in warm broth.",
+        "Sear chicken in olive oil, set aside.",
+        "Sauté onion, garlic, and tomatoes. Add paprika.",
+        "Add rice, stir to coat.",
+        "Add saffron broth, bring to boil.",
+        "Add chicken, cook 15 minutes on medium.",
+        "Add shrimp, mussels, and peas.",
+        "Cook 10 more minutes. Rest 5 minutes before serving."
+      ]
+    },
+    {
+      "id": 46, "title": "Gazpacho", "cuisine": "Spanish", "category": "soup",
+      "prep_time": 20, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "cold", "no-cook", "quick"],
+      "ingredients": [
+        {"name": "tomatoes", "quantity": 6, "unit": "ripe"},
+        {"name": "cucumber", "quantity": 1, "unit": "large"},
+        {"name": "bell pepper", "quantity": 1, "unit": "medium"},
+        {"name": "onion", "quantity": 0.5, "unit": "medium"},
+        {"name": "garlic", "quantity": 1, "unit": "clove"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "vinegar", "quantity": 2, "unit": "tbsp"},
+        {"name": "bread", "quantity": 1, "unit": "slice"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "cold water", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Soak bread in water.",
+        "Blend all vegetables, garlic, bread, olive oil, and vinegar until smooth.",
+        "Add cold water to adjust consistency.",
+        "Chill at least 2 hours.",
+        "Serve in bowls with diced vegetable garnish."
+      ]
+    },
+    {
+      "id": 47, "title": "Chicken Tikka Masala", "cuisine": "Indian", "category": "dinner",
+      "prep_time": 30, "cook_time": 30, "servings": 4, "difficulty": "medium",
+      "tags": ["chicken", "curry", "spicy", "cream"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 500, "unit": "g"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "tikka masala paste", "quantity": 3, "unit": "tbsp"},
+        {"name": "heavy cream", "quantity": 1, "unit": "cup"},
+        {"name": "tomato puree", "quantity": 2, "unit": "cups"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "garam masala", "quantity": 1, "unit": "tsp"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "fresh cilantro", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Marinate chicken in yogurt and 1 tbsp tikka paste for 1 hour.",
+        "Grill or pan-fry chicken until charred. Set aside.",
+        "Sauté onion in butter, add ginger-garlic paste.",
+        "Add tomato puree and remaining tikka paste. Simmer 10 minutes.",
+        "Add cream and garam masala.",
+        "Add chicken, simmer 10 minutes.",
+        "Garnish with cilantro. Serve with rice or naan."
+      ]
+    },
+    {
+      "id": 48, "title": "Palak Paneer", "cuisine": "Indian", "category": "dinner",
+      "prep_time": 15, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "curry", "spinach"],
+      "ingredients": [
+        {"name": "paneer", "quantity": 300, "unit": "g"},
+        {"name": "spinach", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "cream", "quantity": 0.25, "unit": "cup"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "garam masala", "quantity": 1, "unit": "tsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Blanch spinach, blend into a smooth puree.",
+        "Sauté cumin seeds in butter, add onion and ginger-garlic paste.",
+        "Add pureed tomatoes, turmeric, and garam masala.",
+        "Add spinach puree and cream. Simmer 10 minutes.",
+        "Add cubed paneer, cook 5 minutes.",
+        "Serve with naan or rice."
+      ]
+    },
+    {
+      "id": 49, "title": "Dal Tadka", "cuisine": "Indian", "category": "lunch",
+      "prep_time": 10, "cook_time": 40, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "lentils", "curry"],
+      "ingredients": [
+        {"name": "yellow dal (toor)", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "dried red chilies", "quantity": 2, "unit": "pieces"},
+        {"name": "garlic cloves", "quantity": 3, "unit": "pieces"},
+        {"name": "ghee", "quantity": 3, "unit": "tbsp"},
+        {"name": "fresh cilantro", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Pressure cook dal with turmeric and water until soft, 20 minutes.",
+        "Sauté onion, tomatoes, and ginger-garlic paste. Add to dal.",
+        "For tadka: heat ghee, add cumin seeds, dried chilies, and crushed garlic.",
+        "Pour tadka over dal.",
+        "Garnish with cilantro. Serve with rice."
+      ]
+    },
+    {
+      "id": 50, "title": "Chana Masala", "cuisine": "Indian", "category": "lunch",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "chickpeas", "curry", "spicy"],
+      "ingredients": [
+        {"name": "chickpeas", "quantity": 2, "unit": "cups"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "chana masala powder", "quantity": 2, "unit": "tbsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "green chilies", "quantity": 2, "unit": "pieces"},
+        {"name": "fresh cilantro", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Heat oil, add cumin seeds.",
+        "Sauté onion until golden, add ginger-garlic paste.",
+        "Add chopped tomatoes, cook until soft.",
+        "Add chana masala powder and turmeric.",
+        "Add chickpeas and water. Simmer 20 minutes.",
+        "Garnish with cilantro and green chilies."
+      ]
+    },
+    {
+      "id": 51, "title": "Aloo Gobi", "cuisine": "Indian", "category": "dinner",
+      "prep_time": 15, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "curry"],
+      "ingredients": [
+        {"name": "potatoes", "quantity": 2, "unit": "medium"},
+        {"name": "cauliflower", "quantity": 1, "unit": "medium head"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "turmeric", "quantity": 1, "unit": "tsp"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "coriander powder", "quantity": 1, "unit": "tsp"},
+        {"name": "garam masala", "quantity": 0.5, "unit": "tsp"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "fresh cilantro", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Cut potatoes and cauliflower into florets/chunks.",
+        "Sauté cumin seeds in oil, add onion.",
+        "Add ginger-garlic paste and tomatoes.",
+        "Add turmeric, coriander powder.",
+        "Add potatoes, cook 10 minutes.",
+        "Add cauliflower, cover and cook 15 minutes.",
+        "Sprinkle garam masala and cilantro."
+      ]
+    },
+    {
+      "id": 52, "title": "Samosas", "cuisine": "Indian", "category": "snack",
+      "prep_time": 40, "cook_time": 20, "servings": 6, "difficulty": "medium",
+      "tags": ["snack", "fried", "vegetarian"],
+      "ingredients": [
+        {"name": "all-purpose flour", "quantity": 2, "unit": "cups"},
+        {"name": "potatoes", "quantity": 3, "unit": "medium"},
+        {"name": "peas", "quantity": 0.5, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "coriander powder", "quantity": 1, "unit": "tsp"},
+        {"name": "garam masala", "quantity": 0.5, "unit": "tsp"},
+        {"name": "green chilies", "quantity": 2, "unit": "pieces"},
+        {"name": "oil", "quantity": 1, "unit": "cup"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Make dough with flour, salt, and oil. Rest 30 minutes.",
+        "Boil and mash potatoes. Mix with peas, spices, and chopped chilies.",
+        "Roll dough into circles, cut in half.",
+        "Form cones from each half, fill with potato mixture, seal edges.",
+        "Deep fry on medium heat until golden brown."
+      ]
+    },
+    {
+      "id": 53, "title": "Pakoras", "cuisine": "Indian", "category": "snack",
+      "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "tags": ["snack", "fried", "vegetarian", "quick"],
+      "ingredients": [
+        {"name": "besan (gram flour)", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 2, "unit": "medium"},
+        {"name": "spinach", "quantity": 1, "unit": "cup"},
+        {"name": "potato", "quantity": 1, "unit": "medium"},
+        {"name": "green chilies", "quantity": 2, "unit": "pieces"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "red chili powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "water", "quantity": 0.75, "unit": "cup"},
+        {"name": "oil", "quantity": 1.5, "unit": "cups"}
+      ],
+      "steps": [
+        "Slice onion into thin rings. Chop spinach and potato.",
+        "Mix besan with spices and water to make a thick batter.",
+        "Add vegetables to batter.",
+        "Drop spoonfuls into hot oil.",
+        "Fry until golden and crispy, 4-5 minutes.",
+        "Serve with chutney."
+      ]
+    },
+    {
+      "id": 54, "title": "Gulab Jamun", "cuisine": "Indian", "category": "dessert",
+      "prep_time": 20, "cook_time": 20, "servings": 6, "difficulty": "medium",
+      "tags": ["dessert", "sweet", "fried"],
+      "ingredients": [
+        {"name": "milk powder", "quantity": 1, "unit": "cup"},
+        {"name": "all-purpose flour", "quantity": 0.25, "unit": "cup"},
+        {"name": "milk", "quantity": 0.25, "unit": "cup"},
+        {"name": "ghee", "quantity": 1, "unit": "tbsp"},
+        {"name": "sugar", "quantity": 1.5, "unit": "cups"},
+        {"name": "water", "quantity": 1.5, "unit": "cups"},
+        {"name": "cardamom", "quantity": 3, "unit": "pods"},
+        {"name": "rose water", "quantity": 1, "unit": "tbsp"},
+        {"name": "oil", "quantity": 1.5, "unit": "cups"}
+      ],
+      "steps": [
+        "Make sugar syrup: boil sugar, water, and cardamom for 10 minutes. Add rose water.",
+        "Mix milk powder, flour, ghee, and milk into a soft dough.",
+        "Shape into smooth balls.",
+        "Fry on low heat until dark golden, 8-10 minutes.",
+        "Soak in warm sugar syrup for at least 30 minutes.",
+        "Serve warm."
+      ]
+    },
+    {
+      "id": 55, "title": "Kheer (Rice Pudding)", "cuisine": "Indian", "category": "dessert",
+      "prep_time": 10, "cook_time": 40, "servings": 6, "difficulty": "easy",
+      "tags": ["dessert", "sweet", "rice"],
+      "ingredients": [
+        {"name": "basmati rice", "quantity": 0.25, "unit": "cup"},
+        {"name": "milk", "quantity": 4, "unit": "cups"},
+        {"name": "sugar", "quantity": 0.5, "unit": "cup"},
+        {"name": "cardamom powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "almonds", "quantity": 0.25, "unit": "cup"},
+        {"name": "pistachios", "quantity": 2, "unit": "tbsp"},
+        {"name": "raisins", "quantity": 2, "unit": "tbsp"},
+        {"name": "ghee", "quantity": 1, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Soak rice for 30 minutes, drain and lightly crush.",
+        "Bring milk to boil, add rice.",
+        "Cook on low heat, stirring frequently, 30 minutes.",
+        "Add sugar and cardamom, cook 5 more minutes.",
+        "Garnish with fried nuts and raisins.",
+        "Serve warm or chilled."
+      ]
+    },
+    {
+      "id": 56, "title": "Jalebi", "cuisine": "Indian", "category": "dessert",
+      "prep_time": 12, "cook_time": 15, "servings": 6, "difficulty": "medium",
+      "tags": ["dessert", "sweet", "fried"],
+      "ingredients": [
+        {"name": "all-purpose flour", "quantity": 1, "unit": "cup"},
+        {"name": "cornstarch", "quantity": 2, "unit": "tbsp"},
+        {"name": "yogurt", "quantity": 2, "unit": "tbsp"},
+        {"name": "baking soda", "quantity": 0.25, "unit": "tsp"},
+        {"name": "water", "quantity": 0.75, "unit": "cup"},
+        {"name": "sugar", "quantity": 1.5, "unit": "cups"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tsp"},
+        {"name": "oil", "quantity": 2, "unit": "cups"}
+      ],
+      "steps": [
+        "Make batter: mix flour, cornstarch, yogurt, baking soda, and water. Ferment 12 hours.",
+        "Make syrup: boil sugar with water, saffron, and lemon juice to 1-string consistency.",
+        "Pipe batter in spirals into hot oil.",
+        "Fry until crispy and golden.",
+        "Dip immediately in warm syrup for 30 seconds.",
+        "Serve hot."
+      ]
+    },
+    {
+      "id": 57, "title": "Chicken Karahi (Lahori Style)", "cuisine": "Pakistani", "category": "dinner",
+      "prep_time": 15, "cook_time": 40, "servings": 6, "difficulty": "medium",
+      "tags": ["chicken", "spicy", "tomato"],
+      "ingredients": [
+        {"name": "whole chicken", "quantity": 1.2, "unit": "kg"},
+        {"name": "tomatoes", "quantity": 8, "unit": "medium"},
+        {"name": "ginger", "quantity": 1, "unit": "large piece"},
+        {"name": "garlic", "quantity": 8, "unit": "cloves"},
+        {"name": "green chilies", "quantity": 6, "unit": "pieces"},
+        {"name": "black pepper corns", "quantity": 1, "unit": "tbsp"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tbsp"},
+        {"name": "oil", "quantity": 0.5, "unit": "cup"},
+        {"name": "ginger juliennes", "quantity": 3, "unit": "tbsp"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Crush cumin and black pepper coarsely.",
+        "Heat oil in karahi, fry crushed spices.",
+        "Add chicken, fry until browned.",
+        "Add crushed ginger and garlic, fry 3 minutes.",
+        "Add chopped tomatoes, cook on high heat until mushy.",
+        "Cover and simmer until chicken is tender.",
+        "Garnish with ginger, chilies, and cilantro."
+      ]
+    },
+    {
+      "id": 58, "title": "Sajji (Chicken)", "cuisine": "Balochi", "category": "dinner",
+      "prep_time": 30, "cook_time": 90, "servings": 6, "difficulty": "hard",
+      "tags": ["chicken", "roast"],
+      "ingredients": [
+        {"name": "whole chicken", "quantity": 1.5, "unit": "kg"},
+        {"name": "lemon juice", "quantity": 4, "unit": "tbsp"},
+        {"name": "salt", "quantity": 2, "unit": "tbsp"},
+        {"name": "black pepper", "quantity": 1, "unit": "tbsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tbsp"},
+        {"name": "garlic paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "vinegar", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Marinate chicken with lemon, vinegar, salt, garlic paste, and spices overnight.",
+        "Skewer the chicken.",
+        "Roast in oven at 180C for 1.5 hours, basting with oil.",
+        "Skin should be crispy and meat tender.",
+        "Serve with naan and salad."
+      ]
+    },
+    {
+      "id": 59, "title": "Daal Chawal", "cuisine": "Pakistani", "category": "lunch",
+      "prep_time": 10, "cook_time": 40, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "lentils", "rice", "comfort-food"],
+      "ingredients": [
+        {"name": "masoor dal", "quantity": 1, "unit": "cup"},
+        {"name": "basmati rice", "quantity": 1.5, "unit": "cups"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "cumin seeds", "quantity": 1, "unit": "tsp"},
+        {"name": "red chili powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "ghee", "quantity": 2, "unit": "tbsp"},
+        {"name": "fresh cilantro", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Cook dal with turmeric and water until soft.",
+        "Cook rice separately.",
+        "For tarka: heat ghee, add cumin seeds, onion, and ginger-garlic paste.",
+        "Add tomatoes and spices, cook until oil separates.",
+        "Combine with dal.",
+        "Serve dal over rice, garnish with cilantro."
+      ]
+    },
+    {
+      "id": 60, "title": "Aloo Paratha", "cuisine": "Pakistani", "category": "breakfast",
+      "prep_time": 25, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "tags": ["breakfast", "bread", "vegetarian"],
+      "ingredients": [
+        {"name": "whole wheat flour", "quantity": 2, "unit": "cups"},
+        {"name": "potatoes", "quantity": 3, "unit": "medium"},
+        {"name": "onion", "quantity": 0.5, "unit": "small"},
+        {"name": "green chilies", "quantity": 2, "unit": "pieces"},
+        {"name": "cumin seeds", "quantity": 0.5, "unit": "tsp"},
+        {"name": "coriander powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "red chili powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "ghee", "quantity": 3, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Boil and mash potatoes. Mix with chopped onion, chilies, and spices.",
+        "Make dough with flour and water. Rest 15 minutes.",
+        "Roll dough into balls, stuff with potato mixture, seal and roll flat.",
+        "Cook on hot griddle with ghee until golden on both sides.",
+        "Serve with yogurt and pickle."
+      ]
+    },
+    {
+      "id": 61, "title": "Chicken Handi", "cuisine": "Pakistani", "category": "dinner",
+      "prep_time": 15, "cook_time": 40, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "curry", "spicy"],
+      "ingredients": [
+        {"name": "chicken", "quantity": 700, "unit": "g"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "handi masala", "quantity": 2, "unit": "tbsp"},
+        {"name": "fresh cream", "quantity": 0.25, "unit": "cup"},
+        {"name": "oil", "quantity": 0.25, "unit": "cup"},
+        {"name": "green chilies", "quantity": 3, "unit": "pieces"},
+        {"name": "fresh cilantro", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Sauté onion in oil until golden.",
+        "Add ginger-garlic paste and tomatoes, cook until soft.",
+        "Add chicken and handi masala, fry 5 minutes.",
+        "Add yogurt, cover and simmer 25 minutes.",
+        "Stir in cream, cook 5 minutes.",
+        "Garnish with chilies and cilantro."
+      ]
+    },
+    {
+      "id": 62, "title": "Reshmi Kebab", "cuisine": "Mughlai", "category": "dinner",
+      "prep_time": 30, "cook_time": 20, "servings": 4, "difficulty": "medium",
+      "tags": ["chicken", "grilled", "cream"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 500, "unit": "g"},
+        {"name": "yogurt", "quantity": 0.25, "unit": "cup"},
+        {"name": "cream", "quantity": 0.25, "unit": "cup"},
+        {"name": "ginger-garlic paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "garam masala", "quantity": 1, "unit": "tsp"},
+        {"name": "cashew nuts", "quantity": 0.25, "unit": "cup"},
+        {"name": "cardamom powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tbsp"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Grind cashews to a paste with cream.",
+        "Mix with yogurt, ginger-garlic paste, spices, and lemon juice.",
+        "Marinate chicken strips for 3 hours.",
+        "Thread onto skewers and grill 15 minutes, basting with butter.",
+        "Serve with mint chutney."
+      ]
+    },
+    {
+      "id": 63, "title": "Shahi Tukda", "cuisine": "Mughlai", "category": "dessert",
+      "prep_time": 20, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["dessert", "sweet", "bread"],
+      "ingredients": [
+        {"name": "bread slices", "quantity": 6, "unit": "pieces"},
+        {"name": "milk", "quantity": 3, "unit": "cups"},
+        {"name": "sugar", "quantity": 0.5, "unit": "cup"},
+        {"name": "cardamom powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "ghee", "quantity": 0.25, "unit": "cup"},
+        {"name": "pistachios", "quantity": 2, "unit": "tbsp"},
+        {"name": "almonds", "quantity": 2, "unit": "tbsp"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "rose water", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Boil milk with sugar, cardamom, and saffron until thickened (rabri).",
+        "Fry bread slices in ghee until golden.",
+        "Make sugar syrup: 0.5 cup sugar with 0.25 cup water.",
+        "Dip fried bread in syrup, then arrange in a dish.",
+        "Pour rabri over bread.",
+        "Garnish with nuts and rose water.",
+        "Serve warm or chilled."
+      ]
+    },
+    {
+      "id": 64, "title": "Raita (Cucumber Mint)", "cuisine": "Indian", "category": "snack",
+      "prep_time": 10, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "yogurt", "no-cook", "quick", "side"],
+      "ingredients": [
+        {"name": "yogurt", "quantity": 2, "unit": "cups"},
+        {"name": "cucumber", "quantity": 1, "unit": "medium"},
+        {"name": "fresh mint", "quantity": 2, "unit": "tbsp"},
+        {"name": "green chili", "quantity": 1, "unit": "piece"},
+        {"name": "cumin powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Grate cucumber, squeeze out excess water.",
+        "Whisk yogurt until smooth.",
+        "Mix in cucumber, chopped mint, and green chili.",
+        "Add cumin powder and salt.",
+        "Chill and serve."
+      ]
+    },
+    {
+      "id": 65, "title": "Mint Chutney", "cuisine": "South Asian", "category": "snack",
+      "prep_time": 5, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "no-cook", "quick", "chutney"],
+      "ingredients": [
+        {"name": "fresh mint", "quantity": 1, "unit": "cup"},
+        {"name": "fresh cilantro", "quantity": 0.5, "unit": "cup"},
+        {"name": "green chilies", "quantity": 2, "unit": "pieces"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 1, "unit": "clove"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "yogurt", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Blend all ingredients until smooth.",
+        "Adjust salt and lemon to taste.",
+        "Serve fresh with snacks or kebabs."
+      ]
+    },
+    {
+      "id": 66, "title": "Chicken Fried Rice", "cuisine": "Chinese", "category": "lunch",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["rice", "chicken", "quick"],
+      "ingredients": [
+        {"name": "cooked rice (cold)", "quantity": 4, "unit": "cups"},
+        {"name": "chicken breast", "quantity": 300, "unit": "g"},
+        {"name": "eggs", "quantity": 2, "unit": "pieces"},
+        {"name": "mixed vegetables", "quantity": 1.5, "unit": "cups"},
+        {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "green onions", "quantity": 3, "unit": "stalks"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "white pepper", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Dice chicken, stir-fry in oil until cooked. Set aside.",
+        "Scramble eggs in the wok, set aside.",
+        "Stir-fry garlic and vegetables 2 minutes.",
+        "Add rice, soy sauce, and white pepper. Toss on high heat.",
+        "Add chicken and eggs back.",
+        "Garnish with green onions."
+      ]
+    },
+    {
+      "id": 67, "title": "Beef Noodles (Chow Mein)", "cuisine": "Chinese", "category": "lunch",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["beef", "noodles", "quick"],
+      "ingredients": [
+        {"name": "egg noodles", "quantity": 300, "unit": "g"},
+        {"name": "beef strips", "quantity": 300, "unit": "g"},
+        {"name": "cabbage", "quantity": 2, "unit": "cups"},
+        {"name": "carrots", "quantity": 1, "unit": "medium"},
+        {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
+        {"name": "vinegar", "quantity": 1, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "ginger", "quantity": 1, "unit": "inch piece"},
+        {"name": "green onions", "quantity": 3, "unit": "stalks"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Boil noodles, drain and set aside.",
+        "Stir-fry beef until browned. Set aside.",
+        "Sauté garlic and ginger, add cabbage and carrots.",
+        "Add noodles, soy sauce, and vinegar. Toss well.",
+        "Return beef, mix thoroughly.",
+        "Garnish with green onions."
+      ]
+    },
+    {
+      "id": 68, "title": "Date Smoothie", "cuisine": "Middle Eastern", "category": "beverage",
+      "prep_time": 5, "cook_time": 0, "servings": 2, "difficulty": "easy",
+      "tags": ["beverage", "no-cook", "quick", "vegetarian"],
+      "ingredients": [
+        {"name": "dates", "quantity": 8, "unit": "pieces"},
+        {"name": "milk", "quantity": 2, "unit": "cups"},
+        {"name": "ice cream (vanilla)", "quantity": 2, "unit": "scoops"},
+        {"name": "ice cubes", "quantity": 6, "unit": "pieces"},
+        {"name": "cinnamon", "quantity": 0.25, "unit": "tsp"}
+      ],
+      "steps": [
+        "Pit dates and soak in warm milk for 10 minutes.",
+        "Blend dates, milk, ice cream, and ice until smooth.",
+        "Sprinkle cinnamon on top.",
+        "Serve immediately."
+      ]
+    },
+    {
+      "id": 69, "title": "Lassi (Mango)", "cuisine": "South Asian", "category": "beverage",
+      "prep_time": 5, "cook_time": 0, "servings": 2, "difficulty": "easy",
+      "tags": ["beverage", "no-cook", "quick", "vegetarian"],
+      "ingredients": [
+        {"name": "mango pulp", "quantity": 1, "unit": "cup"},
+        {"name": "yogurt", "quantity": 1, "unit": "cup"},
+        {"name": "milk", "quantity": 0.5, "unit": "cup"},
+        {"name": "sugar", "quantity": 3, "unit": "tbsp"},
+        {"name": "cardamom powder", "quantity": 0.25, "unit": "tsp"},
+        {"name": "ice cubes", "quantity": 6, "unit": "pieces"}
+      ],
+      "steps": [
+        "Blend all ingredients until smooth and frothy.",
+        "Adjust sweetness to taste.",
+        "Serve chilled."
+      ]
+    },
+    {
+      "id": 70, "title": "Fattoush Salad", "cuisine": "Lebanese", "category": "salad",
+      "prep_time": 20, "cook_time": 5, "servings": 4, "difficulty": "easy",
+      "tags": ["salad", "vegetarian", "quick"],
+      "ingredients": [
+        {"name": "romaine lettuce", "quantity": 1, "unit": "head"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "cucumber", "quantity": 1, "unit": "large"},
+        {"name": "radishes", "quantity": 4, "unit": "pieces"},
+        {"name": "pita bread", "quantity": 2, "unit": "pieces"},
+        {"name": "fresh mint", "quantity": 0.25, "unit": "cup"},
+        {"name": "fresh parsley", "quantity": 0.25, "unit": "cup"},
+        {"name": "lemon juice", "quantity": 3, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "pomegranate molasses", "quantity": 1, "unit": "tbsp"},
+        {"name": "sumac", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Toast pita, break into pieces.",
+        "Chop all vegetables into bite-sized pieces.",
+        "Mix lemon juice, olive oil, pomegranate molasses, and sumac for dressing.",
+        "Toss vegetables with herbs and dressing.",
+        "Add pita crisps just before serving."
+      ]
+    },
+    {
+      "id": 71, "title": "Tabbouleh", "cuisine": "Lebanese", "category": "salad",
+      "prep_time": 20, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "tags": ["salad", "vegetarian", "healthy"],
+      "ingredients": [
+        {"name": "bulgur wheat", "quantity": 0.5, "unit": "cup"},
+        {"name": "fresh parsley", "quantity": 2, "unit": "cups"},
+        {"name": "fresh mint", "quantity": 0.5, "unit": "cup"},
+        {"name": "tomatoes", "quantity": 3, "unit": "medium"},
+        {"name": "cucumber", "quantity": 1, "unit": "small"},
+        {"name": "onion", "quantity": 0.25, "unit": "medium"},
+        {"name": "lemon juice", "quantity": 3, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.25, "unit": "tsp"}
+      ],
+      "steps": [
+        "Soak bulgur in hot water for 20 minutes. Drain.",
+        "Finely chop parsley, mint, tomato, cucumber, and onion.",
+        "Mix all with bulgur.",
+        "Dress with lemon juice, olive oil, salt, and pepper.",
+        "Serve fresh."
+      ]
+    },
+    {
+      "id": 72, "title": "Shish Tawook", "cuisine": "Lebanese", "category": "dinner",
+      "prep_time": 30, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "grilled"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 600, "unit": "g"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "lemon juice", "quantity": 3, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 5, "unit": "cloves"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "oregano", "quantity": 1, "unit": "tsp"},
+        {"name": "tomato paste", "quantity": 1, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "pita bread", "quantity": 4, "unit": "pieces"}
+      ],
+      "steps": [
+        "Mix yogurt, lemon juice, crushed garlic, paprika, oregano, tomato paste, and olive oil.",
+        "Marinate chicken cubes for 3 hours.",
+        "Thread on skewers with cherry tomatoes.",
+        "Grill 15-20 minutes, turning regularly.",
+        "Serve with garlic sauce (toum) and pita."
+      ]
+    },
+    {
+      "id": 73, "title": "Kunafa (Knafeh)", "cuisine": "Middle Eastern", "category": "dessert",
+      "prep_time": 30, "cook_time": 35, "servings": 8, "difficulty": "hard",
+      "tags": ["dessert", "sweet", "cheese"],
+      "ingredients": [
+        {"name": "kataifi dough", "quantity": 500, "unit": "g"},
+        {"name": "mozzarella cheese", "quantity": 300, "unit": "g"},
+        {"name": "ricotta cheese", "quantity": 200, "unit": "g"},
+        {"name": "sugar", "quantity": 2, "unit": "cups"},
+        {"name": "water", "quantity": 1, "unit": "cup"},
+        {"name": "lemon juice", "quantity": 1, "unit": "tbsp"},
+        {"name": "rose water", "quantity": 1, "unit": "tbsp"},
+        {"name": "orange blossom water", "quantity": 1, "unit": "tbsp"},
+        {"name": "butter", "quantity": 0.5, "unit": "cup"},
+        {"name": "pistachios", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Make syrup: boil sugar, water, lemon, rose water, and orange blossom water for 15 min. Cool.",
+        "Shred kataifi, mix with melted butter.",
+        "Press half the kataifi into a buttered pan.",
+        "Spread cheese mixture over.",
+        "Cover with remaining kataifi.",
+        "Bake at 180C for 30 minutes until golden.",
+        "Pour syrup over hot kunafa.",
+        "Top with crushed pistachios."
+      ]
+    },
+    {
+      "id": 74, "title": "Maamoul (Date Cookies)", "cuisine": "Middle Eastern", "category": "dessert",
+      "prep_time": 45, "cook_time": 20, "servings": 24, "difficulty": "medium",
+      "tags": ["dessert", "cookies", "dates"],
+      "ingredients": [
+        {"name": "semolina", "quantity": 2, "unit": "cups"},
+        {"name": "all-purpose flour", "quantity": 1, "unit": "cup"},
+        {"name": "butter", "quantity": 1, "unit": "cup"},
+        {"name": "dates", "quantity": 1.5, "unit": "cups"},
+        {"name": "sugar", "quantity": 0.25, "unit": "cup"},
+        {"name": "rose water", "quantity": 1, "unit": "tbsp"},
+        {"name": "milk", "quantity": 0.25, "unit": "cup"},
+        {"name": "powdered sugar", "quantity": 0.5, "unit": "cup"},
+        {"name": "yeast", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Mix semolina, flour, and melted butter. Rest 1 hour.",
+        "Cook dates with sugar until soft, form into small balls.",
+        "Add yeast and milk to semolina mixture to form dough.",
+        "Flatten dough, wrap around date balls.",
+        "Press into decorative molds or flatten.",
+        "Bake at 180C for 15-20 minutes.",
+        "Dust with powdered sugar when cool."
+      ]
+    },
+    {
+      "id": 75, "title": "Chicken Quesadilla", "cuisine": "Mexican", "category": "lunch",
+      "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "cheese", "quick"],
+      "ingredients": [
+        {"name": "tortillas", "quantity": 8, "unit": "pieces"},
+        {"name": "cooked chicken", "quantity": 300, "unit": "g"},
+        {"name": "cheddar cheese", "quantity": 2, "unit": "cups"},
+        {"name": "bell peppers", "quantity": 2, "unit": "medium"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "cumin", "quantity": 0.5, "unit": "tsp"},
+        {"name": "paprika", "quantity": 0.5, "unit": "tsp"},
+        {"name": "oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salsa", "quantity": 1, "unit": "cup"},
+        {"name": "sour cream", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Sauté onion and bell peppers.",
+        "Mix with shredded chicken, cumin, and paprika.",
+        "Place tortilla in pan, sprinkle cheese, add filling, top with more cheese.",
+        "Cover with another tortilla.",
+        "Cook 3 minutes per side until golden and cheese melts.",
+        "Cut into wedges, serve with salsa and sour cream."
+      ]
+    },
+    {
+      "id": 76, "title": "Beef Tacos", "cuisine": "Mexican", "category": "lunch",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["beef", "quick"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "taco shells", "quantity": 12, "unit": "pieces"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "lettuce", "quantity": 2, "unit": "cups"},
+        {"name": "cheddar cheese", "quantity": 1, "unit": "cup"},
+        {"name": "taco seasoning", "quantity": 2, "unit": "tbsp"},
+        {"name": "sour cream", "quantity": 0.5, "unit": "cup"},
+        {"name": "salsa", "quantity": 1, "unit": "cup"},
+        {"name": "oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Brown beef with onion and taco seasoning.",
+        "Warm taco shells in oven.",
+        "Fill with beef, lettuce, tomatoes, cheese, sour cream, and salsa.",
+        "Serve immediately."
+      ]
+    },
+    {
+      "id": 77, "title": "Chicken Burrito Bowl", "cuisine": "Mexican", "category": "lunch",
+      "prep_time": 20, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "rice", "healthy"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 400, "unit": "g"},
+        {"name": "rice", "quantity": 2, "unit": "cups"},
+        {"name": "black beans", "quantity": 1, "unit": "cup"},
+        {"name": "corn", "quantity": 1, "unit": "cup"},
+        {"name": "bell peppers", "quantity": 2, "unit": "medium"},
+        {"name": "avocado", "quantity": 1, "unit": "medium"},
+        {"name": "lime", "quantity": 1, "unit": "piece"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "cilantro", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Season chicken with cumin, paprika, and lime juice. Grill and slice.",
+        "Cook rice. Warm beans and corn.",
+        "Sauté bell peppers.",
+        "Assemble bowls: rice, beans, corn, peppers, chicken, sliced avocado.",
+        "Garnish with cilantro and lime."
+      ]
+    },
+    {
+      "id": 78, "title": "Guacamole", "cuisine": "Mexican", "category": "snack",
+      "prep_time": 10, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "no-cook", "quick", "dip"],
+      "ingredients": [
+        {"name": "avocados", "quantity": 3, "unit": "ripe"},
+        {"name": "onion", "quantity": 0.5, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 1, "unit": "medium"},
+        {"name": "lime juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "cilantro", "quantity": 2, "unit": "tbsp"},
+        {"name": "green chili", "quantity": 1, "unit": "piece"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Mash avocados in a bowl.",
+        "Finely chop onion, tomato, chili, and cilantro.",
+        "Mix everything with lime juice and salt.",
+        "Serve immediately with chips."
+      ]
+    },
+    {
+      "id": 79, "title": "Grilled Chicken Salad", "cuisine": "American", "category": "salad",
+      "prep_time": 15, "cook_time": 15, "servings": 2, "difficulty": "easy",
+      "tags": ["chicken", "salad", "healthy", "quick"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 2, "unit": "pieces"},
+        {"name": "mixed greens", "quantity": 4, "unit": "cups"},
+        {"name": "cherry tomatoes", "quantity": 1, "unit": "cup"},
+        {"name": "cucumber", "quantity": 1, "unit": "medium"},
+        {"name": "avocado", "quantity": 1, "unit": "medium"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "garlic powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.25, "unit": "tsp"}
+      ],
+      "steps": [
+        "Season chicken with garlic powder, salt, and pepper. Grill 6 minutes per side.",
+        "Slice chicken into strips.",
+        "Toss greens, tomatoes, cucumber, and avocado.",
+        "Top with chicken.",
+        "Dress with olive oil and lemon juice."
+      ]
+    },
+    {
+      "id": 80, "title": "Caesar Salad (No Anchovy)", "cuisine": "American", "category": "salad",
+      "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "tags": ["salad", "vegetarian-option"],
+      "ingredients": [
+        {"name": "romaine lettuce", "quantity": 2, "unit": "heads"},
+        {"name": "bread", "quantity": 3, "unit": "slices"},
+        {"name": "parmesan cheese", "quantity": 0.5, "unit": "cup"},
+        {"name": "egg yolks", "quantity": 2, "unit": "pieces"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "Dijon mustard", "quantity": 1, "unit": "tsp"},
+        {"name": "garlic", "quantity": 2, "unit": "cloves"},
+        {"name": "olive oil", "quantity": 0.5, "unit": "cup"},
+        {"name": "Worcestershire sauce (halal)", "quantity": 1, "unit": "tsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Cube bread, toss with olive oil and garlic. Bake at 180C until croutons are golden.",
+        "Whisk egg yolks, lemon juice, mustard, Worcestershire sauce, and garlic.",
+        "Slowly whisk in olive oil to emulsify.",
+        "Chop romaine, toss with dressing.",
+        "Add croutons and shaved parmesan."
+      ]
+    },
+    {
+      "id": 81, "title": "Tomato Basil Soup", "cuisine": "Italian", "category": "soup",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "soup", "quick"],
+      "ingredients": [
+        {"name": "tomatoes", "quantity": 8, "unit": "ripe"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "garlic", "quantity": 4, "unit": "cloves"},
+        {"name": "fresh basil", "quantity": 0.5, "unit": "cup"},
+        {"name": "vegetable broth", "quantity": 3, "unit": "cups"},
+        {"name": "heavy cream", "quantity": 0.5, "unit": "cup"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "sugar", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Roast tomatoes with olive oil, garlic, and onion at 200C for 20 minutes.",
+        "Blend roasted vegetables with broth and basil.",
+        "Strain back into pot, add cream, sugar, salt, and pepper.",
+        "Simmer 10 minutes.",
+        "Garnish with fresh basil."
+      ]
+    },
+    {
+      "id": 82, "title": "Lentil Soup", "cuisine": "Mediterranean", "category": "soup",
+      "prep_time": 10, "cook_time": 35, "servings": 4, "difficulty": "easy",
+      "tags": ["vegetarian", "soup", "lentils", "healthy"],
+      "ingredients": [
+        {"name": "brown lentils", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "carrots", "quantity": 2, "unit": "medium"},
+        {"name": "celery", "quantity": 1, "unit": "stalk"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "vegetable broth", "quantity": 5, "unit": "cups"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Sauté onion, carrots, celery, and garlic in olive oil.",
+        "Add cumin and tomatoes, cook 2 minutes.",
+        "Add lentils and broth, simmer 30 minutes.",
+        "Season with salt and pepper.",
+        "Add lemon juice before serving."
+      ]
+    },
+    {
+      "id": 83, "title": "Oven-Roasted Chicken", "cuisine": "American", "category": "dinner",
+      "prep_time": 15, "cook_time": 75, "servings": 6, "difficulty": "easy",
+      "tags": ["chicken", "roast", "comfort-food"],
+      "ingredients": [
+        {"name": "whole chicken", "quantity": 1.8, "unit": "kg"},
+        {"name": "lemon", "quantity": 2, "unit": "pieces"},
+        {"name": "garlic", "quantity": 6, "unit": "cloves"},
+        {"name": "butter", "quantity": 4, "unit": "tbsp"},
+        {"name": "rosemary", "quantity": 2, "unit": "tbsp"},
+        {"name": "thyme", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt", "quantity": 1.5, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 1, "unit": "tsp"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix softened butter with herbs, garlic, salt, and pepper.",
+        "Loosen chicken skin and rub butter underneath and over skin.",
+        "Stuff cavity with lemon halves and garlic.",
+        "Roast at 200C for 1 hour 15 minutes, basting every 20 minutes.",
+        "Rest 10 minutes before carving."
+      ]
+    },
+    {
+      "id": 84, "title": "Beef Burgers (Homemade)", "cuisine": "American", "category": "lunch",
+      "prep_time": 15, "cook_time": 12, "servings": 4, "difficulty": "easy",
+      "tags": ["beef", "quick", "comfort-food"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 600, "unit": "g"},
+        {"name": "burger buns", "quantity": 4, "unit": "pieces"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "lettuce", "quantity": 4, "unit": "leaves"},
+        {"name": "tomatoes", "quantity": 1, "unit": "medium"},
+        {"name": "cheddar cheese", "quantity": 4, "unit": "slices"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "garlic powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "oil", "quantity": 1, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix beef with salt, pepper, and garlic powder. Form into 4 patties.",
+        "Sear in a hot pan with oil, 3 minutes per side.",
+        "Add cheese slice, cover until melted.",
+        "Toast buns.",
+        "Assemble: bun, lettuce, patty, tomato, onion, bun."
+      ]
+    },
+    {
+      "id": 85, "title": "Pancakes", "cuisine": "American", "category": "breakfast",
+      "prep_time": 10, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["breakfast", "sweet", "quick", "vegetarian"],
+      "ingredients": [
+        {"name": "all-purpose flour", "quantity": 1.5, "unit": "cups"},
+        {"name": "milk", "quantity": 1.25, "unit": "cups"},
+        {"name": "eggs", "quantity": 2, "unit": "pieces"},
+        {"name": "sugar", "quantity": 3, "unit": "tbsp"},
+        {"name": "baking powder", "quantity": 2, "unit": "tsp"},
+        {"name": "salt", "quantity": 0.25, "unit": "tsp"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "maple syrup", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Whisk dry ingredients together.",
+        "Beat in eggs, milk, and melted butter until smooth.",
+        "Heat a non-stick pan, pour 0.25 cup batter per pancake.",
+        "Cook until bubbles form, flip, cook 1 more minute.",
+        "Serve with butter and maple syrup."
+      ]
+    },
+    {
+      "id": 86, "title": "French Toast", "cuisine": "French", "category": "breakfast",
+      "prep_time": 10, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "tags": ["breakfast", "sweet", "quick", "vegetarian"],
+      "ingredients": [
+        {"name": "bread slices", "quantity": 8, "unit": "thick"},
+        {"name": "eggs", "quantity": 3, "unit": "pieces"},
+        {"name": "milk", "quantity": 0.5, "unit": "cup"},
+        {"name": "sugar", "quantity": 2, "unit": "tbsp"},
+        {"name": "cinnamon", "quantity": 0.5, "unit": "tsp"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "butter", "quantity": 3, "unit": "tbsp"},
+        {"name": "maple syrup", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Whisk eggs, milk, sugar, cinnamon, and vanilla.",
+        "Dip each bread slice in the mixture, soak 20 seconds per side.",
+        "Cook in buttered pan on medium heat until golden, 2-3 minutes per side.",
+        "Serve with maple syrup and dusting of cinnamon."
+      ]
+    },
+    {
+      "id": 87, "title": "Omelette (Cheese & Herb)", "cuisine": "French", "category": "breakfast",
+      "prep_time": 5, "cook_time": 5, "servings": 1, "difficulty": "easy",
+      "tags": ["breakfast", "vegetarian", "quick"],
+      "ingredients": [
+        {"name": "eggs", "quantity": 3, "unit": "pieces"},
+        {"name": "cheddar cheese", "quantity": 0.25, "unit": "cup"},
+        {"name": "fresh chives", "quantity": 1, "unit": "tbsp"},
+        {"name": "fresh parsley", "quantity": 1, "unit": "tbsp"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt", "quantity": 0.25, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.25, "unit": "tsp"}
+      ],
+      "steps": [
+        "Beat eggs with salt, pepper, and herbs.",
+        "Melt butter in a non-stick pan on medium-low heat.",
+        "Pour eggs, swirl to cover pan.",
+        "When edges set, sprinkle cheese on one half.",
+        "Fold over, slide onto plate."
+      ]
+    },
+    {
+      "id": 88, "title": "Quiche Lorraine (Halal)", "cuisine": "French", "category": "lunch",
+      "prep_time": 20, "cook_time": 40, "servings": 6, "difficulty": "medium",
+      "tags": ["chicken", "pie", "cheese"],
+      "ingredients": [
+        {"name": "pie crust", "quantity": 1, "unit": "sheet"},
+        {"name": "chicken breast (diced)", "quantity": 200, "unit": "g"},
+        {"name": "eggs", "quantity": 4, "unit": "pieces"},
+        {"name": "heavy cream", "quantity": 1, "unit": "cup"},
+        {"name": "gruyere cheese", "quantity": 1, "unit": "cup"},
+        {"name": "onion", "quantity": 1, "unit": "small"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt", "quantity": 0.5, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.25, "unit": "tsp"},
+        {"name": "nutmeg", "quantity": 0.25, "unit": "tsp"}
+      ],
+      "steps": [
+        "Sauté diced chicken and onion in butter until cooked.",
+        "Line a tart pan with crust, prick with fork.",
+        "Spread chicken and onion in crust, top with grated cheese.",
+        "Whisk eggs, cream, salt, pepper, and nutmeg. Pour over.",
+        "Bake at 180C for 35 minutes until set."
+      ]
+    },
+    {
+      "id": 89, "title": "Chocolate Lava Cake", "cuisine": "French", "category": "dessert",
+      "prep_time": 15, "cook_time": 12, "servings": 4, "difficulty": "easy",
+      "tags": ["dessert", "chocolate", "quick"],
+      "ingredients": [
+        {"name": "dark chocolate", "quantity": 200, "unit": "g"},
+        {"name": "butter", "quantity": 100, "unit": "g"},
+        {"name": "eggs", "quantity": 2, "unit": "pieces"},
+        {"name": "egg yolks", "quantity": 2, "unit": "pieces"},
+        {"name": "sugar", "quantity": 0.25, "unit": "cup"},
+        {"name": "all-purpose flour", "quantity": 3, "unit": "tbsp"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "powdered sugar", "quantity": 1, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Melt chocolate and butter in a double boiler.",
+        "Whisk eggs, yolks, and sugar until pale.",
+        "Fold chocolate mixture into eggs. Add flour and vanilla.",
+        "Pour into 4 buttered ramekins.",
+        "Bake at 200C for 10-12 minutes. Edges set, center soft.",
+        "Invert onto plate, dust with powdered sugar."
+      ]
+    },
+    {
+      "id": 90, "title": "Rice Pudding (Firni)", "cuisine": "South Asian", "category": "dessert",
+      "prep_time": 10, "cook_time": 30, "servings": 6, "difficulty": "easy",
+      "tags": ["dessert", "sweet", "rice", "vegetarian"],
+      "ingredients": [
+        {"name": "ground rice", "quantity": 0.25, "unit": "cup"},
+        {"name": "milk", "quantity": 4, "unit": "cups"},
+        {"name": "sugar", "quantity": 0.5, "unit": "cup"},
+        {"name": "cardamom powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "pistachios", "quantity": 2, "unit": "tbsp"},
+        {"name": "almonds", "quantity": 2, "unit": "tbsp"},
+        {"name": "rose water", "quantity": 1, "unit": "tsp"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"}
+      ],
+      "steps": [
+        "Dissolve ground rice in 0.5 cup cold milk.",
+        "Boil remaining milk, add sugar and cardamom.",
+        "Stir in rice paste, cook on low heat 20 minutes, stirring constantly.",
+        "Add saffron and rose water.",
+        "Pour into shallow dishes, garnish with nuts.",
+        "Chill before serving."
+      ]
+    },
+    {
+      "id": 91, "title": "Zarda (Sweet Rice)", "cuisine": "South Asian", "category": "dessert",
+      "prep_time": 15, "cook_time": 30, "servings": 6, "difficulty": "medium",
+      "tags": ["dessert", "sweet", "rice"],
+      "ingredients": [
+        {"name": "basmati rice", "quantity": 2, "unit": "cups"},
+        {"name": "sugar", "quantity": 1.5, "unit": "cups"},
+        {"name": "ghee", "quantity": 0.25, "unit": "cup"},
+        {"name": "cardamom", "quantity": 4, "unit": "pods"},
+        {"name": "cloves", "quantity": 4, "unit": "pieces"},
+        {"name": "cinnamon", "quantity": 1, "unit": "stick"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "pistachios", "quantity": 0.25, "unit": "cup"},
+        {"name": "almonds", "quantity": 0.25, "unit": "cup"},
+        {"name": "raisins", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Boil rice with whole spices until 70% cooked. Drain.",
+        "In a pot, melt ghee, add sugar and a cup of water to make syrup.",
+        "Add saffron and rice. Cover tightly.",
+        "Cook on low heat (dum) 20 minutes.",
+        "Garnish with fried nuts and raisins."
+      ]
+    },
+    {
+      "id": 92, "title": "Chicken Salanova", "cuisine": "Continental", "category": "dinner",
+      "prep_time": 20, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "tags": ["chicken", "cream", "quick"],
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 400, "unit": "g"},
+        {"name": "heavy cream", "quantity": 1, "unit": "cup"},
+        {"name": "garlic", "quantity": 4, "unit": "cloves"},
+        {"name": "mushrooms", "quantity": 200, "unit": "g"},
+        {"name": "spinach", "quantity": 2, "unit": "cups"},
+        {"name": "parmesan cheese", "quantity": 0.5, "unit": "cup"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 1, "unit": "tbsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+        {"name": "italian herbs", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Sear chicken in olive oil until golden. Set aside.",
+        "Sauté garlic and mushrooms in butter.",
+        "Add cream, parmesan, and Italian herbs. Simmer 5 minutes.",
+        "Return chicken, add spinach.",
+        "Cover and cook 10 minutes until chicken is done.",
+        "Serve over pasta or rice."
+      ]
+    },
+    {
+      "id": 93, "title": "Beef Meatballs in Sauce", "cuisine": "Italian", "category": "dinner",
+      "prep_time": 20, "cook_time": 35, "servings": 4, "difficulty": "easy",
+      "tags": ["beef", "comfort-food"],
+      "ingredients": [
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "bread crumbs", "quantity": 0.5, "unit": "cup"},
+        {"name": "egg", "quantity": 1, "unit": "piece"},
+        {"name": "parmesan cheese", "quantity": 0.25, "unit": "cup"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp"},
+        {"name": "tomato sauce", "quantity": 3, "unit": "cups"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "oregano", "quantity": 1, "unit": "tsp"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Mix beef, bread crumbs, egg, parmesan, garlic, and parsley. Form into balls.",
+        "Brown meatballs in olive oil. Set aside.",
+        "Sauté onion, add tomato sauce and oregano.",
+        "Return meatballs to sauce.",
+        "Simmer covered 25 minutes.",
+        "Serve over pasta or with bread."
+      ]
+    },
+    {
+      "id": 94, "title": "Chicken Soup (Classic)", "cuisine": "American", "category": "soup",
+      "prep_time": 15, "cook_time": 45, "servings": 6, "difficulty": "easy",
+      "tags": ["chicken", "soup", "comfort-food"],
+      "ingredients": [
+        {"name": "chicken", "quantity": 500, "unit": "g"},
+        {"name": "carrots", "quantity": 3, "unit": "medium"},
+        {"name": "celery", "quantity": 2, "unit": "stalks"},
+        {"name": "onion", "quantity": 1, "unit": "large"},
+        {"name": "garlic", "quantity": 3, "unit": "cloves"},
+        {"name": "chicken broth", "quantity": 6, "unit": "cups"},
+        {"name": "egg noodles", "quantity": 1.5, "unit": "cups"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp"},
+        {"name": "bay leaf", "quantity": 1, "unit": "piece"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Bring broth to boil with chicken, onion, garlic, and bay leaf.",
+        "Simmer 30 minutes. Remove chicken, shred.",
+        "Add carrots and celery, cook 10 minutes.",
+        "Add egg noodles, cook 7 minutes.",
+        "Return shredded chicken.",
+        "Season, garnish with parsley."
+      ]
+    },
+    {
+      "id": 95, "title": "Stuffed Bell Peppers", "cuisine": "Mediterranean", "category": "dinner",
+      "prep_time": 20, "cook_time": 40, "servings": 4, "difficulty": "easy",
+      "tags": ["beef", "rice", "healthy"],
+      "ingredients": [
+        {"name": "bell peppers", "quantity": 4, "unit": "large"},
+        {"name": "ground beef", "quantity": 400, "unit": "g"},
+        {"name": "cooked rice", "quantity": 1.5, "unit": "cups"},
+        {"name": "onion", "quantity": 1, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 2, "unit": "medium"},
+        {"name": "tomato sauce", "quantity": 1, "unit": "cup"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "cheese", "quantity": 0.5, "unit": "cup"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Cut tops off peppers, remove seeds.",
+        "Brown beef with onion, add tomatoes, cumin, paprika.",
+        "Mix in cooked rice.",
+        "Stuff peppers with mixture.",
+        "Place in baking dish, pour tomato sauce around.",
+        "Top with cheese, cover with foil.",
+        "Bake at 180C for 35 minutes."
+      ]
+    },
+    {
+      "id": 96, "title": "Grilled Lamb Chops", "cuisine": "Mediterranean", "category": "dinner",
+      "prep_time": 20, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "tags": ["lamb", "grilled", "quick"],
+      "ingredients": [
+        {"name": "lamb chops", "quantity": 12, "unit": "pieces"},
+        {"name": "garlic", "quantity": 5, "unit": "cloves"},
+        {"name": "rosemary", "quantity": 2, "unit": "tbsp"},
+        {"name": "thyme", "quantity": 1, "unit": "tbsp"},
+        {"name": "lemon juice", "quantity": 3, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "Dijon mustard", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt", "quantity": 1, "unit": "tsp"},
+        {"name": "black pepper", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        "Mix olive oil, garlic, herbs, lemon juice, mustard, salt, and pepper.",
+        "Marinate lamb chops for 1 hour.",
+        "Grill on high heat 3-4 minutes per side for medium.",
+        "Rest 5 minutes before serving."
+      ]
+    },
+    {
+      "id": 97, "title": "Chicken Biryani (Sindhi Style)", "cuisine": "Pakistani", "category": "lunch",
+      "prep_time": 30, "cook_time": 60, "servings": 8, "difficulty": "medium",
+      "tags": ["chicken", "rice", "spicy"],
+      "ingredients": [
+        {"name": "basmati rice", "quantity": 4, "unit": "cups"},
+        {"name": "chicken", "quantity": 1, "unit": "kg"},
+        {"name": "onions", "quantity": 4, "unit": "medium"},
+        {"name": "tomatoes", "quantity": 4, "unit": "medium"},
+        {"name": "yogurt", "quantity": 1, "unit": "cup"},
+        {"name": "biryani masala", "quantity": 3, "unit": "tbsp"},
+        {"name": "ginger-garlic paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "dried plums (aloo bukhara)", "quantity": 6, "unit": "pieces"},
+        {"name": "potatoes", "quantity": 2, "unit": "medium"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"},
+        {"name": "mint", "quantity": 0.25, "unit": "cup"},
+        {"name": "oil", "quantity": 0.5, "unit": "cup"}
+      ],
+      "steps": [
+        "Fry onions until golden. Add ginger-garlic paste and chicken.",
+        "Add tomatoes, yogurt, biryani masala, dried plums, and potatoes. Cook until chicken is tender.",
+        "Parboil rice with whole spices, drain at 70%.",
+        "Layer rice over chicken, top with saffron milk and mint.",
+        "Cover tightly, cook on high 5 minutes then low 20 minutes (dum).",
+        "Mix and serve."
+      ]
+    },
+    {
+      "id": 98, "title": "Vermicelli Kheer (Semiya Payasam)", "cuisine": "South Asian", "category": "dessert",
+      "prep_time": 10, "cook_time": 25, "servings": 6, "difficulty": "easy",
+      "tags": ["dessert", "sweet", "milk", "vegetarian"],
+      "ingredients": [
+        {"name": "vermicelli", "quantity": 1, "unit": "cup"},
+        {"name": "milk", "quantity": 4, "unit": "cups"},
+        {"name": "sugar", "quantity": 0.5, "unit": "cup"},
+        {"name": "ghee", "quantity": 2, "unit": "tbsp"},
+        {"name": "cardamom powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "cashews", "quantity": 2, "unit": "tbsp"},
+        {"name": "raisins", "quantity": 1, "unit": "tbsp"},
+        {"name": "saffron", "quantity": 1, "unit": "pinch"}
+      ],
+      "steps": [
+        "Roast vermicelli in ghee until golden.",
+        "Boil milk, add roasted vermicelli.",
+        "Cook on low heat 15 minutes, stirring.",
+        "Add sugar, cardamom, and saffron. Cook 5 more minutes.",
+        "Fry cashews and raisins in ghee, garnish.",
+        "Serve warm or chilled."
+      ]
+    },
+    {
+      "id": 99, "title": "Chicken Steam Roast", "cuisine": "Pakistani", "category": "dinner",
+      "prep_time": 30, "cook_time": 60, "servings": 6, "difficulty": "medium",
+      "tags": ["chicken", "roast", "spicy"],
+      "ingredients": [
+        {"name": "whole chicken", "quantity": 1.5, "unit": "kg"},
+        {"name": "yogurt", "quantity": 0.5, "unit": "cup"},
+        {"name": "ginger-garlic paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "red chili powder", "quantity": 1, "unit": "tbsp"},
+        {"name": "turmeric", "quantity": 0.5, "unit": "tsp"},
+        {"name": "garam masala", "quantity": 1, "unit": "tbsp"},
+        {"name": "lemon juice", "quantity": 2, "unit": "tbsp"},
+        {"name": "oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "green chilies", "quantity": 4, "unit": "pieces"},
+        {"name": "fresh cilantro", "quantity": 0.25, "unit": "cup"}
+      ],
+      "steps": [
+        "Marinate chicken with all spices, yogurt, and lemon juice for 3 hours.",
+        "Heat oil in a large pot, place marinated chicken.",
+        "Add 0.5 cup water, cover tightly with foil.",
+        "Cook on low heat 45 minutes, turning once.",
+        "Open lid, cook on high 10 minutes to crisp skin.",
+        "Garnish with chilies and cilantro."
+      ]
+    },
+    {
+      "id": 100, "title": "Sheer Khurma", "cuisine": "South Asian", "category": "dessert",
+      "prep_time": 15, "cook_time": 30, "servings": 6, "difficulty": "easy",
+      "tags": ["dessert", "sweet", "milk", "vermicelli", "eid"],
+      "ingredients": [
+        {"name": "vermicelli", "quantity": 0.5, "unit": "cup"},
+        {"name": "milk", "quantity": 4, "unit": "cups"},
+        {"name": "sugar", "quantity": 0.5, "unit": "cup"},
+        {"name": "ghee", "quantity": 3, "unit": "tbsp"},
+        {"name": "dates", "quantity": 6, "unit": "pieces"},
+        {"name": "cashews", "quantity": 0.25, "unit": "cup"},
+        {"name": "almonds", "quantity": 0.25, "unit": "cup"},
+        {"name": "pistachios", "quantity": 2, "unit": "tbsp"},
+        {"name": "cardamom powder", "quantity": 0.5, "unit": "tsp"},
+        {"name": "rose water", "quantity": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        "Roast vermicelli in ghee until golden.",
+        "Boil milk, add vermicelli, cook 15 minutes.",
+        "Add sugar, cardamom, and chopped dates.",
+        "Cook 10 more minutes until thick.",
+        "Stir in fried nuts and rose water.",
+        "Serve warm, garnished with pistachios."
+      ]
+    }
+  ]
+}
