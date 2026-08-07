@@ -3,8 +3,12 @@ import Login from "./Pages/Login";
 import Registration from "./Pages/Registration";
 import { AuthProvider } from "./Components/AuthContext";
 import { PrivateRoutes } from "./Components/PrivateRoutes";
-import Homepage from "./Pages/Homepage";
+// import Homepage from "./Pages/Homepage";
 import Recipes from "./Pages/Recipes";
+import Mealplanner from "./Pages/MealPlanner";
+import Shoppinglist from "./Pages/ShoppingList";
+import Favourites from "./Pages/Favourites";
+import Addrecipe from "./Pages/AddRecipe";
 
 function App() {
   return (
@@ -15,6 +19,10 @@ function App() {
             <Route element={<PrivateRoutes />} >
               {/* <Route element={<Homepage />} path="/Homepage"></Route> */}
               <Route element={<Recipes />} path="/Homepage"></Route>
+              <Route element={<Mealplanner />} path="/Mealplanner"></Route>
+              <Route element={<Shoppinglist />} path="/Shoppinglist"></Route>
+              <Route element={<Favourites />} path="/Favourites"></Route>
+              <Route element={<Addrecipe />} path="/Addrecipe"></Route>
             </Route>
             {/* <Route element={<Homepage />} path="/Homepage"></Route> */}
             <Route element={<Registration />} path="/Registration"></Route>
