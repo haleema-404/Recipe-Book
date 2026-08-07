@@ -1,0 +1,115 @@
+import { Avatar, Box, Button, FormControl, Input, Typography } from "@mui/joy"
+import KitchenIcon from '@mui/icons-material/Kitchen';
+import StoreIcon from '@mui/icons-material/Store';
+import AddIcon from '@mui/icons-material/Add';
+import SearchIcon from '@mui/icons-material/Search';
+import TuneIcon from '@mui/icons-material/Tune';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
+import { useNavigate } from "react-router-dom";
+
+function Navigationbar(){
+
+    const navigate = useNavigate();
+
+    return(
+        <Box sx={{
+            display: 'flex', flexDirection: 'column',
+            // border: 'solid 1px black',
+        }}>
+
+            <Box sx={{
+                display: 'flex', flexDirection: 'row', justifyContent: 'space-between',p: 0.5, 
+                // border: 'solid 1px red',
+            }}>
+                <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
+                <Avatar/>
+            </Box>
+
+            {/* Header 2.0 */}
+            <Box sx={{
+                display: 'flex', flexDirection: 'row', justifyContent: 'space-between',px: 2, py: 1, mb: 2,
+                // border: 'solid 1px green',
+            }}>
+
+                {/* 2.0 LEFT */}
+                <Box sx={{
+                    display: 'flex', flexDirection: 'row', gap: 2,
+                }}>
+                    <Button size="sm" startDecorator={<MenuBookOutlinedIcon sx={{fontSize: 18}} />} 
+                    sx={{
+                        bgcolor: '#5b84a3', border: "solid 1.5px #5b84a3", borderRadius: 60, color: '#faf6ee',
+                        '&:hover': {bgcolor: '#5b84a3e5', }
+                    }}
+                    onClick={()=> navigate('/Homepage')}> 
+                    Recipes
+                    </Button>
+                    <Button size="sm" startDecorator={<KitchenIcon sx={{fontSize: 18}} />} 
+                    sx={{
+                        bgcolor: '#5a9140', border: "solid 1.5px #5a9140", borderRadius: 60, color: '#faf6ee',
+                        '&:hover': {bgcolor: '#5a9140e6', }
+                    }}
+                    onClick={()=> navigate('/Mealplanner')}> 
+                    Meals
+                    </Button>
+                    <Button size="sm" startDecorator={<StoreIcon sx={{fontSize: 18}} />} 
+                    sx={{
+                        bgcolor: '#3d6b2c', border: "solid 1.5px #5a9140", borderRadius: 60, color: '#faf6ee',
+                        '&:hover': {bgcolor: '#3d6b2ce6', }
+                    }}
+                    onClick={()=> navigate('/Shoppinglist')}> 
+                    Shopping List
+                    </Button>
+                    <Button size="sm" startDecorator={<FavoriteBorderOutlinedIcon sx={{fontSize: 18}} />} 
+                    sx={{
+                        bgcolor: '#e2603a', border: "solid 1.5px #e2603a", borderRadius: 60, color: '#faf6ee',
+                        '&:hover': {bgcolor: '#e2613ae4', }
+                    }}
+                    onClick={()=> navigate('/Favourites')}> 
+                    Favourite
+                    </Button>
+                </Box>
+                
+                    {/* 2.0 RIGHT */}
+                <Box sx={{
+                    display: 'flex', flexDirection: 'row', gap: 2,
+                }}>
+                    <FormControl>
+                    <Input
+                        startDecorator={<SearchIcon />}
+                        sx={{
+                            bgcolor: "#f1eeee",
+                            color: "black",
+                            boxShadow: 'none',
+                        }}
+                        placeholder="Search your Recipe"
+                        type="search"
+                        // value={searchVal}
+                        // onChange{}
+                    />
+                    </FormControl>
+
+                    <Button size="sm"
+                    sx={{
+                        bgcolor: '#faf6ee', border: "solid 1.5px #a9d18e", borderRadius: 60, width: 30, height: 30, color: '#40682e',
+                        '&:hover': {bgcolor: '#a9d18e50', }
+                    }}>
+                    <TuneIcon sx={{fontSize: 18, color: '#2e332a'}} />
+                    </Button>
+
+                    
+                    <Button size="sm" startDecorator={<AddIcon sx={{fontSize: 18}} />} 
+                    sx={{
+                        bgcolor: '#f2a541', border: "solid 1.5px #f2a541", borderRadius: 60, color: '#faf6ee',
+                        '&:hover': {bgcolor: '#f2a541e6',  }
+                    }} 
+                    onClick={()=> navigate('/Addrecipe')}> 
+                    Add Recipe
+                    </Button>
+                </Box>
+            </Box>
+        </Box>
+    )
+}
+
+export default Navigationbar
