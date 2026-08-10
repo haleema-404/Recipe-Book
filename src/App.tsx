@@ -9,6 +9,7 @@ import Mealplanner from "./Pages/MealPlanner";
 import Shoppinglist from "./Pages/ShoppingList";
 import Favourites from "./Pages/Favourites";
 import Addrecipe from "./Pages/AddRecipe";
+import Instructions from "./Pages/Instructions";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
             {/* <Route element={<Homepage />} path="/Homepage"></Route> */}
             <Route element={<Registration />} path="/Registration"></Route>
             <Route element={<Login />} path="/Login"></Route>
+            <Route element={<Instructions />} path="/AddRecipe/Instructions"></Route>
           </Routes>
         </BrowserRouter>
       </AuthProvider>
