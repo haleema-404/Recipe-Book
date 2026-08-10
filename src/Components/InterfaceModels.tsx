@@ -12,6 +12,18 @@ interface UserLoginModel{
     password: string
 }
 
+interface RecipeDataModel{
+    title: string,
+    description: string,
+    cusine: string,
+    category: string,
+    prepTime: number | '',
+    cookTime: number | '',
+    servings: number | '',
+    difficulty: string,
+    image: string
+}
+
 interface JWT_Token{
     username: string,
     email: string,
@@ -33,4 +45,4 @@ interface AuthContextType{
     logout: () => void;
 }
 
-export {type UserRegisterModel, type UserLoginModel, type JWT_Token, type User, type AuthContextType}
+export {type UserRegisterModel, type UserLoginModel, type RecipeDataModel, type JWT_Token, type User, type AuthContextType}
