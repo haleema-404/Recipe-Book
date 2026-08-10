@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { type UserLoginModel } from "../Components/InterfaceModels";
 import api from "../API/api";
 import { useAuth } from "../Components/AuthContext";
+import background from "../Images/olive-green-background.jpg"
 
 function Login() {
     const navigate = useNavigate()
@@ -100,7 +101,7 @@ function Login() {
                         </Alert>}
                         
                         <Button type='submit'
-                        sx={{width: 300, bgcolor: '#5a9140', '&:hover': {bgcolor: '#5a9140ed',} }}>
+                        sx={{width: 300, bgcolor: '#3d6b2c', '&:hover': {bgcolor: '#3d6b2ce6',} }}>
                             Login
                         </Button>
                     </form>
@@ -108,18 +109,21 @@ function Login() {
             {/* RIGHT SIDE */}
                 <Box
                 sx={{
-                    bgcolor: '#5a9140',
+                    // bgcolor: '#5a9140',
                     width: 300,
                     height: 500,
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems:'center',
                     px: 2,
+                    backgroundImage: `url(${background})`,
+                    backgroundAttachment: 'fixed',
+                    backgroundSize: 'cover',
                 }}>
-                    <Typography level='h1' sx={{letterSpacing: 1, mt: 19, mb: 2, color: 'white',}}> Welcome Back</Typography>
-                    <Typography sx={{letterSpacing: 2, color: 'white',}} > Don't have an account yet?</Typography>
+                    <Typography level='h1' sx={{letterSpacing: 1, mt: 19, mb: 2, color: 'white', textShadow: '0px 4px 20px rgba(0, 0, 0, 0.49)'}}> Welcome Back</Typography>
+                    <Typography sx={{letterSpacing: 2, color: 'white', textShadow: '0px 4px 20px rgba(0, 0, 0, 0.49)'}} > Don't have an account yet?</Typography>
                     <Button onClick={()=> navigate('/Registration')} sx={{mt: 2, width: 150, bgcolor: '#ccc9c92f', border: 'solid 1px #ffffff95',
-                        '&:hover': {bgcolor: '#ccc9c95c'}
+                        '&:hover': {bgcolor: '#ccc9c95c'}, boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.4)',
                     }}> Register</Button>
                 </Box>
         </Sheet>

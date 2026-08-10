@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import {type UserRegisterModel } from '../Components/InterfaceModels';
 import api from '../API/api';
+import background from "../Images/olive-green-background.jpg";
 
 function Registration(){
 
@@ -79,11 +80,11 @@ function Registration(){
                 {/* LEFT SIDE */}
                 <Box
                 sx={{
-                    bgcolor: '#5a9140',
-                    // backgroundImage: 'url(..Images/green-pastel-background.jpg)',
-                    // backgroundSize: 'cover',
-                    // backgroundPosition: 'center',
-                    // backgroundRepeat: 'no-repeat',
+                    // bgcolor: '#5a9140',
+                    backgroundImage: `url(${background})`,
+                    backgroundRepeat: 'no-repeat',
+                    backgroundPosition: 'center',
+                    backgroundSize: 'cover',
                     width: 300,
                     height: 500,
                     display: 'flex',
@@ -91,8 +92,8 @@ function Registration(){
                     alignItems:'center',
                     px: 2
                 }}>
-                    <Typography level='h1' sx={{letterSpacing: 2, mt: 19, mb: 2, color: 'white',}}> Register</Typography>
-                    <Typography sx={{letterSpacing: 2, color: 'white',}} > Already have an account?</Typography>
+                    <Typography level='h1' sx={{letterSpacing: 2, mt: 19, mb: 2, color: 'white', textShadow: '0px 4px 20px rgba(0, 0, 0, 0.72)'}}> Register</Typography>
+                    <Typography sx={{letterSpacing: 2, color: 'white',textShadow: '0px 4px 20px rgba(0, 0, 0, 0.49)'}} > Already have an account?</Typography>
                     <Button onClick={()=> navigate('/Login')} sx={{mt: 2, width: 150, bgcolor: '#ccc9c92f', border: 'solid 1px #ffffff95',
                         '&:hover': {bgcolor: '#ccc9c95c'}
                     }}> Login</Button>
@@ -154,7 +155,7 @@ function Registration(){
                         </Alert>}
 
                         <Button type='submit'
-                        sx={{width: 300, bgcolor: '#5a9140', '&:hover': {bgcolor: '#5a9140ed',} }}>
+                        sx={{width: 300, bgcolor: '#3d6b2c', '&:hover': {bgcolor: '#3d6b2ce4',} }}>
                             Register
                         </Button>
                     </form>
