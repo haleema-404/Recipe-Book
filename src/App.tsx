@@ -8,8 +8,7 @@ import Recipes from "./Pages/Recipes";
 import Mealplanner from "./Pages/MealPlanner";
 import Shoppinglist from "./Pages/ShoppingList";
 import Favourites from "./Pages/Favourites";
-import Addrecipe from "./Pages/AddRecipe";
-import Instructions from "./Pages/Instructions";
+import AddRecipeWizard from "./Pages/AddRecipeWizard";
 
 function App() {
   return (
@@ -18,17 +17,17 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route element={<PrivateRoutes />} >
-              {/* <Route element={<Homepage />} path="/Homepage"></Route> */}
               <Route element={<Recipes />} path="/Homepage"></Route>
               <Route element={<Mealplanner />} path="/Mealplanner"></Route>
               <Route element={<Shoppinglist />} path="/Shoppinglist"></Route>
               <Route element={<Favourites />} path="/Favourites"></Route>
-              <Route element={<Addrecipe />} path="/Addrecipe"></Route>
+              {/* Since we have our forms sharing the same state in the AddRecipeWizard, which manages and pass
+              down he required props to our separeate pages, hence the route will go through the wizard */}
+              <Route element={<AddRecipeWizard />} path="/Recipe/new"></Route>
             </Route>
             {/* <Route element={<Homepage />} path="/Homepage"></Route> */}
             <Route element={<Registration />} path="/Registration"></Route>
             <Route element={<Login />} path="/Login"></Route>
-            <Route element={<Instructions />} path="/AddRecipe/Instructions"></Route>
           </Routes>
         </BrowserRouter>
       </AuthProvider>
