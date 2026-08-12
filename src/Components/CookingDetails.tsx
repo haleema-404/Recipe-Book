@@ -48,12 +48,12 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
 
     const handleAddInstruction = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        // const newInstruction = {
-        //     stepNumber: data.instructions.length + 1, // Automatically sequences steps (1, 2, 3...)
-        //     description: currentInstruction.description,
-        // };
+        const newInstruction = {
+            stepNumber: data.instructions.length + 1, // Automatically sequences steps (1, 2, 3...)
+            description: currentInstruction.description,
+        };
 
-        onUpdateInstructions([...data.instructions, currentInstruction]);
+        onUpdateInstructions([...data.instructions, newInstruction]);
         setCurrentInstruction({ stepNumber: '', description: '' }); // Clear field
         descInputRef.current?.focus();
     };
@@ -111,30 +111,6 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
                     {/* =========== INGREDIENTS LIST =========== */}
                     <Box sx={{width: 575}}>
                         <Typography level="h3" sx={{justifySelf: 'center', mb: 2, mt: 1,}}>Select ingredients for your dish</Typography>
-                        {/* Displaying ingredients */}
-                        <Box sx={{maxHeight: 350, overflow: 'auto' }}>
-                            <Typography level="title-md" fontSize={'sm'}>Ingredints Review:</Typography>
-
-                            {data.ingredients.length === 0 ? (
-                                <Typography level="body-sm">
-                                    No Ingredients added yet!
-                                </Typography>
-                            ) : (
-                                <Box sx={{mt: 1}}>
-                                    {data.ingredients.map((item, index) => (
-                                        <Box key={index} sx={{display: "flex", flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', px: 2, m: 1,
-                                        borderRadius: 8, bgcolor: '#97b2ad', }}>
-                                            <Typography sx={{color: '#faf6ee'}}>{item.quantity} {item.unit}-{item.name}</Typography>
-                                            <Button onClick={() => handleRemove(index)} 
-                                            sx={{bgcolor: '#97b2ad', '&:hover': {bgcolor: '#5b84a3'}}} 
-                                            >X</Button>
-                                        </Box>
-                                    ))}
-                                </Box>
-                            )}
-                        </Box>
-
-                        <Divider sx={{my: 2}}/>
 
                         {/* === Ingredient FIelds ==== */}
                         <Box sx={{mx: 1}}>
@@ -191,6 +167,31 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
                                 </Button>
                             </form>
                         </Box>
+
+                        <Divider sx={{my: 2}}/>
+
+                        {/* Displaying ingredients */}
+                        <Box sx={{maxHeight: 350, overflow: 'auto' }}>
+                            <Typography level="title-md" fontSize={'sm'}>Ingredints Review:</Typography>
+
+                            {data.ingredients.length === 0 ? (
+                                <Typography level="body-sm">
+                                    No Ingredients added yet!
+                                </Typography>
+                            ) : (
+                                <Box sx={{mt: 1}}>
+                                    {data.ingredients.map((item, index) => (
+                                        <Box key={index} sx={{display: "flex", flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', px: 2, m: 1,
+                                        borderRadius: 8, bgcolor: '#97b2ad', }}>
+                                            <Typography sx={{color: '#faf6ee'}}>{item.quantity} {item.unit}-{item.name}</Typography>
+                                            <Button onClick={() => handleRemove(index)} 
+                                            sx={{bgcolor: '#97b2ad', '&:hover': {bgcolor: '#5b84a3'}}} 
+                                            >X</Button>
+                                        </Box>
+                                    ))}
+                                </Box>
+                            )}
+                        </Box>
                         
                     </Box>
 
@@ -198,6 +199,29 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
                     {/* ============ INSTRUCTION LIST ============= */}
                     <Box sx={{width: 575}}>
                         <Typography level="h3" sx={{justifySelf: 'center', mb: 2, mt: 1}}>Add the Steps to cook it right</Typography>
+                        
+                        <Box sx={{mx: 1}}>
+                            <Typography sx={{fontWeight: 'bold', fontSize: 14}}>Add Instructions</Typography>
+                            <form onSubmit={handleAddInstruction}>
+                                <FormControl required
+                                    sx={{mb: 1,}}  >
+                                    <FormLabel>Instruction</FormLabel>
+                                    <Textarea minRows={4}
+                                        placeholder="Add the instruction step by step"
+                                        name="instruction"
+                                        value={currentInstruction.description}
+                                        onChange={(e) => setCurrentInstruction({ ...currentInstruction, description: e.target.value })}
+                                    />
+                                </FormControl>
+
+                                <Button type="submit" sx={{m: 1, width: 558, bgcolor: '#e2603a', '&:hover': {bgcolor: 'rgba(226, 97, 58, 0.9)'}}}> 
+                                    <AddIcon sx={{fontSize: 16}} />Add Instruction
+                                </Button>
+                            </form>
+                        </Box>
+                        
+                        <Divider sx={{my: 2}} />
+
                         {/* Displaying instructions */}
                         <Box sx={{maxHeight: 350, overflow: 'auto' }}>
                             <Typography level="h4" fontSize={'sm'}>Instructions:</Typography>
@@ -220,28 +244,6 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
                                     ))}
                                 </Box>
                             )}
-                        </Box>
-
-                        <Divider sx={{my: 2}} />
-
-                        <Box sx={{mx: 1}}>
-                            <Typography sx={{fontWeight: 'bold', fontSize: 14}}>Add Instructions</Typography>
-                            <form onSubmit={handleAddInstruction}>
-                                <FormControl required
-                                    sx={{mb: 1,}}  >
-                                    <FormLabel>Instruction</FormLabel>
-                                    <Textarea minRows={4}
-                                        placeholder="Add the instruction step by step"
-                                        name="instruction"
-                                        value={currentInstruction.description}
-                                        onChange={(e) => setCurrentInstruction({ ...currentInstruction, description: e.target.value })}
-                                    />
-                                </FormControl>
-
-                                <Button type="submit" sx={{m: 1, width: 558, bgcolor: '#e2603a', '&:hover': {bgcolor: 'rgba(226, 97, 58, 0.9)'}}}> 
-                                    <AddIcon sx={{fontSize: 16}} />Add Instruction
-                                </Button>
-                            </form>
                         </Box>
                         
                     </Box>

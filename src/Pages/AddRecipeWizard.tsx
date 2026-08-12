@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type { RecipeDataModel } from "../Components/InterfaceModels";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import CookingDetails from "../Components/CookingDetails";
 import RecipeDetailForm from "../Components/RecipeDetailForm";
+import api from "../API/api";
 
 function AddRecipeWizard() {
-  // const navigate = useNavigate();
+    const navigate = useNavigate();
     const [activeStep, setActiveStep] = useState(0);
+
     const [recipeData, setRecipeData] = useState<RecipeDataModel>({
         title: "",
         description: "",
@@ -28,19 +30,45 @@ function AddRecipeWizard() {
 
     // Final submit function called ONLY on Page 2
     const handleFinalSubmit = async () => {
-        // try {
-        // const response = await fetch('/api/recipes', {
-        //     method: 'POST',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify(recipeData),
-        // });
-        // if (!response.ok)
-        //     throw new Error('Failed to save recipe');
-        // alert('Recipe successfully created!');
-        // navigate("/Homepage")
-        // } catch (error) {
-        // console.error(error);
-        // }
+
+        console.log("Submitted")
+        
+        try{
+            const payload = {
+                title: recipeData.title,
+                description: recipeData.description,
+                cuisine: recipeData.cuisine,
+                category: recipeData.category,
+                prep_time: recipeData.prepTime,
+                cook_time: recipeData.cookTime,
+                servings: recipeData.servings,
+                difficulty: recipeData.difficulty,
+                image_path: recipeData.image,
+                ingredients: recipeData.ingredients,
+                instructions: recipeData.instructions
+            }
+            console.log("PAYLOAD: ", payload);
+            const response = await api.post("/recipes", payload)
+            console.log(response.data)
+
+            alert('Recipe successfully created!');
+            setRecipeData({
+                title: "",
+                description: "",
+                cuisine: "",
+                category: "",
+                prepTime: "",
+                cookTime: "",
+                servings: "",
+                difficulty: "",
+                image: "",
+                ingredients: [],
+                instructions: [],
+            })
+            navigate("/Homepage")
+        } catch (error) {
+            console.error(error)
+        }
     };
     return (
         <>
