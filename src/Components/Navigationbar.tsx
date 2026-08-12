@@ -7,10 +7,12 @@ import TuneIcon from '@mui/icons-material/Tune';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
 function Navigationbar(){
 
     const navigate = useNavigate();
+    const{logout} = useAuth();
 
     return(
         <Box sx={{
@@ -25,6 +27,16 @@ function Navigationbar(){
                 <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
                 <Avatar/>
             </Box>
+
+{/*  ========================= LOGOUT BUTTON ======================= */}
+            <Button size="sm" startDecorator={<MenuBookOutlinedIcon sx={{fontSize: 18}} />} 
+                sx={{
+                    bgcolor: '#5b84a3', border: "solid 1.5px #5b84a3", borderRadius: 60, color: '#faf6ee',
+                    '&:hover': {bgcolor: '#5b84a3e5', }
+                }}
+                onClick={logout}> 
+                LogOut
+            </Button>
 
             {/* Header 2.0 */}
             <Box sx={{
@@ -103,7 +115,7 @@ function Navigationbar(){
                         bgcolor: '#f2a541', border: "solid 1.5px #f2a541", borderRadius: 60, color: '#faf6ee',
                         '&:hover': {bgcolor: '#f2a541e6',  }
                     }} 
-                    onClick={()=> navigate('/Addrecipe')}> 
+                    onClick={()=> navigate('/Recipe/new')}> 
                     Add Recipe
                     </Button>
                 </Box>
