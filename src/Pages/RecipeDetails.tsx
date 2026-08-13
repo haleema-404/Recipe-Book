@@ -1,0 +1,112 @@
+import { Avatar, Box, Divider, Sheet, Typography } from "@mui/joy"
+import { useEffect, useState } from "react"
+import api from "../API/api"
+import { useParams } from "react-router-dom"
+import { type RecipeDetailsModel } from "../Components/InterfaceModels"
+
+function RecipeDetails(){
+
+    const {id} = useParams();
+    const[recipe, setRecipe] = useState<RecipeDetailsModel | null>(null);
+
+    const fetchRecipeDetails = async () => {
+        try{
+            const response = await api.get(`/recipes/${id}`)
+            console.log("RESPONSE: ", response)
+            console.log("RECIPE DETAILS: ", response.data.recipe)
+            setRecipe(response.data.recipe)
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+    
+    useEffect(() => {
+        fetchRecipeDetails();
+    }, [id])
+
+    if (!recipe) {
+        return <Typography sx={{ textAlign: 'center', mt: 10 }}>Loading recipe...</Typography>;
+    } 
+
+    return(
+        <Sheet sx={{bgcolor: '#faf6ee', px: 3}}>
+            {/* HEADER */}
+            <Box>
+                <Box sx={{
+                    display: 'flex', flexDirection: 'row', justifyContent: 'space-between',p: 0.5, 
+                    // border: 'solid 1px red',
+                }}>
+                    <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
+                    <Avatar/>
+                </Box>
+                
+                <Typography 
+                    level="h1" 
+                    fontFamily="'Vollkorn SC', serif" 
+                    sx={{ fontSize: { xs: 32, md: 43 }, mt: 6, textAlign: 'center', color: '#2e332a' }}
+                >
+                    {recipe.title}
+                </Typography>
+
+                {/* Description */}
+                <Typography level="body-lg" sx={{ mx: 'auto', my: 3, textAlign: 'center', maxWidth: '800px' }}>
+                    {recipe.description}
+                </Typography>
+
+                {/* Dish Photo */}
+                <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+                    {!recipe.image ? (
+                        <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>Image has not been added for the dish yet!</Typography>
+                    ):(
+                        <img 
+                        src={recipe.image} 
+                        alt="Dish-Picture" 
+                        style={{ width: '100%', maxWidth: '750px', height: 'auto', borderRadius: '12px', objectFit: 'cover' }} 
+                    />
+                    )}
+                </Box>
+
+                {/* Recipe Metadata Bar */}
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, justifyContent: 'center', 
+                    my: 4, p: 2, backgroundColor: '#f9f9f6', borderRadius: '8px' 
+                }}>
+                    <Typography level="body-md"><strong>Category:</strong> {recipe.category}</Typography>
+                    <Typography level="body-md"><strong>Cuisine:</strong> {recipe.cuisine}</Typography>
+                    <Typography level="body-md"><strong>Prep-Time:</strong> {recipe.prepTime}</Typography>
+                    <Typography level="body-md"><strong>Cook-Time:</strong> {recipe.cookTime}</Typography>
+                    <Typography level="body-md"><strong>Servings:</strong> {recipe.servings}</Typography>
+                    <Typography level="body-md"><strong>Difficulty:</strong> {recipe.difficulty}</Typography>
+                </Box>
+
+                {/* Ingredients Section */}
+                <Typography level="h3" sx={{ fontSize: 24, mt: 4, mb: 2, color: '#2e332a' }}>
+                    Ingredients
+                </Typography>
+                <Box component="ul" sx={{ pl: 3, '& li': { mb: 1, fontSize: 18 } }}>
+                    {/* Placeholder for dynamic mapping later: ingredients.map(...) */}
+                    {recipe.ingredients?.map((item, index) => (
+                        <li key={index}>
+                            {item.quantity} {item.unit} {item.name}
+                        </li>
+                    ))}
+                </Box>
+
+                {/* Instructions Section */}
+                <Typography level="h3" sx={{ fontSize: 24, mt: 4, mb: 2, color: '#2e332a' }}>
+                    Instructions
+                </Typography>
+                <Box component="ol" sx={{ pl: 3, lineHeight: 1.8, '& li': { mb: 1.5, fontSize: 18 } }}>
+                    {/* Placeholder for dynamic mapping later: instructions.map(...) */}
+                    {recipe.instructions?.map((step, index) => (
+                    <li key={index}>{step.description}</li>
+                ))}
+                </Box>
+
+                <Divider sx={{ my: 8 }} />
+            </Box>
+        </Sheet>
+    )
+}
+
+export default RecipeDetails
