@@ -27,6 +27,17 @@ function Recipe(){
         DisplayRecipe();
 
     }, [])
+
+    const deleteRecipe = async (id: number) => {
+        try{
+            const response = await api.delete(`/recipes/${id}`)
+            console.log(response.data.message)
+
+            DisplayRecipe();
+        } catch(error) {
+            console.error(error)
+        }
+    }
     return(
         <Sheet
         sx={{bgcolor: '#faf6ee'}}>
@@ -45,7 +56,8 @@ function Recipe(){
                     <Box>
                         {displayRecipe.map((recipe) => (
                             <Box key={recipe.id}
-                            onClick={() => navigate('/MealPlanner')}
+                            onClick={() => navigate(`/recipes/${recipe.id}`)}
+                            // onClick={() => navigate('/Recipe/id')}
                             sx={{ bgcolor: '#f2cc4163', p: 2, borderRadius: 14, mx: 2, my: 1,
                                 display: 'flex', flexDirection: 'row', justifyContent: 'space-between', cursor: 'pointer', // Changes cursor to a hand pointer
                                 transition: 'box-shadow 0.2s',
@@ -77,7 +89,11 @@ function Recipe(){
                                             <EditIcon fontSize="small" />
                                         </IconButton>
 
-                                        <IconButton size="sm">
+                                        <IconButton size="sm" 
+                                        onClick={(e) =>{
+                                            e.stopPropagation();
+                                            deleteRecipe(recipe.id)}
+                                        }>
                                             <DeleteIcon fontSize="small" />
                                         </IconButton>
                                     </Box>
