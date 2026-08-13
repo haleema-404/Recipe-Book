@@ -9,6 +9,7 @@ import Mealplanner from "./Pages/MealPlanner";
 import Shoppinglist from "./Pages/ShoppingList";
 import Favourites from "./Pages/Favourites";
 import AddRecipeWizard from "./Pages/AddRecipeWizard";
+import RecipeDetails from "./Pages/RecipeDetails";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
               <Route element={<Mealplanner />} path="/Mealplanner"></Route>
               <Route element={<Shoppinglist />} path="/Shoppinglist"></Route>
               <Route element={<Favourites />} path="/Favourites"></Route>
+              <Route element={<RecipeDetails />} path="/recipes/:id"></Route>
               {/* Since we have our forms sharing the same state in the AddRecipeWizard, which manages and pass
               down he required props to our separeate pages, hence the route will go through the wizard */}
               <Route element={<AddRecipeWizard />} path="/Recipe/new"></Route>
