@@ -20,7 +20,7 @@ export const AuthProvider: React.FC<{children: React.ReactNode }> = ({children})
             if(decode.exp * 1000 < Date.now() ){
                 return false;
             }
-            setActiveUser({ name: decode.username, email: decode.email })
+            setActiveUser({ name: decode.username, user_id: decode.id })
             return true;
         }catch(error){
             console.log("Token not found. Error: ", error)

@@ -65,13 +65,14 @@ interface RecipeDetailsModel{
 interface JWT_Token{
     username: string,
     email: string,
+    id: number,
     exp: number,
 }
 
 // FOR AUTH CONTEXT/ AUTH PROTECTION
 interface User{
     name: string;
-    email: string;
+    user_id: number;
 }
 
 interface AuthContextType{
