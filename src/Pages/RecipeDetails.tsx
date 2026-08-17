@@ -73,8 +73,8 @@ function RecipeDetails(){
                 }}>
                     <Typography level="body-md"><strong>Category:</strong> {recipe.category}</Typography>
                     <Typography level="body-md"><strong>Cuisine:</strong> {recipe.cuisine}</Typography>
-                    <Typography level="body-md"><strong>Prep-Time:</strong> {recipe.prepTime}</Typography>
-                    <Typography level="body-md"><strong>Cook-Time:</strong> {recipe.cookTime}</Typography>
+                    <Typography level="body-md"><strong>Prep-Time:</strong> {recipe.prep_time}</Typography>
+                    <Typography level="body-md"><strong>Cook-Time:</strong> {recipe.cook_time}</Typography>
                     <Typography level="body-md"><strong>Servings:</strong> {recipe.servings}</Typography>
                     <Typography level="body-md"><strong>Difficulty:</strong> {recipe.difficulty}</Typography>
                 </Box>
