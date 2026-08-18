@@ -21,7 +21,12 @@ const VisuallyHiddenInput = styled("input")`
     width: 1px;
 `;
 
-export default function ImageUpload() {
+// Define props interface so the parent can pass a callback function
+interface ImageUploadProps {
+    onUpdate: (data: { image: File | null }) => void;
+}
+
+export default function ImageUpload({ onUpdate }: ImageUploadProps) {
     // State for the selected file and preview URL
     const [selectedImage, setSelectedImage] = React.useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
@@ -32,6 +37,7 @@ export default function ImageUpload() {
         setSelectedImage(file);
         // Create a local temporary URL for previewing the image
         setPreviewUrl(URL.createObjectURL(file));
+        onUpdate({image: file}); // 👈 Notify parent component
         }
     };
 
@@ -41,6 +47,7 @@ export default function ImageUpload() {
         URL.revokeObjectURL(previewUrl); // Clean up memory
         setPreviewUrl(null);
         }
+        onUpdate({image: null}); // 👈 Notify parent component that it's cleared
     };
 
     return (

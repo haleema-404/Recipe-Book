@@ -186,7 +186,7 @@ function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
                     </Box>
 
                     {/* Component Imported */}
-                    <ImageUpload />
+                    <ImageUpload onUpdate={onUpdate}/>
 
                     <Button 
                     type="submit"
