@@ -14,7 +14,11 @@ function RecipeDetails(){
             const response = await api.get(`/recipes/${id}`)
             console.log("RESPONSE: ", response)
             console.log("RECIPE DETAILS: ", response.data.recipe)
-            setRecipe(response.data.recipe)
+            // setRecipe(response.data.recipe)
+            
+            setRecipe({...response.data.recipe, 
+                image: response.data.recipe.image_path,
+            })
 
         } catch (error) {
             console.error(error)
@@ -28,6 +32,8 @@ function RecipeDetails(){
     if (!recipe) {
         return <Typography sx={{ textAlign: 'center', mt: 10 }}>Loading recipe...</Typography>;
     } 
+
+    const BASE_URL = "http://127.0.0.1:8000";
 
     return(
         <Sheet sx={{bgcolor: '#faf6ee', px: 3}}>
@@ -60,8 +66,8 @@ function RecipeDetails(){
                         <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>Image has not been added for the dish yet!</Typography>
                     ):(
                         <img 
-                        src={recipe.image} 
-                        alt="Dish-Picture" 
+                        src={`${BASE_URL}${recipe.image}` } 
+                        alt={recipe.title}
                         style={{ width: '100%', maxWidth: '750px', height: 'auto', borderRadius: '12px', objectFit: 'cover' }} 
                     />
                     )}
@@ -73,9 +79,9 @@ function RecipeDetails(){
                 }}>
                     <Typography level="body-md"><strong>Category:</strong> {recipe.category}</Typography>
                     <Typography level="body-md"><strong>Cuisine:</strong> {recipe.cuisine}</Typography>
-                    <Typography level="body-md"><strong>Prep-Time:</strong> {recipe.prep_time}</Typography>
-                    <Typography level="body-md"><strong>Cook-Time:</strong> {recipe.cook_time}</Typography>
-                    <Typography level="body-md"><strong>Servings:</strong> {recipe.servings}</Typography>
+                    <Typography level="body-md"><strong>Prep-Time:</strong> {recipe.prep_time} minutes</Typography>
+                    <Typography level="body-md"><strong>Cook-Time:</strong> {recipe.cook_time} minutes</Typography>
+                    <Typography level="body-md"><strong>Servings:</strong> {recipe.servings} people</Typography>
                     <Typography level="body-md"><strong>Difficulty:</strong> {recipe.difficulty}</Typography>
                 </Box>
 
