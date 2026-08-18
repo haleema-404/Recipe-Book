@@ -47,8 +47,31 @@ function AddRecipeWizard() {
                 ingredients: recipeData.ingredients,
                 instructions: recipeData.instructions
             }
+
+            const formData = new FormData()
+            formData.append("title", recipeData.title)
+            if (recipeData.description)
+                formData.append("description", recipeData.description)
+            formData.append("cuisine", recipeData.cuisine)
+            formData.append("category", recipeData.category)
+            formData.append("prep_time", String(recipeData.prepTime) )
+            formData.append("cook_time", String(recipeData.cookTime))
+            formData.append("servings", String(recipeData.servings))
+            formData.append("difficulty", recipeData.difficulty)
+
+            formData.append("ingredients", JSON.stringify(recipeData.ingredients))
+            formData.append("instructions", JSON.stringify(recipeData.instructions))
+            if(recipeData.image)
+                formData.append("image_path", recipeData.image)
+
+            console.log("--- INSPECTING FORMDATA ---");
+            for (let [key, value] of formData.entries()) {
+                console.log(key, value);
+            }
+            console.log("-----------------------------");
+
             console.log("PAYLOAD: ", payload);
-            const response = await api.post("/recipes", payload)
+            const response = await api.post("/recipes", formData)
             console.log(response.data)
 
             alert('Recipe successfully created!');
