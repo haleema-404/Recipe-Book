@@ -85,7 +85,11 @@ function Recipe(){
                                             <FavoriteBorderIcon fontSize="small" />
                                         </IconButton>
 
-                                        <IconButton size="sm">
+                                        <IconButton size="sm"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            navigate(`/recipe/${recipe.id}/edit`)}
+                                        }>
                                             <EditIcon fontSize="small" />
                                         </IconButton>
 

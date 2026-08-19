@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { RecipeDataModel } from "../Components/InterfaceModels";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import CookingDetails from "../Components/CookingDetails";
 import RecipeDetailForm from "../Components/RecipeDetailForm";
 import api from "../API/api";
 
 function AddRecipeWizard() {
+    // For when n editing mode, filling the form fields with the id respective recipe values
+    const {id} = useParams();
+    const isEditing = Boolean(id);
     const navigate = useNavigate();
     const [activeStep, setActiveStep] = useState(0);
 
@@ -28,6 +31,39 @@ function AddRecipeWizard() {
         setRecipeData((prev) => ({ ...prev, ...fields }));
     };
 
+    // Helper functoin to fetch the recpe details for the edt phase
+    const fetchRecipeDetails = async (id: string) => {
+        try{
+            const response = await api.get(`/recipes/${id}`)
+            console.log("RECIPE DETAILS FOR EDT: ", response.data.recipe)
+
+            const data = response.data.recipe;
+            // console.log("DATA n data:", data)
+            setRecipeData({
+                title: data.title || "",
+                description: data.description || "",
+                cuisine: data.cuisine || "",
+                category: data.category || "",
+                prepTime: data.prep_time || "",
+                cookTime: data.cook_time || "",
+                servings: data.servings || "",
+                difficulty: data.difficulty || "",
+                image: data.image_path || "",
+                ingredients: data.ingredients || [],
+                instructions: data.instructions || [],
+            })
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    useEffect(() => {
+        if (isEditing && id) {
+        fetchRecipeDetails(id);
+        }
+    }, [id, isEditing]);
+    
     // Final submit function called ONLY on Page 2
     const handleFinalSubmit = async () => {
 
@@ -70,11 +106,25 @@ function AddRecipeWizard() {
             }
             console.log("-----------------------------");
 
-            console.log("PAYLOAD: ", payload);
-            const response = await api.post("/recipes", formData)
-            console.log(response.data)
+            if(id && isEditing){
+                const response = await api.put(`/recipes/${id}/edit`, formData)
+                console.log(response.data)
 
-            alert('Recipe successfully created!');
+                alert('Recipe successfully edited!');
+
+            }
+            else{
+                console.log("PAYLOAD: ", payload);
+                const response = await api.post("/recipes", formData)
+                console.log(response.data)
+
+                alert('Recipe successfully created!');
+            }
+            // console.log("PAYLOAD: ", payload);
+            // const response = await api.post("/recipes", formData)
+            // console.log(response.data)
+
+            
             setRecipeData({
                 title: "",
                 description: "",

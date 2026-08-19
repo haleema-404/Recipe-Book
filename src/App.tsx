@@ -26,6 +26,9 @@ function App() {
               {/* Since we have our forms sharing the same state in the AddRecipeWizard, which manages and pass
               down he required props to our separeate pages, hence the route will go through the wizard */}
               <Route element={<AddRecipeWizard />} path="/Recipe/new"></Route>
+              {/* For when to lead to the edit form; with the values filled */}
+              <Route element={<AddRecipeWizard />} path="/recipe/:id/edit"></Route>
+
             </Route>
             {/* <Route element={<Homepage />} path="/Homepage"></Route> */}
             <Route element={<Registration />} path="/Registration"></Route>
