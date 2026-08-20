@@ -97,9 +97,12 @@ function AddRecipeWizard() {
 
             formData.append("ingredients", JSON.stringify(recipeData.ingredients))
             formData.append("instructions", JSON.stringify(recipeData.instructions))
-            if(recipeData.image)
-                formData.append("image_path", recipeData.image)
 
+            if(recipeData.image instanceof File)
+                formData.append("image_path", recipeData.image)
+            else if(typeof recipeData.image === "string")
+                formData.append("existing_image_path", recipeData.image)
+            
             console.log("--- INSPECTING FORMDATA ---");
             for (let [key, value] of formData.entries()) {
                 console.log(key, value);

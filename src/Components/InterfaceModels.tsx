@@ -32,7 +32,7 @@ interface RecipeDataModel{
     cookTime: number | '',
     servings: number | '',
     difficulty: string,
-    image: string
+    image: File | string
 
     ingredients: Ingredients[],
     instructions: Instructions[]
