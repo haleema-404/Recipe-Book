@@ -1,6 +1,7 @@
 import { Box, Divider, IconButton, Sheet, Typography } from "@mui/joy"
 import Navigationbar from "../Components/Navigationbar";
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useEffect, useState } from "react";
@@ -35,6 +36,35 @@ function Recipe(){
 
             DisplayRecipe();
         } catch(error) {
+            console.error(error)
+        }
+    }
+
+    const handleFavoriteClick = async (id: number) => {
+
+        // Optimistic UI update for instant feedback
+        // it flips the state of the button, lightening fast
+        // if true -> false; f false -> true........so user thiks the site is very very fast
+        setDisplayRecipe((prevRecipes) =>
+            prevRecipes.map((recipe) =>
+            recipe.id === id ? { ...recipe, is_favorite: !recipe.is_favorite } : recipe
+            )
+        );
+        try{
+            const response = await api.post(`/recipes/${id}/favorites`)
+            console.log(response.data.message)
+
+            setDisplayRecipe((prevRecipes) =>
+                prevRecipes.map((recipe) =>
+                    recipe.id === id ? { ...recipe, is_favorite: response.data.is_favorite } : recipe
+            ));
+            
+        } catch (error) {
+            // 3. Revert if it fails
+            setDisplayRecipe((prevRecipes) =>
+                prevRecipes.map((recipe) =>
+                    recipe.id === id ? { ...recipe, is_favorite: !recipe.is_favorite } : recipe
+            ));
             console.error(error)
         }
     }
@@ -81,8 +111,17 @@ function Recipe(){
                                 </Box>
                                 <Box>
                                     <Box sx={{display: 'flex', flexDirection: 'row', alignContent: 'center',  gap: 1, mr: 4,}}>
-                                        <IconButton size="sm">
-                                            <FavoriteBorderIcon fontSize="small" />
+                                        {/* ----------- Favourite Icon --------- */}
+                                        <IconButton size="sm"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleFavoriteClick(recipe.id);
+                                        }}>
+                                            { recipe.is_favorite ? (
+                                                <FavoriteIcon color="error" fontSize="small"/>
+                                            ) : (
+                                                <FavoriteBorderIcon color="error" fontSize="small" />
+                                            )}
                                         </IconButton>
 
                                         <IconButton size="sm"
