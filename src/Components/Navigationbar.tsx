@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, FormControl, Input, Typography } from "@mui/joy"
+import { Avatar, Box, Button, Divider, FormControl, Input, Typography } from "@mui/joy"
 import KitchenIcon from '@mui/icons-material/Kitchen';
 import StoreIcon from '@mui/icons-material/Store';
 import AddIcon from '@mui/icons-material/Add';
@@ -16,7 +16,7 @@ function Navigationbar(){
 
     return(
         <Box sx={{
-            display: 'flex', flexDirection: 'column',
+            display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, zIndex: 1000, bgcolor: '#faf6ee'
             // border: 'solid 1px black',
         }}>
 
@@ -120,6 +120,8 @@ function Navigationbar(){
                     </Button>
                 </Box>
             </Box>
+
+            <Divider sx={{height: 5, mb:1}} />
         </Box>
     )
 }

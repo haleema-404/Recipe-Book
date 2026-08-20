@@ -114,13 +114,13 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
 
                         {/* === Ingredient FIelds ==== */}
                         <Box sx={{mx: 1}}>
-                            <Typography sx={{fontWeight: 'bold', fontSize: 14}}>Add Ingridient</Typography>
+                            <Typography sx={{fontWeight: 'bold', fontSize: 14}}>Add Ingredient</Typography>
 
                             <form onSubmit={handleAddIngredient}>
                                 <FormControl required
                                 sx={{mb: 1,}} >
                                     <FormLabel>Name</FormLabel>
-                                    <Input type='text' placeholder='Ingridient Name' 
+                                    <Input type='text' placeholder='Ingredient Name' 
                                     name='name'
                                     value={currentIngredient.name}
                                     onChange={(e) => setCurrentIngredient({ ...currentIngredient, name: e.target.value })}
@@ -148,15 +148,21 @@ function CookingDetails({data, onUpdateIngredients, onUpdateInstructions, onBack
                                             required
                                             sx={{ minWidth: 275 }}
                                             >
-                                            <Option value="cup">Cup</Option>
-                                            <Option value="tbsp">Tbsp</Option>
-                                            <Option value="tsp">Tsp</Option>
-                                            <Option value="pieces">Pieces</Option>
-                                            <Option value="litre">Litre</Option>
-                                            <Option value="gram">Gram</Option>
-                                            <Option value="small">Small</Option>
-                                            <Option value="medium">Medium</Option>
-                                            <Option value="large">Large</Option>
+                                            <Option value="Cup(s)">Cup(s)</Option>
+                                            <Option value="Tbsp">Tbsp</Option>
+                                            <Option value="Tsp">Tsp</Option>
+                                            <Option value="Litre">Litre</Option>
+                                            <Option value="Millilitre">Millilitre</Option>
+                                            <Option value="Gram">Gram</Option>
+                                            <Option value="Kilogram">Kilogram</Option>
+                                            <Option value="Piece(s)">Piece(s)</Option>
+                                            <Option value="Clove(s)">Clove(s)</Option>
+                                            <Option value="Small">Small</Option>
+                                            <Option value="Medium">Medium</Option>
+                                            <Option value="Large">Large</Option>
+                                            <Option value="Pinch">Pinch</Option>
+                                            <Option value="To Taste">To Taste</Option>
+                                            <Option value="As Required">As Required</Option>
                                         </Select>
                                     </FormControl>
                                 </Box>

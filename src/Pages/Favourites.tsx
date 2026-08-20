@@ -97,15 +97,16 @@ function Favourites(){
                                 <Box>
                                     <Box sx={{display: 'flex', flexDirection: 'row', alignContent: 'center',  gap: 1, mr: 4,}}>
                                         {/* ----------- Favourite Icon --------- */}
-                                        <IconButton size="sm"
+                                        <IconButton size="md"
+                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             handleFavoriteClick(recipe.id);
                                         }}>
                                             { recipe.is_favorite ? (
-                                                <FavoriteIcon color="error" fontSize="small"/>
+                                                <FavoriteIcon fontSize="medium" sx={{color: "#e2603a"}}/>
                                             ) : (
-                                                <FavoriteBorderIcon color="error" fontSize="small" />
+                                                <FavoriteBorderIcon fontSize="medium" sx={{color: "#e2603a"}} />
                                             )}
                                         </IconButton>
 

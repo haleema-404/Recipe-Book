@@ -15,7 +15,7 @@ interface Props {
         cookTime: number | '';
         servings: number | '';
         difficulty: string;
-        image: string
+        image: File | string
     };
     onUpdate: (fields: Partial<any>) => void;
     onNext: () => void;
@@ -120,10 +120,10 @@ function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
                                 required
                                 sx={{ minWidth: 290 }}
                                 >
-                                <Option value="breakfast">Breakfast</Option>
-                                <Option value="lunch">Lunch</Option>
-                                <Option value="dinner">Dinner</Option>
-                                <Option value="snacks">Snacks</Option>
+                                <Option value="Breakfast">Breakfast</Option>
+                                <Option value="Lunch">Lunch</Option>
+                                <Option value="Dinner">Dinner</Option>
+                                <Option value="Snacks">Snacks</Option>
                             </Select>
                         </FormControl>
                     </Box>
@@ -178,9 +178,9 @@ function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
                                 required
                                 sx={{ minWidth: 290 }}
                                 >
-                                <Option value="easy">Easy</Option>
-                                <Option value="medium">Medium</Option>
-                                <Option value="hard">Hard</Option>
+                                <Option value="Easy">Easy</Option>
+                                <Option value="Medium">Medium</Option>
+                                <Option value="Hard">Hard</Option>
                             </Select>
                         </FormControl>
                     </Box>

@@ -1,11 +1,13 @@
-import { Avatar, Box, Divider, Sheet, Typography } from "@mui/joy"
+import { Box, Button, Divider, Sheet, Typography } from "@mui/joy"
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import EditIcon from '@mui/icons-material/Edit';
 import { useEffect, useState } from "react"
 import api from "../API/api"
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { type RecipeDetailsModel } from "../Components/InterfaceModels"
 
 function RecipeDetails(){
-
+    const navigate = useNavigate()
     const {id} = useParams();
     const[recipe, setRecipe] = useState<RecipeDetailsModel | null>(null);
 
@@ -38,19 +40,40 @@ function RecipeDetails(){
     return(
         <Sheet sx={{bgcolor: '#faf6ee', px: 3}}>
             {/* HEADER */}
-            <Box>
+            <Box sx={{position: 'sticky', top: 0, zIndex: 1000, bgcolor: '#faf6ee'}}>
                 <Box sx={{
                     display: 'flex', flexDirection: 'row', justifyContent: 'space-between',p: 0.5, 
                     // border: 'solid 1px red',
                 }}>
                     <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
-                    <Avatar/>
                 </Box>
-                
+
+                <Box sx={{
+                    display: 'flex', flexDirection: 'row', justifyContent: 'space-between', p: 0.5, gap: 1 }}>
+
+                    <Button size="sm"
+                    sx={{bgcolor: '#faf6ee', border: "solid 1.5px #2e332a", borderRadius: 16, width: 32, height: 30, color: '#2e332a',
+                        '&:hover': {bgcolor: 'rgba(46, 51, 42, 0.04)', }
+                    }}
+                    onClick={()=> navigate('/Homepage')}> 
+                    <ArrowBackIosIcon sx={{fontSize: 12, color: '#2e332a'}} />
+                    </Button>
+                    <Button size="sm" startDecorator={<EditIcon sx={{fontSize: 14}} />} 
+                    sx={{
+                        bgcolor: '#f2a541', border: "solid 1.5px #f2a541", borderRadius: 60, color: '#faf6ee',
+                        '&:hover': {bgcolor: '#f2a541e6',  }
+                    }}
+                    onClick={()=> navigate(`/recipe/${recipe.id}/edit`)}> 
+                    Edit Recipe
+                    </Button>
+                </Box>
+            </Box>
+            <Box>
                 <Typography 
                     level="h1" 
                     fontFamily="'Vollkorn SC', serif" 
-                    sx={{ fontSize: { xs: 32, md: 43 }, mt: 6, textAlign: 'center', color: '#2e332a' }}
+                    sx={{ fontSize: { xs: 32, md: 43 }, mt: 6, textAlign: 'center', color: '#2e332a',
+                    position: 'sticky', top: 105, zIndex: 1000, bgcolor: '#faf6ee'}}
                 >
                     {recipe.title}
                 </Typography>
@@ -93,7 +116,10 @@ function RecipeDetails(){
                     {/* Placeholder for dynamic mapping later: ingredients.map(...) */}
                     {recipe.ingredients?.map((item, index) => (
                         <li key={index}>
-                            {item.quantity} {item.unit} {item.name}
+                            <Box sx={{display: 'flex', flexDirection: 'row', justifyContent: 'space-between', borderBottom: '1px solid #eee7d8',}}>
+                                <Box>{item.name}</Box> <Box sx={{minWidth: 350, color: '#6b6f64'}}>{item.quantity} {item.unit} </Box>
+                            </Box>
+                            
                         </li>
                     ))}
                 </Box>

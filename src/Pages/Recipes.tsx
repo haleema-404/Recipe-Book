@@ -1,4 +1,4 @@
-import { Box, Divider, IconButton, Sheet, Typography } from "@mui/joy"
+import { Box, IconButton, Sheet, Typography } from "@mui/joy"
 import Navigationbar from "../Components/Navigationbar";
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FavoriteIcon from '@mui/icons-material/Favorite';
@@ -74,9 +74,9 @@ function Recipe(){
             {/* -------------- Navigation Header Component ------------ */}
             <Navigationbar />
 
-            <Divider sx={{height: 5, mb:2}} />
+            {/* <Divider sx={{height: 5, mb:2}} /> */}
             {/* --------------- Body Component -------------- */}
-            <Box>
+            <Box sx={{pb: 10, height: '90vh'}}>
 
                 {displayRecipe.length === 0 ? (
                     <Box>
@@ -87,7 +87,6 @@ function Recipe(){
                         {displayRecipe.map((recipe) => (
                             <Box key={recipe.id}
                             onClick={() => navigate(`/recipes/${recipe.id}`)}
-                            // onClick={() => navigate('/Recipe/id')}
                             sx={{ bgcolor: '#f2cc4163', p: 2, borderRadius: 14, mx: 2, my: 1,
                                 display: 'flex', flexDirection: 'row', justifyContent: 'space-between', cursor: 'pointer', // Changes cursor to a hand pointer
                                 transition: 'box-shadow 0.2s',
@@ -112,32 +111,35 @@ function Recipe(){
                                 <Box>
                                     <Box sx={{display: 'flex', flexDirection: 'row', alignContent: 'center',  gap: 1, mr: 4,}}>
                                         {/* ----------- Favourite Icon --------- */}
-                                        <IconButton size="sm"
+                                        <IconButton size="md"
+                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             handleFavoriteClick(recipe.id);
                                         }}>
                                             { recipe.is_favorite ? (
-                                                <FavoriteIcon color="error" fontSize="small"/>
+                                                <FavoriteIcon fontSize="medium" sx={{color: "#e2603a"}}/>
                                             ) : (
-                                                <FavoriteBorderIcon color="error" fontSize="small" />
+                                                <FavoriteBorderIcon fontSize="medium" sx={{color: "#e2603a"}} />
                                             )}
                                         </IconButton>
 
-                                        <IconButton size="sm"
+                                        <IconButton size="md"
+                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, color: "#72531d" }}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             navigate(`/recipe/${recipe.id}/edit`)}
                                         }>
-                                            <EditIcon fontSize="small" />
+                                            <EditIcon fontSize="medium" />
                                         </IconButton>
 
-                                        <IconButton size="sm" 
+                                        <IconButton size="md" color="danger"
+                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
                                         onClick={(e) =>{
                                             e.stopPropagation();
                                             deleteRecipe(recipe.id)}
                                         }>
-                                            <DeleteIcon fontSize="small" />
+                                            <DeleteIcon fontSize="medium" />
                                         </IconButton>
                                     </Box>
                                 </Box>
@@ -146,37 +148,6 @@ function Recipe(){
                         ))}
                     </Box>
                 )}
-
-                <Box sx={{ bgcolor: '#f2cc4163', p: 2, borderRadius: 14, mx: 2, my: 1,
-                    display: 'flex', flexDirection: 'row', justifyContent: 'space-between'
-                }}>
-                    <Box>
-                        <Box sx={{ display: "flex", flexDirection: 'row', gap: 3, mb: 0.2}}>
-                            <Typography level="h3">Grilled Chicken Salad</Typography>
-                            {/* <Typography sx={{bgcolor: '#f18080bf', width: 70, p: 0.5, borderRadius: 20, }}> category</Typography> */}
-                        </Box>
-                        <Typography level="body-md" sx={{width: 800,}}>
-                            A juicy, flame-kissed grilled chicken breast topped with fresh lettuce, 
-                            ripe tomatoes, and creamy mayo, all nestled between toasted, golden-brown buns.
-                        </Typography>
-                    </Box>
-                    <Box>
-                        <Box sx={{display: 'flex', flexDirection: 'row', gap: 1, mr: 4,}}>
-                            <IconButton size="sm">
-                                <FavoriteBorderIcon fontSize="small" />
-                            </IconButton>
-
-                            <IconButton size="sm">
-                                <EditIcon fontSize="small" />
-                            </IconButton>
-
-                            <IconButton size="sm">
-                                <DeleteIcon fontSize="small" />
-                            </IconButton>
-                        </Box>
-                    </Box>
-
-                </Box>
 
             </Box>
         </Sheet>
