@@ -10,16 +10,29 @@ import api from "../API/api";
 import { useNavigate } from "react-router-dom";
 
 function Recipe(){
-    
+
     const navigate = useNavigate();
     const[recipe, setRecipe] = useState<DisplayRecipeModel[]>([])
-    const[searchVal, setSearchVal] = useState<string>("")
+// ---------- Handling Search and filter functions -----------------
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
+    const[searchVal, setSearchVal] = useState<string>("");
+    const[selectedCategory, setSelectedCategory] = useState<string>("All")
+    const[selectedCuisine, setSelectedCuisine] = useState<string>("All");
+    // const[selectedTag, setSelectedTag] = useState<string>("All");
+
     // React Hook that caches (memoizes) the result of a calculation between re-renders
     // similar to useEffect to requires two arg 
     // filteredRecipes s a variable containing all the searched recipes
     const filteredRecipes = useMemo(() => {
-        return recipe.filter((recipe) => recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim()));
-    }, [searchVal, recipe])
+        return recipe.filter((recipe) => {
+            const searchRes = recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim())
+            const categoryRes = selectedCategory === "All" || recipe.category === selectedCategory;
+            const cuisineRes = selectedCuisine === "All" || recipe.cuisine ===selectedCuisine;
+            // const tagRes = selectedTag === "All" || recipe.tag === selectedTag;
+
+            return searchRes && categoryRes && cuisineRes;
+        });
+    }, [searchVal, recipe, selectedCategory, selectedCuisine] )
 
     const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearchVal(event.target.value);
@@ -84,7 +97,18 @@ function Recipe(){
         <Sheet
         sx={{bgcolor: '#faf6ee'}}>
             {/* -------------- Navigation Header Component ------------ */}
-            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} />
+            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} 
+            open={isFilterOpen}
+            onOpen={() => setIsFilterOpen(true)}
+            onClose={() => setIsFilterOpen(false)}
+            recipes={recipe} // Passed so we can dynamically extract unique categories/cuisines/tags
+            category={selectedCategory}
+            setCategory={setSelectedCategory}
+            cuisine={selectedCuisine}
+            setCuisine={setSelectedCuisine}
+            // selectedTag={selectedTag}
+            // setSelectedTag={setSelectedTag}
+            />
 
             {/* --------------- Body Component -------------- */}
             <Box sx={{pb: 10, height: '90vh'}}>
