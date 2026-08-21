@@ -4,31 +4,43 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { DisplayRecipeModel } from "../Components/InterfaceModels";
 import api from "../API/api";
 import { useNavigate } from "react-router-dom";
 
 function Recipe(){
+    
     const navigate = useNavigate();
-    const[displayRecipe, setDisplayRecipe] = useState<DisplayRecipeModel[]>([])
+    const[recipe, setRecipe] = useState<DisplayRecipeModel[]>([])
+    const[searchVal, setSearchVal] = useState<string>("")
+    // React Hook that caches (memoizes) the result of a calculation between re-renders
+    // similar to useEffect to requires two arg 
+    // filteredRecipes s a variable containing all the searched recipes
+    const filteredRecipes = useMemo(() => {
+        return recipe.filter((recipe) => recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim()));
+    }, [searchVal, recipe])
 
+    const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setSearchVal(event.target.value);
+    };
+// -------- Displaying the Fetched Recipes ------------
     const DisplayRecipe = async () => {
         try{
             const response = await api.get("/recipes")
             const data = response.data;
             // alert(data.message)
-            setDisplayRecipe(data.recipes)
+            setRecipe(data.recipes)
         } catch (error) {
             console.error(error)
         }
     }
-
+// -------------------- When user lands on the page ----------------
     useEffect(() => {
         DisplayRecipe();
 
     }, [])
-
+// ----------- Delete Recipe --------- 
     const deleteRecipe = async (id: number) => {
         try{
             const response = await api.delete(`/recipes/${id}`)
@@ -39,13 +51,13 @@ function Recipe(){
             console.error(error)
         }
     }
-
+// ----------- Add to Favorites -----------------
     const handleFavoriteClick = async (id: number) => {
 
         // Optimistic UI update for instant feedback
         // it flips the state of the button, lightening fast
         // if true -> false; f false -> true........so user thiks the site is very very fast
-        setDisplayRecipe((prevRecipes) =>
+        setRecipe((prevRecipes) =>
             prevRecipes.map((recipe) =>
             recipe.id === id ? { ...recipe, is_favorite: !recipe.is_favorite } : recipe
             )
@@ -54,14 +66,14 @@ function Recipe(){
             const response = await api.post(`/recipes/${id}/favorites`)
             console.log(response.data.message)
 
-            setDisplayRecipe((prevRecipes) =>
+            setRecipe((prevRecipes) =>
                 prevRecipes.map((recipe) =>
                     recipe.id === id ? { ...recipe, is_favorite: response.data.is_favorite } : recipe
             ));
             
         } catch (error) {
             // 3. Revert if it fails
-            setDisplayRecipe((prevRecipes) =>
+            setRecipe((prevRecipes) =>
                 prevRecipes.map((recipe) =>
                     recipe.id === id ? { ...recipe, is_favorite: !recipe.is_favorite } : recipe
             ));
@@ -72,19 +84,20 @@ function Recipe(){
         <Sheet
         sx={{bgcolor: '#faf6ee'}}>
             {/* -------------- Navigation Header Component ------------ */}
-            <Navigationbar />
+            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} />
 
-            {/* <Divider sx={{height: 5, mb:2}} /> */}
             {/* --------------- Body Component -------------- */}
             <Box sx={{pb: 10, height: '90vh'}}>
 
-                {displayRecipe.length === 0 ? (
+                {filteredRecipes.length === 0 ? (
                     <Box>
-                        <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>You haven't added any recipe yet! Add some</Typography>
+                        <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>
+                            {searchVal ? `No Recipes found for ${searchVal}` :  "You haven't added any recipe yet! Add some" }
+                            </Typography>
                     </Box>
                 ):(
                     <Box>
-                        {displayRecipe.map((recipe) => (
+                        {filteredRecipes.map((recipe) => (
                             <Box key={recipe.id}
                             onClick={() => navigate(`/recipes/${recipe.id}`)}
                             sx={{ bgcolor: '#f2cc4163', p: 2, borderRadius: 14, mx: 2, my: 1,
@@ -108,47 +121,44 @@ function Recipe(){
                                         {recipe.description}
                                     </Typography>
                                 </Box>
-                                <Box>
-                                    <Box sx={{display: 'flex', flexDirection: 'row', alignContent: 'center',  gap: 1, mr: 4,}}>
-                                        {/* ----------- Favourite Icon --------- */}
-                                        <IconButton size="md"
-                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleFavoriteClick(recipe.id);
-                                        }}>
-                                            { recipe.is_favorite ? (
-                                                <FavoriteIcon fontSize="medium" sx={{color: "#e2603a"}}/>
-                                            ) : (
-                                                <FavoriteBorderIcon fontSize="medium" sx={{color: "#e2603a"}} />
-                                            )}
-                                        </IconButton>
-
-                                        <IconButton size="md"
-                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, color: "#72531d" }}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            navigate(`/recipe/${recipe.id}/edit`)}
-                                        }>
-                                            <EditIcon fontSize="medium" />
-                                        </IconButton>
-
-                                        <IconButton size="md" color="danger"
-                                        sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
-                                        onClick={(e) =>{
-                                            e.stopPropagation();
-                                            deleteRecipe(recipe.id)}
-                                        }>
-                                            <DeleteIcon fontSize="medium" />
-                                        </IconButton>
-                                    </Box>
+                            {/* ------------- ICONS --------- */}
+                                <Box sx={{display: 'flex', flexDirection: 'row', alignContent: 'center',  gap: 1, mr: 4,}}>
+                                {/* ----------- Favourite Icon --------- */}
+                                    <IconButton size="md"
+                                    sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleFavoriteClick(recipe.id);
+                                    }}>
+                                        { recipe.is_favorite ? (
+                                            <FavoriteIcon fontSize="medium" sx={{color: "#e2603a"}}/>
+                                        ) : (
+                                            <FavoriteBorderIcon fontSize="medium" sx={{color: "#e2603a"}} />
+                                        )}
+                                    </IconButton>
+                                {/* ----------- Edit Icon --------- */}
+                                    <IconButton size="md"
+                                    sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, color: "#72531d" }}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        navigate(`/recipe/${recipe.id}/edit`)}
+                                    }>
+                                        <EditIcon fontSize="medium" />
+                                    </IconButton>
+                                {/* ----------- Delete Icon --------- */}
+                                    <IconButton size="md" color="danger"
+                                    sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
+                                    onClick={(e) =>{
+                                        e.stopPropagation();
+                                        deleteRecipe(recipe.id)}
+                                    }>
+                                        <DeleteIcon fontSize="medium" />
+                                    </IconButton>
                                 </Box>
-
                             </Box>
                         ))}
                     </Box>
                 )}
-
             </Box>
         </Sheet>
     )

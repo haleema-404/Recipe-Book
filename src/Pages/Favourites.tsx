@@ -5,20 +5,31 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Navigationbar from "../Components/Navigationbar";
 import api from "../API/api";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { type DisplayRecipeModel } from "../Components/InterfaceModels";
 import { useNavigate } from "react-router-dom";
 
 function Favourites(){
 
-    const [favoriteDisplay, setFavoriteDisplay] = useState<DisplayRecipeModel[]>([])
+    const [favRecipe, setFavRecipe] = useState<DisplayRecipeModel[]>([])
+    const [searchVal, setSearchVal] = useState<string>("")
+
+    const filteredRecipes = useMemo(() => {
+        return favRecipe.filter((favRecipe) => favRecipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim()))
+    }, [favRecipe, searchVal])
+
+    const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setSearchVal(event.target.value);
+    };
+
     const navigate = useNavigate();
+// ------------------- DISPLAYING THE FAV RECIPES -----------------
     const displayFavoriteRecipes = async () => {
         try{
             const response = await api.get("/favorites")
             const data = response.data;
             // alert(data.message)
-            setFavoriteDisplay(data.recipes)
+            setFavRecipe(data.recipes)
         } catch (error) {
             console.error(error)
         }
@@ -28,7 +39,7 @@ function Favourites(){
         displayFavoriteRecipes();
         
     }, [])
-
+// ------------------- DELETE RECIPE -----------------
     const deleteRecipe = async (id: number) => {
         try{
             const response = await api.delete(`/recipes/${id}`)
@@ -39,7 +50,7 @@ function Favourites(){
             console.error(error)
         }
     }
-
+// ------------------- HANDLING FAVORITISIM OF THE RECIPE -----------------
     const handleFavoriteClick = async (id: number) => {
         // since they all are already favorited
         try{
@@ -49,7 +60,7 @@ function Favourites(){
             // if user clicks and it gets unfavorite (if that's a word)
             //  then it no longer stays in the view
             if(!response.data.is_favorite){
-                setFavoriteDisplay((prevRecipes) =>
+                setFavRecipe((prevRecipes) =>
                     prevRecipes.filter((recipe) =>
                         recipe.id !== id));
             }
@@ -60,17 +71,21 @@ function Favourites(){
 
     return(
         <Sheet sx={{bgcolor: '#faf6ee'}}>
-            <Navigationbar />
+            {/* ----------- Navigation Bar Componenet ------------- */}
+            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} />
 
+            {/* -----------Main Body Componenet ------------- */}
             <Box sx={{pb: 8}}>
 
-                {favoriteDisplay.length === 0 ? (
+                {filteredRecipes.length === 0 ? (
                     <Box>
-                        <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>You haven't added any recipe to favorites yet!</Typography>
+                        <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>
+                            {searchVal ? `No recipe found with ${searchVal}` : "You haven't added any recipe to favorites yet!"}
+                        </Typography>
                     </Box>
                 ):( 
                     <Box>
-                        {favoriteDisplay.map((recipe) => (
+                        {filteredRecipes.map((recipe) => (
                             <Box key={recipe.id}
                             onClick={() => navigate(`/recipes/${recipe.id}`)}
                             sx={{ bgcolor: '#f2cc4163', p: 2, borderRadius: 14, mx: 2, my: 1,
@@ -96,7 +111,7 @@ function Favourites(){
                                 </Box>
                                 <Box>
                                     <Box sx={{display: 'flex', flexDirection: 'row', alignContent: 'center',  gap: 1, mr: 4,}}>
-                                        {/* ----------- Favourite Icon --------- */}
+                                    {/* ----------- Favourite Icon --------- */}
                                         <IconButton size="md"
                                         sx={{ '&:hover': {bgcolor: '#f0f4f86e'}, }}
                                         onClick={(e) => {
@@ -109,7 +124,7 @@ function Favourites(){
                                                 <FavoriteBorderIcon fontSize="medium" sx={{color: "#e2603a"}} />
                                             )}
                                         </IconButton>
-
+                                    {/* ----------- Edit Icon --------- */}
                                         <IconButton size="sm"
                                         onClick={(e) => {
                                             e.stopPropagation();
@@ -117,7 +132,7 @@ function Favourites(){
                                         }>
                                             <EditIcon fontSize="small" />
                                         </IconButton>
-
+                                    {/* ----------- Delete Icon --------- */}
                                         <IconButton size="sm" 
                                         onClick={(e) =>{
                                             e.stopPropagation();

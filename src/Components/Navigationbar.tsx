@@ -9,7 +9,11 @@ import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlin
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
-function Navigationbar(){
+interface SearchBarProps {
+    searchVal: string
+    onSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+function Navigationbar({searchVal, onSearchChange}: SearchBarProps){
 
     const navigate = useNavigate();
     const{logout} = useAuth();
@@ -96,8 +100,8 @@ function Navigationbar(){
                         }}
                         placeholder="Search your Recipe"
                         type="search"
-                        // value={searchVal}
-                        // onChange{}
+                        value={searchVal}
+                        onChange={onSearchChange}
                     />
                     </FormControl>
 
