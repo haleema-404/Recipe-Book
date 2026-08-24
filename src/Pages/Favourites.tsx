@@ -12,11 +12,21 @@ import { useNavigate } from "react-router-dom";
 function Favourites(){
 
     const [favRecipe, setFavRecipe] = useState<DisplayRecipeModel[]>([])
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
     const [searchVal, setSearchVal] = useState<string>("")
+    const[selectedCategory, setSelectedCategory] = useState<string>("All")
+    const[selectedCuisine, setSelectedCuisine] = useState<string>("All");
 
     const filteredRecipes = useMemo(() => {
-        return favRecipe.filter((favRecipe) => favRecipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim()))
-    }, [favRecipe, searchVal])
+        return favRecipe.filter((recipe) => {
+            const searchRes = recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim())
+            const categoryRes = selectedCategory === "All" || recipe.category === selectedCategory;
+            const cuisineRes = selectedCuisine === "All" || recipe.cuisine ===selectedCuisine;
+            // const tagRes = selectedTag === "All" || recipe.tag === selectedTag;
+
+            return searchRes && categoryRes && cuisineRes;
+        });
+    }, [searchVal, favRecipe, selectedCategory, selectedCuisine] )
 
     const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearchVal(event.target.value);
@@ -72,7 +82,16 @@ function Favourites(){
     return(
         <Sheet sx={{bgcolor: '#faf6ee'}}>
             {/* ----------- Navigation Bar Componenet ------------- */}
-            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} />
+            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} 
+            open={isFilterOpen}
+            onOpen={() => setIsFilterOpen(true)}
+            onClose={() => setIsFilterOpen(false)}
+            recipes={favRecipe} // Passed so we can dynamically extract unique categories/cuisines/tags
+            category={selectedCategory}
+            setCategory={setSelectedCategory}
+            cuisine={selectedCuisine}
+            setCuisine={setSelectedCuisine}
+            />
 
             {/* -----------Main Body Componenet ------------- */}
             <Box sx={{pb: 8}}>
