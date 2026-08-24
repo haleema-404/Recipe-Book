@@ -50,7 +50,7 @@ interface DisplayRecipeModel{
     category: string,
     cuisine: string,
     is_favorite: boolean,
-    // tag: string,
+    tags: Tags[],
 }
 
 interface RecipeDetailsModel{

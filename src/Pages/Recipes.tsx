@@ -111,7 +111,7 @@ function Recipe(){
             />
 
             {/* --------------- Body Component -------------- */}
-            <Box sx={{pb: 10, height: '90vh'}}>
+            <Box sx={{pb: 10}}>
 
                 {filteredRecipes.length === 0 ? (
                     <Box>
@@ -131,15 +131,30 @@ function Recipe(){
                                     boxShadow: 'md',
                                 }
                             }}>
+                                
                                 <Box>
                                     <Box sx={{ display: "flex", flexDirection: 'row', gap: 3, mb: 1}}>
                                         <Typography level="h3">{recipe.title}</Typography>
+                                        {/* <Box sx={{display: 'flex', gap: 2}}>
+                                            {recipe.tags?.map((tags, index) => (
+                                                <Typography key={index} level="body-sm" sx={{bgcolor: '#f2a541b3', pb: 0.4, pt: 0.6, px: 2, 
+                                        color: '#faf6ee', borderRadius: 20, }}>
+                                                    {tags.name} 
+                                                </Typography>
+                                            ))}
+                                        </Box> */}
                                         <Typography level="body-sm" sx={{bgcolor: '#f2a541b3', pb: 0.4, pt: 0.6, px: 2, 
                                         color: '#faf6ee', borderRadius: 20, 
                                         }}> {recipe.category}</Typography>
                                         <Typography level="body-sm" sx={{bgcolor: '#e2613aa6', pb: 0.4, pt: 0.6, px: 2, 
                                         color: '#faf6ee', borderRadius: 20, 
                                         }}> {recipe.cuisine}</Typography>
+                                    </Box>
+                                    <Box sx={{display: 'flex', gap: 2, pl: 4}}>
+                                        {recipe.tags?.map((tags, index) => (
+                                        <Typography key={index} level="body-md" sx={{color: '#173c0a', fontWeight: 'bold'}}> #{tags.name} 
+                                        </Typography>
+                                        ))}
                                     </Box>
                                     <Typography level="body-md" sx={{width: 800, pl: 1}}>
                                         {recipe.description}
