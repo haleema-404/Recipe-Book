@@ -134,6 +134,16 @@ function RecipeDetails(){
                     <li key={index}>{step.description}</li>
                 ))}
                 </Box>
+                {/* ----------- Tags --------- */}
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, justifyContent: 'left', 
+                    my: 4, p: 2, backgroundColor: '#f9f9f6', borderRadius: '8px' 
+                }}>
+                    {recipe.tags?.map((tags, index) => (
+                        <Typography key={index} level="body-md" sx={{color: '#173c0a', fontWeight: 'bold'}}> 
+                            #{tags.name} 
+                        </Typography>
+                    ))}
+                </Box>
 
                 <Divider sx={{ my: 8 }} />
             </Box>

@@ -64,6 +64,7 @@ interface RecipeDetailsModel{
     servings: number,
     difficulty: string,
     image: string,
+    tags: Tags[],
     ingredients: Ingredients[],
     instructions: Instructions[]
 }
