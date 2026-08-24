@@ -23,6 +23,11 @@ interface Instructions{
     description: string
 }
 
+interface Tags{
+    id: number,
+    name: string
+}
+
 interface RecipeDataModel{
     title: string,
     description: string,
@@ -33,7 +38,7 @@ interface RecipeDataModel{
     servings: number | '',
     difficulty: string,
     image: File | string
-
+    tags: Tags[],
     ingredients: Ingredients[],
     instructions: Instructions[]
 }
@@ -85,4 +90,4 @@ interface AuthContextType{
     logout: () => void;
 }
 
-export {type UserRegisterModel, type UserLoginModel, type RecipeDataModel, type RecipeDetailsModel, type Ingredients, type Instructions, type DisplayRecipeModel, type JWT_Token, type User, type AuthContextType}
+export {type UserRegisterModel, type UserLoginModel, type RecipeDataModel, type RecipeDetailsModel, type Ingredients, type Instructions, type Tags, type DisplayRecipeModel, type JWT_Token, type User, type AuthContextType}

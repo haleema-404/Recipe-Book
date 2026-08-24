@@ -1,7 +1,10 @@
-import { Box, Button, FormControl, FormLabel, Input, Select, Sheet, Typography, Option, Textarea, } from "@mui/joy";
+import { Box, Button, FormControl, FormLabel, Input, Select, Sheet, Typography, Option, Textarea, Autocomplete, } from "@mui/joy";
 import ImageUpload from "../Components/ImageUpload";
 import { useNavigate } from "react-router-dom";
 import picture from "../Images/picture.jpg"
+import { useEffect, useState } from "react";
+import { type Tags} from "./InterfaceModels"
+import api from "../API/api";
 // import { type RecipeDataModel } from "../Components/InterfaceModels";
 
 // Props passed down from the parent component i.e. AddRecipeWizard
@@ -15,7 +18,8 @@ interface Props {
         cookTime: number | '';
         servings: number | '';
         difficulty: string;
-        image: File | string
+        image: File | string;
+        tags: Tags[];
     };
     onUpdate: (fields: Partial<any>) => void;
     onNext: () => void;
@@ -24,11 +28,27 @@ interface Props {
 function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
 
     const navigate = useNavigate();
+    const [allTags, setAllTags] = useState<[]>([])
     const handleSubmit = (event: any) => {
 
         event.preventDefault();
         onNext();
     }
+    
+    const getTags = async () => {
+        try{
+            const tags = await api.get("/tags")
+            setAllTags(tags.data);
+        }
+        catch (error){
+            console.error(error)
+        }
+    }
+
+    useEffect(() => {
+        getTags();
+    }, [])
+
     return(
         <Sheet
         sx={{ 
@@ -124,6 +144,8 @@ function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
                                 <Option value="Lunch">Lunch</Option>
                                 <Option value="Dinner">Dinner</Option>
                                 <Option value="Snacks">Snacks</Option>
+                                <Option value="Dessert">Dessert</Option>
+                                <Option value="Beverage">Beverage</Option>
                             </Select>
                         </FormControl>
                     </Box>
@@ -185,6 +207,18 @@ function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
                         </FormControl>
                     </Box>
 
+                    <FormControl sx={{mb: 2,}} >
+                        <FormLabel>Tags</FormLabel>
+                        <Autocomplete
+                        multiple
+                        placeholder="Select tags..."
+                        options={allTags}
+                        getOptionLabel={(option) => option.name}
+                        value={recipeData.tags}
+                        onChange={(_event, newValue) => onUpdate({tags: newValue})}
+                        />
+                    </FormControl>
+                    
                     {/* Component Imported */}
                     <ImageUpload onUpdate={onUpdate}/>
 

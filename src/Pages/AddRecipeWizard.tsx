@@ -22,6 +22,7 @@ function AddRecipeWizard() {
         servings: "",
         difficulty: "",
         image: "",
+        tags: [],
         ingredients: [],
         instructions: [],
     });
@@ -49,6 +50,7 @@ function AddRecipeWizard() {
                 servings: data.servings || "",
                 difficulty: data.difficulty || "",
                 image: data.image_path || "",
+                tags: data.tags_id || [],
                 ingredients: data.ingredients || [],
                 instructions: data.instructions || [],
             })
@@ -80,6 +82,7 @@ function AddRecipeWizard() {
                 servings: recipeData.servings,
                 difficulty: recipeData.difficulty,
                 image_path: recipeData.image,
+                tags_id: recipeData.tags,
                 ingredients: recipeData.ingredients,
                 instructions: recipeData.instructions
             }
@@ -95,6 +98,10 @@ function AddRecipeWizard() {
             formData.append("servings", String(recipeData.servings))
             formData.append("difficulty", recipeData.difficulty)
 
+            const tagIds = recipeData.tags.map(tag => tag.id);
+            if (tagIds.length > 0) {
+                formData.append("tags_id", JSON.stringify(tagIds));
+            }
             formData.append("ingredients", JSON.stringify(recipeData.ingredients))
             formData.append("instructions", JSON.stringify(recipeData.instructions))
 
@@ -123,9 +130,6 @@ function AddRecipeWizard() {
 
                 alert('Recipe successfully created!');
             }
-            // console.log("PAYLOAD: ", payload);
-            // const response = await api.post("/recipes", formData)
-            // console.log(response.data)
 
             
             setRecipeData({
@@ -138,6 +142,7 @@ function AddRecipeWizard() {
                 servings: "",
                 difficulty: "",
                 image: "",
+                tags: [],
                 ingredients: [],
                 instructions: [],
             })
