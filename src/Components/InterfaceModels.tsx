@@ -69,6 +69,14 @@ interface RecipeDetailsModel{
     instructions: Instructions[]
 }
 
+interface MealPlanner{
+    id: number;
+    recipeId: number;
+    recipeTitle: string;
+    date: string;
+    mealType: string;
+}
+
 interface JWT_Token{
     username: string,
     email: string,
@@ -91,4 +99,4 @@ interface AuthContextType{
     logout: () => void;
 }
 
-export {type UserRegisterModel, type UserLoginModel, type RecipeDataModel, type RecipeDetailsModel, type Ingredients, type Instructions, type Tags, type DisplayRecipeModel, type JWT_Token, type User, type AuthContextType}
+export {type UserRegisterModel, type UserLoginModel, type RecipeDataModel, type RecipeDetailsModel, type Ingredients, type Instructions, type Tags, type DisplayRecipeModel, type MealPlanner, type JWT_Token, type User, type AuthContextType}
