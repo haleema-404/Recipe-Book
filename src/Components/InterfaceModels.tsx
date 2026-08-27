@@ -70,11 +70,11 @@ interface RecipeDetailsModel{
 }
 
 interface MealPlanner{
-    id: number;
-    recipeId: number;
+    day_of_week: number,
     recipeTitle: string;
+    cook_time: number;
     date: string;
-    mealType: string;
+    meal_slot: string;
 }
 
 interface JWT_Token{
