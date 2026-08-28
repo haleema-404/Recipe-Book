@@ -45,12 +45,10 @@ function Navigationbar({searchVal, onSearchChange,
     return(
         <Box sx={{
             display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, zIndex: 1000, bgcolor: '#faf6ee'
-            // border: 'solid 1px black',
         }}>
 
             <Box sx={{
                 display: 'flex', flexDirection: 'row', justifyContent: 'space-between',p: 0.5, 
-                // border: 'solid 1px red',
             }}>
                 <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
                 <Box sx={{mr: 4}}>
@@ -61,7 +59,6 @@ function Navigationbar({searchVal, onSearchChange,
             {/* Header 2.0 */}
             <Box sx={{
                 display: 'flex', flexDirection: 'row', justifyContent: 'space-between',px: 2, py: 1, mb: 2,
-                // border: 'solid 1px green',
             }}>
 
                 {/* 2.0 LEFT */}
