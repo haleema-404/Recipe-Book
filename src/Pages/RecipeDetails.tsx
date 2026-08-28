@@ -1,12 +1,19 @@
 import { Box, Button, Divider, IconButton, Sheet, Typography } from "@mui/joy"
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
 import EditIcon from '@mui/icons-material/Edit';
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import api from "../API/api"
 import { useLocation, useNavigate, useParams } from "react-router-dom"
 import { type RecipeDetailsModel } from "../Components/InterfaceModels"
 
 function RecipeDetails(){
+
+    // Create a ref for the element you want to turn into a PDF
+    const recipeRef = useRef<HTMLDivElement>(null);
+    
     const navigate = useNavigate();
     const location = useLocation();
     const {id} = useParams();
@@ -44,8 +51,58 @@ function RecipeDetails(){
 
     const BASE_URL = "http://127.0.0.1:8000";
 
+    // ----------- HANDLING RECIPE DOWNLOADING
+    const handleDownload = async () => {
+        const element = recipeRef.current;
+        if (!element) return;
+
+        try {
+            // 2. Convert the HTML element to a canvas image
+            const canvas = await html2canvas(element, {
+                scale: 2, // Increases quality/resolution of the PDF
+                useCORS: true, // Handles images loaded from external URLs safely
+                logging: false,
+                windowWidth: element.scrollWidth, // Forc,es full width capture
+                windowHeight: element.scrollHeight,
+                ignoreElements: (element) => {
+                    return element.classList.contains('no-print');
+                }
+            });
+
+            const imgData = canvas.toDataURL('image/png');
+
+            // 3. Initialize jsPDF (A4 size, portrait)
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pdfPageWidth = 210;
+            const pdfPageHeight = 297;
+
+            // Calculate image dimensions to fit PDF width while maintaining aspect ratio
+            const imgWidth = pdfPageWidth;
+            const imgHeight = (canvas.height * pdfPageWidth) / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = 0;
+
+            // 4. Add the image to the PDF and trigger download
+            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pdfPageHeight;
+
+            while (heightLeft >= 0) {
+                position = heightLeft - imgHeight; // shift position for next page
+                pdf.addPage();
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pdfPageHeight;
+            }
+            pdf.save(`${recipe.title}.pdf`); // You can dynamically name this using your recipe title!
+            console.log("SAVED!")
+            
+        } catch (error) {
+            console.error("Failed to generate PDF:", error);
+        }
+    };
+
     return(
-        <Sheet sx={{bgcolor: '#faf6ee', px: 3}}>
+        <Sheet ref={recipeRef} sx={{bgcolor: '#faf6ee', px: 3}}>
             {/* ----------  HEADER ----------- */}
             <Box sx={{position: 'sticky', top: 0, zIndex: 1000, bgcolor: '#faf6ee'}}>
                 <Box sx={{
@@ -56,22 +113,38 @@ function RecipeDetails(){
 
                 <Box sx={{
                     display: 'flex', flexDirection: 'row', justifyContent: 'space-between', p: 0.5, gap: 1 }}>
-
-                    <IconButton size="sm"
+                    {/* BACK BUTTON */}
+                    <IconButton size="sm" className="no-print"
                     sx={{bgcolor: '#faf6ee', border: "solid 1.5px #2e332a", borderRadius: 16, width: 32, height: 30, color: '#2e332a',
                         '&:hover': {bgcolor: 'rgba(46, 51, 42, 0.04)', }
                     }}
                     onClick={handleBack}> 
                     <ArrowBackIosIcon sx={{fontSize: 12, color: '#2e332a', ml: 0.5}} />
                     </IconButton>
-                    <Button size="sm" startDecorator={<EditIcon sx={{fontSize: 14}} />} 
-                    sx={{
-                        bgcolor: '#f2a541', border: "solid 1.5px #f2a541", borderRadius: 60, color: '#faf6ee',
-                        '&:hover': {bgcolor: '#f2a541e6',  }
-                    }}
-                    onClick={()=> navigate(`/recipe/${recipe.id}/edit`)}> 
-                    Edit Recipe
-                    </Button>
+
+                    <Box sx={{
+                    display: 'flex', flexDirection: 'row', p: 0.5, gap: 0.5 }}>
+                        {/* EDIT BUTTON */}
+                        <Button size="sm" startDecorator={<EditIcon sx={{fontSize: 14}} />}
+                        className="no-print"
+                        sx={{
+                            bgcolor: '#f2a541', border: "solid 1.5px #f2a541", borderRadius: 60, color: '#faf6ee',
+                            '&:hover': {bgcolor: '#f2a541e6',  }
+                        }}
+                        onClick={()=> navigate(`/recipe/${recipe.id}/edit`)}> 
+                        Edit Recipe
+                        </Button>
+                        {/* DOWNLOAD BUTTON */}
+                        <IconButton size="sm" className="no-print"
+                        sx={{bgcolor: '#faf6ee', border: "none", borderRadius: 16, width: 32, height: 30, color: '#2e332a',
+                            '&:hover': {bgcolor: 'rgba(46, 51, 42, 0.04)', },
+                            '&:active': {bgcolor: 'rgba(46, 51, 42, 0.1)'}
+                        }}
+                        onClick={handleDownload}> 
+                        <FileDownloadOutlinedIcon sx={{fontSize: 23, color: '#2e332a', }} />
+                        </IconButton>
+                    </Box>
+                    
                 </Box>
             </Box>
             <Box>
@@ -97,6 +170,7 @@ function RecipeDetails(){
                         <img 
                         src={`${BASE_URL}${recipe.image}` } 
                         alt={recipe.title}
+                        // crossOrigin="anonymous"
                         style={{ width: '100%', maxWidth: '750px', height: 'auto', borderRadius: '12px', objectFit: 'cover' }} 
                     />
                     )}
