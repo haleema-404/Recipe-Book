@@ -58,7 +58,7 @@ function Navigationbar({searchVal, onSearchChange,
 
             {/* Header 2.0 */}
             <Box sx={{
-                display: 'flex', flexDirection: 'row', justifyContent: 'space-between',px: 2, py: 1, mb: 2,
+                display: 'flex', flexDirection: 'row', justifyContent: 'space-between',px: 2, py: 0.5, mb: 2,
             }}>
 
                 {/* 2.0 LEFT */}
@@ -197,7 +197,7 @@ function Navigationbar({searchVal, onSearchChange,
                 </Box>
             </Box>
 
-            <Divider sx={{height: 5, mb:1}} />
+            <Divider sx={{height: 4, mb:1}} />
         </Box>
     )
 }

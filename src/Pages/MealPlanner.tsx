@@ -182,7 +182,7 @@ function Mealplanner(){
 
                 {/* Header 2.0 */}
                 <Box sx={{
-                    display: 'flex', flexDirection: 'row', justifyContent: 'space-between',px: 2, py: 1, mb: 2,
+                    display: 'flex', flexDirection: 'row', justifyContent: 'space-between',px: 2, py: 0.5, mb: 2,
                     // border: 'solid 1px green',
                 }}>
 
@@ -229,14 +229,14 @@ function Mealplanner(){
                     </Box>
                 </Box>
 
-                <Divider sx={{height: 5,}} />
+                <Divider sx={{height: 4,}} />
                 
             </Box>
 
             {/* ----------- Main ----------- */}
             <Box sx={{py: 2}}>
                 {/* Top Week-Navigation Bar */}
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, mx: 2, }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, mx: 2, }}>
                     <IconButton
                         variant="outlined"
                         size="sm"
@@ -261,7 +261,7 @@ function Mealplanner(){
                     sx={{
                     display: 'grid',
                     gridTemplateColumns: `140px repeat(7, minmax(150px, 1fr))`,
-                    gap: 1,
+                    gap: 0.5,
                     minWidth: 900,
                     mx: 2
                     }}

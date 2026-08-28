@@ -54,15 +54,15 @@ function RecipeDetailForm({recipeData, onUpdate, onNext} : Props){
         sx={{ 
             display: 'flex',
             flexDirection: 'row',
-            alignItems: 'center',
+            // alignItems: 'center',
             // bgcolor: "#faf6ee",
-            height: '100vh',
+            // height: '100vh',
         }}>
 
             {/* SIDE BAR */}
             <Box sx={{ width: 320, px: 2,
-            height: '100vh',
-                // bgcolor: '#5a9140',
+            // height: '100vh',
+                bgcolor: '#5a9140',
                 backgroundImage: `url(${picture})`,
                 backgroundRepeat: 'no-repeat',
                 backgroundPosition: 'center',
