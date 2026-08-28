@@ -70,6 +70,8 @@ interface RecipeDetailsModel{
 }
 
 interface MealPlanner{
+    id: number,
+    recipe_id: number,
     day_of_week: number,
     recipeTitle: string;
     cook_time: number;

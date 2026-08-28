@@ -5,13 +5,22 @@ import StoreIcon from "@mui/icons-material/Store";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import DeleteIcon from "@mui/icons-material/Delete";
+import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import React from "react";
 import api from "../API/api";
 import { type MealPlanner } from "../Components/InterfaceModels";
 
+// ------- COLOR MAP ---------
 const mealType = ["Breakfast", "Lunch", "Dinner"]
+const mealColor: Record<string, {bg: string, border: string}>={
+    Breakfast: {bg: '#5b84a3e0', border: '6px solid #5b84a3'},
+    Lunch: {bg: '#f5a946', border: '6px solid #f2a541'},
+    Dinner: {bg: '#467236', border: '6px solid #3d6b2c'}
+}
+
 function Mealplanner(){
 
     const navigate = useNavigate();
@@ -58,9 +67,12 @@ function Mealplanner(){
         start.setDate(diff);
         // Remap dayOfWeek so Monday = 0, Tuesday = 1, ..., Sunday = 6
         const adjustedDayOfWeek = dayofWeek === 0 ? 6 : dayofWeek - 1;
+        // extracting the month nmae = respective to the week atart date
+        const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(start);
         return{
             weekStartDate: start.toISOString().split("T")[0],
-            dayOfWeek: adjustedDayOfWeek
+            dayOfWeek: adjustedDayOfWeek,
+            monthName: monthName
         }
     }
     
@@ -75,7 +87,7 @@ function Mealplanner(){
     const handleCloseRecipeCard = () => {
         setActiveCell(null);
     }
-    // ---------- Submitting the aded REcipe name ---------
+    // ---------- SUBMITTING THE RECIPE NAME ---------
     const handleDishSubmit =  async(event: any) => {
         event.preventDefault();
 
@@ -84,7 +96,6 @@ function Mealplanner(){
 
         const selectedDate = new Date(activeCell.date)
         const {weekStartDate, dayOfWeek} = getWeekStartDate(selectedDate);
-        // current Date: is the today's date
         const payload = {week_start_date: weekStartDate,
                         day_of_week: dayOfWeek,
                         recipe_name: dishName,
@@ -98,16 +109,19 @@ function Mealplanner(){
             handleCloseRecipeCard();
             displayWeeklyMeals();
         }
-        catch(error){
+        catch(error: any){
             console.error(error)
+            const errorMessage = error.response.data.detail;
+            alert(errorMessage)
         }
     }
 
-    // ---------- Fetching the meals to display, as per the week -------------
+    // ---------- FETCHING THE MEALS to display, as per the week -------------
     const [currentWeekStart, setCurrentWeekStart] = useState<string>(() => {
         const {weekStartDate} = getWeekStartDate(new Date()); 
         return weekStartDate;
     })
+    const {monthName} = getWeekStartDate(currentDate);
     const displayWeeklyMeals = async () => {
         console.log("inside Display")
         
@@ -129,10 +143,23 @@ function Mealplanner(){
     useEffect(() => {
         displayWeeklyMeals();
     }, [currentWeekStart])
+// ------------- DELETING MEAL THROUGH ITS ID ------------------
+    const deleteMeal = async (meal_id: number) => {
+        try{
+            const response = await api.delete(`/meals/${meal_id}`)
+            console.log(response.data.message)
+            alert(response.data.message)
+            displayWeeklyMeals();
+        } catch (error: any) {
+            console.log(error);
+            const errorMessage = error.response.data.detail;
+            alert(errorMessage)
+        }
+    }
 
     return(
         <Sheet> 
-            {/* Nav Bar */}
+            {/* -------- Nav Bar ----------- */}
             <Box sx={{
                 display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, zIndex: 1000, bgcolor: '#faf6ee'
                 // border: 'solid 1px black',
@@ -195,36 +222,31 @@ function Mealplanner(){
                     </Box>
                 </Box>
 
-                <Divider sx={{height: 5, mb:1}} />
+                <Divider sx={{height: 5,}} />
                 
             </Box>
 
-            {/* Main */}
-            <Box>
-                {/* Top Week Navigation Bar */}
+            {/* ----------- Main ----------- */}
+            <Box sx={{py: 2}}>
+                {/* Top Week-Navigation Bar */}
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, mx: 2, }}>
                     <IconButton
                         variant="outlined"
                         size="sm"
                         onClick={handlePreviousWeek}
+                        sx={{borderRadius: '50%'}}
                     >
                         <ChevronLeftIcon />
                     </IconButton>
-                    <Typography level="h3">August</Typography>
-                    {/* <Typography level="h3">{monthName}</Typography> */}
-                    <Box sx={{ display: 'flex', gap: 1 }}>
-                    <Button variant="outlined" size="sm" onClick={() => setCurrentDate(new Date())}>
-                        Today
-                    </Button>
-                    
+                    <Typography level="h2" fontSize={25}>{monthName}</Typography>
                     <IconButton
                         variant="outlined"
                         size="sm"
                         onClick={handleNextWeek}
+                        sx={{borderRadius: '50%'}}
                     >
                         <ChevronRightIcon />
                     </IconButton>
-                    </Box>
                 </Box>
 
                 {/* Grid Matrix */}
@@ -238,23 +260,25 @@ function Mealplanner(){
                     }}
                 >
                     {/* Top-Left Corner Cell */}
-                    <Box sx={{ p: 2, }}>
-                        <Typography level="h4" fontSize='sm'>Meal / Day</Typography>
+                    <Box sx={{ p: 2,  }}>
+                        <Typography level="h4" fontSize='lg' textAlign={'center'}>Meal / Day</Typography>
                     </Box>
 
                     {/* Week - Day Headers */}
                     {weekDays.map((day, idx) => (
-                    <Box key={idx} sx={{ px: 1.5, py: 1, textAlign: 'center', bgcolor: '#f2cc4163', borderRadius: 'sm' }}>
-                        <Typography level="title-sm">
+                    <Box key={idx} sx={{ px: 1.5, py: 1, textAlign: 'center', bgcolor: '#a9d18e', borderRadius: 'sm' }}>
+                        <Typography level="title-md" sx={{color: '#2e332a'}}>
                             {day.toLocaleDateString('en-PK', { weekday: 'long' })}
                         </Typography>
-                        <Typography level="body-xs" textColor="text.tertiary">
+                        <Typography level="body-sm" sx={{color: '#2e332a'}}>
                             {day.toLocaleDateString('en-PK', { month: 'numeric', day: 'numeric', year: 'numeric' })}
                         </Typography>
                     </Box>
                     ))}
                     {/* ------- Side Time Slots and the Cells Grids ----- */}
-                    {mealType.map((meal) => (
+                    {mealType.map((meal) => {
+                    const currentTheme = mealColor[meal];
+                    return(
                     <React.Fragment key={meal}>
                         {/* Y-Axis Sidebar Label */}
                         <Box
@@ -263,7 +287,7 @@ function Mealplanner(){
                             alignItems: 'center',
                             p: 2,
                             fontWeight: 'bold',
-                            bgcolor: '#f2a541b3',
+                            bgcolor: currentTheme.bg,
                             color: 'white',
                             borderRadius: 'sm',
                         }}
@@ -271,7 +295,7 @@ function Mealplanner(){
                         {meal}
                         </Box>
 
-                        {/* Date-Meal Cells */}
+                        {/*  ------------ Date-Meal Cells ------------ */}
                         {weekDays.map((day, idx) =>{
                             const dateStr = day.toISOString().split('T')[0];
                             // Converting the date to the corresponding WeekDay Name 😊
@@ -282,37 +306,49 @@ function Mealplanner(){
                             // getting all the day numbers (0 to 6) and adjusting it to have Monday at 0 instead of Sunday at 0
                             const jsday = day.getDay();
                             const dayOfWeekIndex = jsday === 0 ? 6 : jsday - 1;
-
+                            // Finding the days with the assigned meal so they can have the meal name and cook-time, whereas those cells
+                            // which do not have any meals assinged to them yet remains empty/ as it is
                             const assingedMeals = meals.find(
                                 (m) => m.day_of_week === dayOfWeekIndex && m.meal_slot === meal
                             );
+                            // Return IF/ELSE statement to display the meal name or empty boxes
                             return (
                                 <Box key={idx}>
                                     {assingedMeals ? (
-                                        // if there is meal for the slot
+                                        // if there is meal for the slot, display the name and cooktime and the delet button
                                         <Box 
-                                        sx={{ textAlign: 'center', justifyContent: 'center', border: "1px solid grey", borderRadius: 10, minHeight: 118, 
-                                            display: 'flex', flexDirection: 'column', cursor: 'pointer', bgcolor: '#4a9726da', color: '#faf6ee',
-                                            '&:hover': {border: '1px solid #3d6b2c', } 
+                                        onClick={() => navigate(`/recipes/${assingedMeals.recipe_id}`)}
+                                        sx={{ display: 'flex', flexDirection: 'column', textAlign: 'center', justifyContent: 'space-between', 
+                                            border: "1px solid grey", borderRadius: 10, minHeight: 118, cursor: 'pointer', borderLeft: currentTheme.border,
+                                            '&:hover': {border: '1px solid grey', borderLeft: currentTheme.border, transform: 'scale(1.03)' } 
                                             }}>
-                                            <Typography level="h4" letterSpacing={1} sx={{color: '#faf6ee', fontSize: 16}}>{assingedMeals.recipeTitle}</Typography>
-                                            <Typography sx={{ color: '#faf6ee', fontSize: 12 }}>⏱️ {assingedMeals.cook_time} min</Typography>
-
-                                            <Box sx={{ justifyItems: 'baseline'}}>
-                                                <Button sx={{ bgcolor: 'red'
-                                                
-                                            }}>Delete Meal</Button>
+                                            <Box sx={{mt: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5,}}>
+                                                <Typography level="h4" sx={{fontSize: 16}}>{assingedMeals.recipeTitle}</Typography>
+                                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: 'neutral.500' }}>
+                                                    <TimerOutlinedIcon sx={{ fontSize: '0.9rem' }} />
+                                                    <Typography level="body-xs" sx={{ fontSize: '0.75rem', color: 'inherit' }}>
+                                                        {assingedMeals.cook_time} mins
+                                                    </Typography>
+                                                </Box>                                            
+                                            </Box>
+                                            <Box sx={{textAlign: 'right' }}>
+                                                <Button sx={{ bgcolor: 'transparent', color: 'red', 
+                                                    '&:hover': {bgcolor: 'transparent', cursor: 'default'}
+                                                }}
+                                                onClick={(e) => { e.stopPropagation();
+                                                    deleteMeal(assingedMeals.id)
+                                                }}><DeleteIcon 
+                                                sx={{ fontSize: 20, '&:hover': {textShadow: '2px 2px 5px #555555',} }}/></Button>
                                             </Box>
                                         </Box>
                                     ) : (
+                                        // If the meal hasn't yet been assinged, show empty slot
                                         <Box 
                                         onClick={() => handleOpenRecipeCard(dateStr, weekday, meal)}
                                         sx={{border: "1px dashed grey", borderRadius: 10, minHeight: 118, 
                                             display: 'flex', flexDirection: 'column', cursor: 'pointer',
                                             '&:hover': {border: '1px dashed black'}
                                         }}>
-                                            {/* What if we put the onclick attribute on the box and not the button */}
-                                            {/* Assinged recipe card */}
                                             <Button 
                                             sx={{ justifyContent: 'flex-start', color: 'black', bgcolor: 'transparent', m: 'auto', borderRadius: 10,
                                                 '&:hover': {bgcolor: 'transparent'}
@@ -326,8 +362,9 @@ function Mealplanner(){
                             );
                         })}
                     </React.Fragment>
-                    ))}
-                    {/* Add Recipe name Modal */}
+                    );
+                    })}
+                    {/*  ----------- Add Recipe name Modal -----------------*/}
                     <Modal open={Boolean(activeCell)} onClose={handleCloseRecipeCard}>
                         <ModalDialog layout="center" minWidth={350}>
                         <ModalClose variant="plain" sx={{ m: 1 }} />
@@ -361,10 +398,10 @@ function Mealplanner(){
                             </form>
                         </ModalDialog>
                     </Modal>
-
                 </Box>
             </Box>
         </Sheet>
     )
 }
 export default Mealplanner
+// =============== THE END ==============
