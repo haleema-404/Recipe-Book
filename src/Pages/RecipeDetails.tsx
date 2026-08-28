@@ -1,13 +1,14 @@
-import { Box, Button, Divider, Sheet, Typography } from "@mui/joy"
+import { Box, Button, Divider, IconButton, Sheet, Typography } from "@mui/joy"
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import EditIcon from '@mui/icons-material/Edit';
 import { useEffect, useState } from "react"
 import api from "../API/api"
-import { useNavigate, useParams } from "react-router-dom"
+import { useLocation, useNavigate, useParams } from "react-router-dom"
 import { type RecipeDetailsModel } from "../Components/InterfaceModels"
 
 function RecipeDetails(){
-    const navigate = useNavigate()
+    const navigate = useNavigate();
+    const location = useLocation();
     const {id} = useParams();
     const[recipe, setRecipe] = useState<RecipeDetailsModel | null>(null);
 
@@ -31,19 +32,24 @@ function RecipeDetails(){
         fetchRecipeDetails();
     }, [id])
 
+    // Grab the 'from' path from state, or fallback to a default page if undefined
+    const returnPath = (location.state as {from?: string })?.from || '/Homepage'
+    const handleBack = () => {
+        navigate(returnPath);
+    }
+
     if (!recipe) {
-        return <Typography sx={{ textAlign: 'center', mt: 10 }}>Loading recipe...</Typography>;
+        return <Typography sx={{ textAlign: 'center', m: 'auto' }}>Loading recipe...</Typography>;
     } 
 
     const BASE_URL = "http://127.0.0.1:8000";
 
     return(
         <Sheet sx={{bgcolor: '#faf6ee', px: 3}}>
-            {/* HEADER */}
+            {/* ----------  HEADER ----------- */}
             <Box sx={{position: 'sticky', top: 0, zIndex: 1000, bgcolor: '#faf6ee'}}>
                 <Box sx={{
                     display: 'flex', flexDirection: 'row', justifyContent: 'space-between',p: 0.5, 
-                    // border: 'solid 1px red',
                 }}>
                     <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
                 </Box>
@@ -51,13 +57,13 @@ function RecipeDetails(){
                 <Box sx={{
                     display: 'flex', flexDirection: 'row', justifyContent: 'space-between', p: 0.5, gap: 1 }}>
 
-                    <Button size="sm"
+                    <IconButton size="sm"
                     sx={{bgcolor: '#faf6ee', border: "solid 1.5px #2e332a", borderRadius: 16, width: 32, height: 30, color: '#2e332a',
                         '&:hover': {bgcolor: 'rgba(46, 51, 42, 0.04)', }
                     }}
-                    onClick={()=> navigate('/Homepage')}> 
-                    <ArrowBackIosIcon sx={{fontSize: 12, color: '#2e332a'}} />
-                    </Button>
+                    onClick={handleBack}> 
+                    <ArrowBackIosIcon sx={{fontSize: 12, color: '#2e332a', ml: 0.5}} />
+                    </IconButton>
                     <Button size="sm" startDecorator={<EditIcon sx={{fontSize: 14}} />} 
                     sx={{
                         bgcolor: '#f2a541', border: "solid 1.5px #f2a541", borderRadius: 60, color: '#faf6ee',

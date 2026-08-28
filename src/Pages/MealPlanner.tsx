@@ -7,7 +7,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import DeleteIcon from "@mui/icons-material/Delete";
 import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import React from "react";
 import api from "../API/api";
@@ -24,6 +24,10 @@ const mealColor: Record<string, {bg: string, border: string}>={
 function Mealplanner(){
 
     const navigate = useNavigate();
+    // This attaches the 'from' location whenever clicking into a page
+    // using this for naviagtingn to the recipe detail page, so when clicked 'backed' from there, it switches back to
+    // meal page (or whatever page it was clicked from)
+    const location = useLocation();
     const [currentDate, setCurrentDate] = useState(new Date());
     const [meals, setMeals] = useState<MealPlanner[]>([])
 
@@ -317,7 +321,9 @@ function Mealplanner(){
                                     {assingedMeals ? (
                                         // if there is meal for the slot, display the name and cooktime and the delet button
                                         <Box 
-                                        onClick={() => navigate(`/recipes/${assingedMeals.recipe_id}`)}
+                                        onClick={() => navigate(`/recipes/${assingedMeals.recipe_id}`, {
+                                            state: { from: location.pathname}
+                                        })}
                                         sx={{ display: 'flex', flexDirection: 'column', textAlign: 'center', justifyContent: 'space-between', 
                                             border: "1px solid grey", borderRadius: 10, minHeight: 118, cursor: 'pointer', borderLeft: currentTheme.border,
                                             '&:hover': {border: '1px solid grey', borderLeft: currentTheme.border, transform: 'scale(1.03)' } 

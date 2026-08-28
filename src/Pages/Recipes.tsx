@@ -7,11 +7,15 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { useEffect, useMemo, useState } from "react";
 import type { DisplayRecipeModel } from "../Components/InterfaceModels";
 import api from "../API/api";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Recipe(){
 
     const navigate = useNavigate();
+    // This attaches the 'from' location whenever clicking into a page
+    // using this for naviagtingn to the recipe detail page, so when clicked 'backed' from there, it switches back to
+    // this page (or whatever page it was clicked from)
+    const location = useLocation();
     const[recipe, setRecipe] = useState<DisplayRecipeModel[]>([])
 // ---------- Handling Search and filter functions -----------------
     const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -123,7 +127,9 @@ function Recipe(){
                     <Box>
                         {filteredRecipes.map((recipe) => (
                             <Box key={recipe.id}
-                            onClick={() => navigate(`/recipes/${recipe.id}`)}
+                            onClick={() => navigate(`/recipes/${recipe.id}`, {
+                                state: {from: location.pathname}
+                            })}
                             sx={{ bgcolor: '#f2cc4163', p: 2, borderRadius: 14, mx: 2, my: 1,
                                 display: 'flex', flexDirection: 'row', justifyContent: 'space-between', cursor: 'pointer', // Changes cursor to a hand pointer
                                 transition: 'box-shadow 0.2s',
