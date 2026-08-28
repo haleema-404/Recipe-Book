@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, Divider, FormControl, FormLabel, IconButton, Input, Modal, ModalClose, ModalDialog, Sheet, Typography } from "@mui/joy";
+import { Box, Button, Divider, FormControl, FormLabel, IconButton, Input, Modal, ModalClose, ModalDialog, Sheet, Typography } from "@mui/joy";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import KitchenIcon from "@mui/icons-material/Kitchen";
 import StoreIcon from "@mui/icons-material/Store";
@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import React from "react";
 import api from "../API/api";
 import { type MealPlanner } from "../Components/InterfaceModels";
+import ProfileDropdown from "../Components/AvatarDropdown";
 
 // ------- COLOR MAP ---------
 const mealType = ["Breakfast", "Lunch", "Dinner"]
@@ -174,7 +175,9 @@ function Mealplanner(){
                     // border: 'solid 1px red',
                 }}>
                     <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
-                    <Avatar/>
+                    <Box sx={{mr: 4}}>
+                        <ProfileDropdown />
+                    </Box>
                 </Box>
 
                 {/* Header 2.0 */}

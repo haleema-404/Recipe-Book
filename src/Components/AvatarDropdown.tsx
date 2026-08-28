@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Avatar, Menu, MenuItem, IconButton, Tooltip, Divider, ListItemIcon } from '@mui/material';
-import { Logout, Security } from '@mui/icons-material';
+import { Avatar, Menu, MenuItem, IconButton, Tooltip, ListItemIcon } from '@mui/material';
+import { Logout } from '@mui/icons-material';
 import { useAuth } from './AuthContext';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 
 export default function ProfileDropdown() {
   // State to track the anchor element for the menu
@@ -10,7 +10,7 @@ export default function ProfileDropdown() {
     const open = Boolean(anchorEl);
     const{ logout } = useAuth()
 
-    const navigate = useNavigate()
+    // const navigate = useNavigate()
 
     // Open menu on avatar click
     const handleClick = (event: any) => {
@@ -22,9 +22,9 @@ export default function ProfileDropdown() {
         setAnchorEl(null);
     };
 
-    const changePassword = () => {
-        navigate('/ChangePassword')
-    };
+    // const changePassword = () => {
+    //     navigate('/ChangePassword')
+    // };
 
     return (
         <>
@@ -62,14 +62,14 @@ export default function ProfileDropdown() {
             },
             }}
         >
-            <MenuItem onClick={changePassword}>
+            {/* <MenuItem onClick={changePassword}>
             <ListItemIcon>
                 <Security fontSize="small" />
             </ListItemIcon>
             Change Password
             </MenuItem>
 
-            <Divider />
+            <Divider /> */}
 
             <MenuItem onClick={logout}>
             <ListItemIcon>
