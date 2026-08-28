@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, Divider, Drawer, FormControl, Input, Select, Typography, Option } from "@mui/joy"
+import { Box, Button, Divider, Drawer, FormControl, Input, Select, Typography, Option } from "@mui/joy"
 import KitchenIcon from '@mui/icons-material/Kitchen';
 import StoreIcon from '@mui/icons-material/Store';
 import AddIcon from '@mui/icons-material/Add';
@@ -7,7 +7,6 @@ import TuneIcon from '@mui/icons-material/Tune';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "./AuthContext";
 import ProfileDropdown from "./AvatarDropdown";
 
 interface NavBarProps {
@@ -32,7 +31,6 @@ function Navigationbar({searchVal, onSearchChange,
 }: NavBarProps){
 
     const navigate = useNavigate();
-    const{logout} = useAuth();
 
     const categories = ['All', ...Array.from(new Set(recipes.map((r) => r.category)))];
     const cuisines = ['All', ...Array.from(new Set(recipes.map((r) => r.cuisine)))];
