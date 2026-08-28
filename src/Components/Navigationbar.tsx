@@ -8,6 +8,7 @@ import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import ProfileDropdown from "./AvatarDropdown";
 
 interface NavBarProps {
     searchVal: string
@@ -24,6 +25,7 @@ interface NavBarProps {
     // selectedTag: string;
     // setSelectedTag: (val: string) => void;
 }
+
 function Navigationbar({searchVal, onSearchChange,
     open, onOpen, onClose, recipes, category, setCategory, cuisine, setCuisine,
     // selectedTag, setSelectedTag,
@@ -53,18 +55,10 @@ function Navigationbar({searchVal, onSearchChange,
                 // border: 'solid 1px red',
             }}>
                 <Typography level="h2" fontFamily={"'Vollkorn SC', serif"} sx={{fontSize: 43, ml: 6, color: '#2e332a',}}>DishDiary</Typography>
-                <Avatar/>
+                <Box sx={{mr: 4}}>
+                    <ProfileDropdown />
+                </Box>
             </Box>
-
-{/*  ========================= LOGOUT BUTTON ======================= */}
-            <Button size="sm" startDecorator={<MenuBookOutlinedIcon sx={{fontSize: 18}} />} 
-                sx={{
-                    bgcolor: '#5b84a3', border: "solid 1.5px #5b84a3", borderRadius: 60, color: '#faf6ee',
-                    '&:hover': {bgcolor: '#5b84a3e5', }
-                }}
-                onClick={logout}> 
-                LogOut
-            </Button>
 
             {/* Header 2.0 */}
             <Box sx={{
