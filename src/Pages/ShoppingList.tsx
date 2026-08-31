@@ -17,15 +17,20 @@ function Shoppinglist(){
     const navigate = useNavigate();
     const currentWeekDate = '2026-08-24';
     const [items, setItems] = useState<ShoppingList[]>([])
+    const [loading, setLoading] = useState<boolean>(false)
 
     // POST API TO FILL THE SHOPPING LIST TABLE WITH THE WEEKLY MEAL's INGREDIENT
     const GenerateList = async() => {
+        setLoading(true)
         try{
             const response = await api.post(`/shoppinglist/${currentWeekDate}`)
             console.log(response.data.message)
         }
         catch(error){
             console.error(error)
+        }
+        finally{
+            setLoading(false)
         }
     }
 
@@ -35,6 +40,29 @@ function Shoppinglist(){
             console.log(response.data.message)
             const data = response.data
             setItems(data.items);
+        } catch (error){
+            console.error(error)
+        }
+    }
+
+    const handleToggleCheck = async(item_id: number) => {
+        try{
+            const response = await api.patch(`/shoppinglist/${item_id}`)
+            const data = response.data
+            setItems(prev => prev.map(item => item.id === item_id ? { ...item, is_purchased: data.is_purchased } : item));
+            console.log(data.message)
+        }
+        catch (error){
+            console.error(error)
+        }
+    }
+
+    const handleDeleteChecked = async () => {
+        try{
+            const response = await api.delete(`/checkeditems/${currentWeekDate}`)
+            const data = response.data
+            setItems(prev => prev.filter(item => !item.is_purchased));
+            console.log(data.message)
         } catch (error){
             console.error(error)
         }
@@ -123,21 +151,32 @@ function Shoppinglist(){
                 </Typography>
 
                 <Box sx={{display: 'flex', flexDirection: 'row', mb: 2, px: 2, justifyContent: 'space-between'}}>
-                    <Button 
-                        variant="outlined" 
-                        color="success" 
+                    <Button
+                        variant="solid" 
                         size="sm"
+                        loading={loading} 
+                        loadingPosition="start"
+                        sx={{bgcolor: '#5a9140', borderRadius: 20,
+                            '&:hover': {bgcolor: '#5a9140d9'},
+                            // styles when loading
+                            '&.MuiButton-loading': {
+                                color: '#5a9140',
+                            },
+                        }}
                         startDecorator={<RefreshIcon sx={{fontSize: 18,}} />}
                         onClick={GenerateList} 
                     >
-                        Refresh List
+                        { loading ? "Refreshing.." : "Refresh List"}
                     </Button>
 
                     <Button 
-                        variant="outlined" 
-                        color="danger" 
+                        sx={{bgcolor: '#e2603a', borderRadius: 20,
+                            '&:hover': {bgcolor: '#e2613ae0'}
+                        }}
+                        variant="solid" 
                         size="sm"
                         startDecorator={<DeleteIcon sx={{fontSize: 18,}} />}
+                        onClick={handleDeleteChecked}
                     >
                         Delete Checked Items
                     </Button>
@@ -146,7 +185,7 @@ function Shoppinglist(){
                 <Sheet variant="outlined" sx={{ borderRadius: 'sm', overflow: 'hidden' }}>
                     <Table >
                         <thead>
-                            <tr>
+                            <tr style={{fontSize: 15}}>
                                 <th style={{ width: '60px', textAlign: 'center' }}>Status</th>
                                 <th>Ingredient</th>
                                 <th style={{ textAlign: 'right' }}>Quantity</th>
@@ -179,7 +218,7 @@ function Shoppinglist(){
                                                     textTransform: 'capitalize'
                                                 }}
                                             >
-                                                {item.ingredient_name}
+                                                {item.ing_name}
                                             </Typography>
                                         </td>
                                         <td style={{ textAlign: 'right' }}>
