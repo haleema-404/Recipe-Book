@@ -4,7 +4,7 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { DisplayRecipeModel } from "../Components/InterfaceModels";
 import api from "../API/api";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -22,25 +22,7 @@ function Recipe(){
     const[searchVal, setSearchVal] = useState<string>("");
     const[selectedCategory, setSelectedCategory] = useState<string>("All")
     const[selectedCuisine, setSelectedCuisine] = useState<string>("All");
-    // const[selectedTag, setSelectedTag] = useState<string>("All");
 
-    // React Hook that caches (memoizes) the result of a calculation between re-renders
-    // similar to useEffect to requires two arg 
-    // filteredRecipes s a variable containing all the searched recipes
-    // const filteredRecipes = useMemo(() => {
-    //     return recipe.filter((recipe) => {
-    //         const searchRes = recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim())
-    //         const categoryRes = selectedCategory === "All" || recipe.category === selectedCategory;
-    //         const cuisineRes = selectedCuisine === "All" || recipe.cuisine ===selectedCuisine;
-    //         // const tagRes = selectedTag === "All" || recipe.tag === selectedTag;
-
-    //         return searchRes && categoryRes && cuisineRes;
-    //     });
-    // }, [searchVal, recipe, selectedCategory, selectedCuisine] )
-
-    // const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    //     setSearchVal(event.target.value);
-    // };
 // -------- Displaying the Fetched Recipes ------------
     const DisplayRecipe = async (search = '', category = 'All', cuisine = 'All') => {
         try {
@@ -152,14 +134,6 @@ function Recipe(){
                                 <Box>
                                     <Box sx={{ display: "flex", flexDirection: 'row', gap: 3, mb: 1}}>
                                         <Typography level="h3">{recipe.title}</Typography>
-                                        {/* <Box sx={{display: 'flex', gap: 2}}>
-                                            {recipe.tags?.map((tags, index) => (
-                                                <Typography key={index} level="body-sm" sx={{bgcolor: '#f2a541b3', pb: 0.4, pt: 0.6, px: 2, 
-                                        color: '#faf6ee', borderRadius: 20, }}>
-                                                    {tags.name} 
-                                                </Typography>
-                                            ))}
-                                        </Box> */}
                                         <Typography level="body-sm" sx={{bgcolor: '#f2a541b3', pb: 0.4, pt: 0.6, px: 2, 
                                         color: '#faf6ee', borderRadius: 20, 
                                         }}> {recipe.category}</Typography>
