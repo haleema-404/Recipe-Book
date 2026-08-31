@@ -1,23 +1,38 @@
-import { Box, Button, Checkbox, Divider, Sheet, Table, Typography } from "@mui/joy";
+import { Box, Button, Checkbox, Divider, IconButton, Sheet, Table, Typography } from "@mui/joy";
 import ProfileDropdown from "../Components/AvatarDropdown";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import KitchenIcon from "@mui/icons-material/Kitchen";
 import StoreIcon from "@mui/icons-material/Store";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import RefreshIcon from "@mui/icons-material/Refresh";
-// import ShoppingCartIcon from "@mui/icons-material/ShoppingCart"
+import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
 import api from "../API/api";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type ShoppingList } from "../Components/InterfaceModels";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 
 function Shoppinglist(){
 
+    // Create a ref for the element you want to turn into a PDF
+    const shoppingListRef = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
-    const currentWeekDate = '2026-08-24';
+    // const currentWeekDate = '2026-08-24';
     const [items, setItems] = useState<ShoppingList[]>([])
     const [loading, setLoading] = useState<boolean>(false)
+    // ------- A helper function to get the week statr date
+    const getWeekStartDate = (dateObj: Date) => {
+        const start = new Date(dateObj);
+        const dayofWeek = start.getDay();
+        const diff = start.getDate() - dayofWeek + (dayofWeek === 0 ? -6 : 1);
+        start.setDate(diff);
+        return{
+            currentWeekDate: start.toISOString().split("T")[0],
+        }
+    }
+    const {currentWeekDate} = getWeekStartDate(new Date()); 
 
     // POST API TO FILL THE SHOPPING LIST TABLE WITH THE WEEKLY MEAL's INGREDIENT
     const GenerateList = async() => {
@@ -33,7 +48,7 @@ function Shoppinglist(){
             setLoading(false)
         }
     }
-
+    // --------- Fetching the List of Shopping Items
     const FetchList = async() => {
         try{
             const response = await api.get(`/fetchlist/${currentWeekDate}`)
@@ -44,7 +59,7 @@ function Shoppinglist(){
             console.error(error)
         }
     }
-
+    // --------- Handle check toggle state of Items
     const handleToggleCheck = async(item_id: number) => {
         try{
             const response = await api.patch(`/shoppinglist/${item_id}`)
@@ -56,7 +71,7 @@ function Shoppinglist(){
             console.error(error)
         }
     }
-
+    // -------- Handle=ing Deletion of Checked Items
     const handleDeleteChecked = async () => {
         try{
             const response = await api.delete(`/checkeditems/${currentWeekDate}`)
@@ -71,6 +86,49 @@ function Shoppinglist(){
     useEffect(() => {
         FetchList();
     }, [])
+
+    // ----------- HANDLING RECIPE DOWNLOADING
+    const handleDownloadShoppingList = async () => {
+        const element = shoppingListRef.current;
+        if (!element) return;
+
+        try {
+            const canvas = await html2canvas(element, {
+                scale: 2, // High resolution for crisp text
+                logging: false,
+                windowWidth: 700,
+                windowHeight: element.scrollHeight,
+                ignoreElements: (el) => el.classList.contains('no-print'),
+            });
+
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pdfPageWidth = 210;
+            const pdfPageHeight = 297;
+
+            const margin = 10;
+            const usableWidth = pdfPageWidth - (margin * 2);
+            const imgWidth = usableWidth;
+            const imgHeight = (canvas.height * usableWidth) / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = margin; // Start with top margin
+            pdf.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+            heightLeft -= (pdfPageHeight - (margin * 2));
+
+            while (heightLeft > 0) {
+                position = heightLeft - imgHeight + margin; // Shift position for next page
+                pdf.addPage();
+                pdf.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+                heightLeft -= pdfPageHeight;
+            }
+            pdf.save('weekly-shopping-list.pdf');
+            console.log("SHOPPING LIST PDF SAVED!");
+            
+        } catch (error) {
+            console.error("Failed to generate shopping list PDF:", error);
+        }
+    };
 
     return(
         <Sheet>
@@ -142,15 +200,16 @@ function Shoppinglist(){
             </Box>
 
             {/* -------- Main Box ---------- */}
-            <Box>
+            <Box ref={shoppingListRef}>
                 <Typography level="h3" textAlign={'center'} sx={{mt: 1}} >
                         Grocery Shopping List
                 </Typography>
                 <Typography level="body-sm" textAlign={'center'} sx={{ color: 'neutral.500', mt: 0.5 }}>
                     Generated automatically from your weekly meal plan
                 </Typography>
-
-                <Box sx={{display: 'flex', flexDirection: 'row', mb: 2, px: 2, justifyContent: 'space-between'}}>
+                {/* ---- Buttons ----- */}
+                <Box className='no-print'
+                sx={{display: 'flex', flexDirection: 'row', mb: 2, px: 2, justifyContent: 'space-between'}}>
                     <Button
                         variant="solid" 
                         size="sm"
@@ -168,27 +227,51 @@ function Shoppinglist(){
                     >
                         { loading ? "Refreshing.." : "Refresh List"}
                     </Button>
-
-                    <Button 
-                        sx={{bgcolor: '#e2603a', borderRadius: 20,
-                            '&:hover': {bgcolor: '#e2613ae0'}
+                    <Box>
+                        {/* DELETE BUTTON */}
+                        <Button 
+                            sx={{bgcolor: '#e2603a', borderRadius: 20,
+                                '&:hover': {bgcolor: '#e2613ae0'},
+                                mr: 2,
+                            }}
+                            variant="solid" 
+                            size="sm"
+                            startDecorator={<DeleteIcon sx={{fontSize: 18,}} />}
+                            onClick={handleDeleteChecked}
+                        >
+                            Delete Checked Items
+                        </Button>
+                        {/* DOWNLOAD BUTTON */}
+                        <IconButton size="sm" className="no-print"
+                        sx={{bgcolor: '#faf6ee', border: "none", borderRadius: 16, width: 32, height: 30, color: '#2e332a',
+                            '&:hover': {bgcolor: 'rgba(46, 51, 42, 0.04)', },
+                            '&:active': {bgcolor: 'rgba(46, 51, 42, 0.1)'}
                         }}
-                        variant="solid" 
-                        size="sm"
-                        startDecorator={<DeleteIcon sx={{fontSize: 18,}} />}
-                        onClick={handleDeleteChecked}
-                    >
-                        Delete Checked Items
-                    </Button>
+                        onClick={handleDownloadShoppingList}> 
+                        <FileDownloadOutlinedIcon sx={{fontSize: 23, color: '#2e332a', }} />
+                        </IconButton>
+                    </Box>
                 </Box>
                 
-                <Sheet variant="outlined" sx={{ borderRadius: 'sm', overflow: 'hidden' }}>
-                    <Table >
+                {/*-----  Shopping List Table ------*/}
+                <Sheet
+                variant="outlined" sx={{ borderRadius: 'sm', overflow: 'hidden' }}>
+                    <Table sx={{
+                        '& th': {
+                            bgcolor: '#5a9140',
+                            color: '#faf6ee'
+                        },
+                        '& tr': {
+                            '&:hover': {
+                                bgcolor: '#faf6ee',
+                            }
+                        }
+                    }}>
                         <thead>
-                            <tr style={{fontSize: 15}}>
-                                <th style={{ width: '60px', textAlign: 'center' }}>Status</th>
+                            <tr style={{fontSize: 15, backgroundColor: '#f2a541', }}>
+                                <th style={{ width: '100px', textAlign: 'center' }}>Status</th>
                                 <th>Ingredient</th>
-                                <th style={{ textAlign: 'right' }}>Quantity</th>
+                                <th style={{ width: '200px', textAlign: 'center', paddingRight: '12px' }}>Quantity</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -221,7 +304,7 @@ function Shoppinglist(){
                                                 {item.ing_name}
                                             </Typography>
                                         </td>
-                                        <td style={{ textAlign: 'right' }}>
+                                        <td style={{textAlign: 'center'}}>
                                             <Typography 
                                                 sx={{ 
                                                     textDecoration: item.is_purchased ? 'line-through' : 'none',
@@ -239,7 +322,6 @@ function Shoppinglist(){
                 </Sheet>
 
             </Box>
-
         </Sheet>
     )
 }
