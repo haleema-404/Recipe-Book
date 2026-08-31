@@ -27,36 +27,48 @@ function Recipe(){
     // React Hook that caches (memoizes) the result of a calculation between re-renders
     // similar to useEffect to requires two arg 
     // filteredRecipes s a variable containing all the searched recipes
-    const filteredRecipes = useMemo(() => {
-        return recipe.filter((recipe) => {
-            const searchRes = recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim())
-            const categoryRes = selectedCategory === "All" || recipe.category === selectedCategory;
-            const cuisineRes = selectedCuisine === "All" || recipe.cuisine ===selectedCuisine;
-            // const tagRes = selectedTag === "All" || recipe.tag === selectedTag;
+    // const filteredRecipes = useMemo(() => {
+    //     return recipe.filter((recipe) => {
+    //         const searchRes = recipe.title.toLocaleLowerCase().includes(searchVal.toLocaleLowerCase().trim())
+    //         const categoryRes = selectedCategory === "All" || recipe.category === selectedCategory;
+    //         const cuisineRes = selectedCuisine === "All" || recipe.cuisine ===selectedCuisine;
+    //         // const tagRes = selectedTag === "All" || recipe.tag === selectedTag;
 
-            return searchRes && categoryRes && cuisineRes;
-        });
-    }, [searchVal, recipe, selectedCategory, selectedCuisine] )
+    //         return searchRes && categoryRes && cuisineRes;
+    //     });
+    // }, [searchVal, recipe, selectedCategory, selectedCuisine] )
 
-    const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchVal(event.target.value);
-    };
+    // const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //     setSearchVal(event.target.value);
+    // };
 // -------- Displaying the Fetched Recipes ------------
-    const DisplayRecipe = async () => {
-        try{
-            const response = await api.get("/recipes")
+    const DisplayRecipe = async (search = '', category = 'All', cuisine = 'All') => {
+        try {
+            // Build query parameters dynamically
+            const params: Record<string, any> = {};
+            if (search.trim()) params.search = search.trim();
+            if (category !== 'All') params.category = category;
+            if (cuisine !== 'All') params.cuisine = cuisine;
+
+            // Pass parameters to your API call
+            const response = await api.get("/recipes", { params });
             const data = response.data;
-            // alert(data.message)
-            setRecipe(data.recipes)
+            
+            setRecipe(data.recipes);
         } catch (error) {
-            console.error(error)
+            console.error("Failed to fetch recipes:", error);
+            setRecipe([]); // Set empty list if search returns 404 or fails
         }
-    }
+    };
 // -------------------- When user lands on the page ----------------
     useEffect(() => {
-        DisplayRecipe();
+        const timer = setTimeout(() => {
+            DisplayRecipe(searchVal, selectedCategory, selectedCuisine);
+        }, 300); // 300ms debounce so it doesn't fetch on every single keystroke
 
-    }, [])
+        return () => clearTimeout(timer);
+    }, [searchVal, selectedCategory, selectedCuisine]);
+
 // ----------- Delete Recipe --------- 
     const deleteRecipe = async (id: number) => {
         try{
@@ -101,23 +113,22 @@ function Recipe(){
         <Sheet
         sx={{bgcolor: '#faf6ee'}}>
             {/* -------------- Navigation Header Component ------------ */}
-            <Navigationbar searchVal={searchVal} onSearchChange={handleSearchChange} 
-            open={isFilterOpen}
-            onOpen={() => setIsFilterOpen(true)}
-            onClose={() => setIsFilterOpen(false)}
-            recipes={recipe} // Passed so we can dynamically extract unique categories/cuisines/tags
-            category={selectedCategory}
-            setCategory={setSelectedCategory}
-            cuisine={selectedCuisine}
-            setCuisine={setSelectedCuisine}
-            // selectedTag={selectedTag}
-            // setSelectedTag={setSelectedTag}
+            <Navigationbar searchVal={searchVal} 
+                onSearchChange={(e) => setSearchVal(e.target.value)} 
+                open={isFilterOpen}
+                onOpen={() => setIsFilterOpen(true)}
+                onClose={() => setIsFilterOpen(false)}
+                recipes={recipe} // Used for populating dropdown options 
+                category={selectedCategory}
+                setCategory={setSelectedCategory}
+                cuisine={selectedCuisine}
+                setCuisine={setSelectedCuisine}
             />
 
             {/* --------------- Body Component -------------- */}
             <Box sx={{pb: 10}}>
 
-                {filteredRecipes.length === 0 ? (
+                {recipe.length === 0 ? (
                     <Box>
                         <Typography level="body-md" sx={{fontStyle: 'italic', justifySelf: 'center', mt: 5,}}>
                             {searchVal ? `No Recipes found for ${searchVal}` :  "You haven't added any recipe yet! Add some" }
@@ -125,7 +136,7 @@ function Recipe(){
                     </Box>
                 ):(
                     <Box>
-                        {filteredRecipes.map((recipe) => (
+                        {recipe.map((recipe) => (
                             <Box key={recipe.id}
                             onClick={() => navigate(`/recipes/${recipe.id}`, {
                                 state: {from: location.pathname}
