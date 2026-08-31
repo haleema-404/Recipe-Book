@@ -81,7 +81,7 @@ interface MealPlanner{
 
 interface ShoppingList{
     id: number
-    ingredient_name: string
+    ing_name: string
     total_quantity: number
     unit: number
     is_purchased: boolean
